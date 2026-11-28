@@ -32,7 +32,7 @@ export function topicMap(id, abolitionNodes) {
   const connections = window.LastroThread.connections(D, id);
   function card(s, routeName) {
     return {
-      id:s.id, title:topics[s.id][0], date:s.date + ' · ' + D.phases[s.phase],
+      id:s.id, mapId:s.id, mapDate:s.date, routeName, title:topics[s.id][0], date:s.date + ' · ' + D.phases[s.phase],
       summary:topics[s.id][1], context:s.body + '\n\n' + s.bridge,
       sources:s.sources.map(key => D.sources[key]), chart:s.chart && D.charts[s.chart],
       rows:D.visibleRows(s), effect:s.effect,
@@ -41,11 +41,17 @@ export function topicMap(id, abolitionNodes) {
   }
   const center = card(step, theme);
   const satellites = connections.map(c => ({node:card(c.step, c.theme), label:c.label}));
+  // O fio cronológico também dá acesso às abas sem relação editorial direta.
+  for (const neighbor of [route[index-1], route[index+1]]) {
+    if (neighbor && !satellites.some(s => s.node.id === neighbor.id)) {
+      satellites.push({node:card(neighbor, theme), label:'Sequência do percurso'});
+    }
+  }
   if (id === 'liberdade') {
     satellites.push({node:{...abolitionNodes.find(n => n.kind === 'person')}, label:'Quem mobilizou a imprensa pela abolição?'});
   }
   // Um nó de evidência mantém acessível o conteúdo específico deste marco.
-  const evidence = {...center, id:id+'-evidencia', title:step.title, summary:step.body};
+  const evidence = {...center, mapId:null, id:id+'-evidencia', title:step.title, summary:step.body};
   satellites.unshift({node:evidence, label:step.chart ? 'Examinar os indicadores' : 'Investigar o registro'});
   const nodes = [{...center, x:720, y:530}];
   const edges = [];

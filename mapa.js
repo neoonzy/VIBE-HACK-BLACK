@@ -17,6 +17,14 @@ if (topic) {
     const step = topic.route[i];
     if (!step) continue;
     const a = sourceLink(step.date, 'mapa.html?marco=' + step.id);
+    a.dataset.map = step.id;
+    a.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (neighbors.get(current).includes(step.id)) {
+        event.preventDefault();
+        navigate(step.id);
+      }
+    });
     a.setAttribute('aria-label', step.date + ' · ' + step.title);
     if (i === topic.index) a.setAttribute('aria-current','step');
     periodsBar.append(a);
@@ -34,6 +42,15 @@ const neighbors = new Map(nodes.map(node => [node.id, []]));
 let current = readLocation();
 let animation = 0;
 let target = null;
+function isMapGate(id) {
+  return Boolean(topic && byId.get(id)?.mapId && id !== topic.step.id);
+}
+
+function destinationLabel(id) {
+  const node = byId.get(id);
+  return node.mapDate + ' · ' + (node.routeName === 'educacao' ? 'Educação' : 'Justiça');
+}
+
 
 function readLocation() {
   return byId.has(location.hash.slice(1)) ? location.hash.slice(1) : nodes[0].id;
@@ -55,6 +72,16 @@ for (const [from, to, cx, cy] of edges) {
   const lights = path.cloneNode();
   lights.setAttribute('class', 'pulse');
   tracks.append(lights);
+  if (isMapGate(from) || isMapGate(to)) {
+    path.classList.add('map-thread');
+    const hit = path.cloneNode();
+    hit.setAttribute('class','thread-hit');
+    hit.addEventListener('click', () => {
+      if (current === from) navigate(to);
+      else if (current === to && !target) navigate(from);
+    });
+    tracks.append(hit);
+  }
   paths.set(from + '/' + to, {path, reverse:false});
   paths.set(to + '/' + from, {path, reverse:true});
   neighbors.get(from).push(to);
@@ -86,6 +113,18 @@ for (const node of nodes) {
     showSources(node);
   });
   caption.append(evidence);
+  if (isMapGate(node.id)) {
+    const gate = sourceLink('Seguir fio até ' + destinationLabel(node.id) + ' →', 'mapa.html?marco='+node.id);
+    gate.className = 'gate-link';
+    gate.addEventListener('click', event => {
+      event.stopPropagation();
+      if (current !== node.id && neighbors.get(current).includes(node.id)) {
+        event.preventDefault();
+        navigate(node.id);
+      }
+    });
+    caption.append(gate);
+  }
   card.append(caption);
   world.append(card);
   cards.set(node.id, card);
@@ -98,6 +137,35 @@ function positionCamera(point, zoom = 1) {
   world.style.transform = `scale(${zoom}) translate(${-point.x}px, ${-point.y}px)`;
 }
 
+// Projeta as conexões na faixa das abas. Os pontos de chegada acompanham
+// a posição real de cada data quando a largura ou o tamanho do texto muda.
+const viewport = document.querySelector('#viewport');
+const tabThreads = document.createElementNS(tracks.namespaceURI, 'svg');
+tabThreads.classList.add('tab-threads');
+tabThreads.setAttribute('aria-hidden','true');
+viewport.prepend(tabThreads);
+function drawTabThreads() {
+  tabThreads.replaceChildren();
+  if (!topic || target || current !== topic.step.id) return;
+  const frame = viewport.getBoundingClientRect();
+  const card = cards.get(current).getBoundingClientRect();
+  const x = card.left + card.width/2 - frame.left;
+  const y = card.top - frame.top;
+  for (const tab of document.querySelectorAll('.periods a[data-map]')) {
+    if (!neighbors.get(current).includes(tab.dataset.map)) continue;
+    const rect = tab.getBoundingClientRect();
+    const end = rect.left + rect.width/2 - frame.left;
+    const line = document.createElementNS(tracks.namespaceURI,'path');
+    line.setAttribute('d', `M ${x} ${y} C ${x} ${y*.5} ${end} ${y*.65} ${end} 0`);
+    line.setAttribute('class','tab-line');
+    const hit = line.cloneNode();
+    hit.setAttribute('class','thread-hit');
+    hit.addEventListener('click', () => navigate(tab.dataset.map));
+    tabThreads.append(line,hit);
+  }
+}
+new ResizeObserver(drawTabThreads).observe(viewport);
+
 function arrive(id, focus) {
   current = id;
   target = null;
@@ -107,6 +175,8 @@ function arrive(id, focus) {
     card.classList.toggle('current', key === id);
     card.classList.toggle('connected', neighbors.get(id).includes(key));
     card.querySelector('.source').hidden = key !== id;
+    const link = card.querySelector('.gate-link');
+    if (link) link.tabIndex = key === id ? 0 : -1;
     card.inert = key !== id && !neighbors.get(id).includes(key);
     // A navegação equivalente por teclado e leitor de tela fica fora do canvas.
     card.setAttribute('aria-hidden', String(key !== id));
@@ -121,29 +191,44 @@ function arrive(id, focus) {
     button.type = 'button';
     const relation = topic?.relations.get(id + '/' + key) || questions[key];
     button.append(element('small', relation), element('strong', byId.get(key).title + ' →'));
+    if (isMapGate(key)) {
+      button.className = 'route-gate';
+      button.append(element('span','Seguir fio até ' + destinationLabel(key)));
+    }
     button.addEventListener('click', () => navigate(key));
     routes.append(button);
   }
   const active = cards.get(id);
   active.tabIndex = -1;
+  drawTabThreads();
   if (focus) active.focus({preventScroll:true});
   document.querySelector('#status').textContent = 'Você está em ' + byId.get(id).title;
 }
 
-function travel(id, focus = true) {
+function travel(id, focus = true, cross = false) {
+  function finish() {
+    if (cross) {
+      target = id;
+      positionCamera(byId.get(id));
+      location.assign('mapa.html?marco=' + id);
+    } else {
+      arrive(id, focus);
+    }
+  }
   cancelAnimationFrame(animation);
   const edge = paths.get(current + '/' + id);
   if (!edge || reduced.matches) {
-    arrive(id, focus);
+    finish();
     return;
   }
   target = id;
+  tabThreads.replaceChildren();
   const length = edge.path.getTotalLength();
   const start = performance.now();
   function step(now) {
     const t = Math.min(1, (now - start) / 1050);
     if (t === 1 || reduced.matches) {
-      arrive(id, focus);
+      finish();
       return;
     }
     const progress = t * t * (3 - 2 * t);
@@ -156,10 +241,17 @@ function travel(id, focus = true) {
 
 function navigate(id) {
   if (target || id === current) return;
-  history.pushState(null, '', '#' + id);
-  travel(id);
+  const cross = isMapGate(id);
+  if (!cross) history.pushState(null, '', '#' + id);
+  travel(id, true, cross);
 }
 
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    cancelAnimationFrame(animation);
+    arrive(readLocation(), true);
+  }
+});
 window.addEventListener('hashchange', () => {
   const destination = readLocation();
   if (target) {
