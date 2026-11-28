@@ -66,3 +66,9 @@ Régua navegável, conexões editoriais entre temas, matriz de 100 unidades e s�
 
 ## Integração do conhecimento
 `timeline-data.js` mantém indicadores e fontes compartilhadas. `catalog.js` projeta os 20 marcos, conserva IDs públicos e contém os cinco registros do mapa da abolição; `mapa-dados.js` define geometria e adapta os registros. Consulte `mapa.html#territorios-quilombolas`. Execute todos os testes com `node --test tests/*.test.cjs`. Validação editorial, revisão das imagens e iPhone físico permanecem pendentes.
+
+## Mapa ampliado
+O mapa de memória reúne 33 registros em dez núcleos temáticos. Acesse `mapa.html#lelia-gonzalez`, `mapa.html#solano-trindade` ou `mapa.html#quilombolas-pernambuco`. Os vinte marcos cronológicos originais são preservados; os novos registros também aparecem no acervo. As iniciais identificam personalidades sem retrato documental validado.
+
+### Pernambuco
+Quatro núcleos locais: maracatus, cultura viva, memória e territórios. Entrada na home, links diretos (ex.: `mapa.html#dona-santa`, `mapa.html#imprensa-negra-pe`, `mapa.html#conceicao-crioulas`). Cada núcleo possui até quatro registros. Datas de reconhecimento não são datas de origem cultural; relações não demonstram causalidade. Retratos sem licença usam iniciais.

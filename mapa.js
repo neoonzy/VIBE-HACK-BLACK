@@ -41,6 +41,7 @@ function mount(focus) {
     return {...seed,nodes,edges,relations,questions};
   })();
   const {nodes, edges, questions} = topic || abolition;
+  if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Núcleos temáticos');for(const g of abolition.groups){const b=element('button',g.label);b.type='button';b.dataset.period=g.id;bar.append(b)}}
   if (topic) {
     const title = (topic.theme === 'educacao' ? 'Educação' : 'Justiça') + ' · ' + topic.center.title;
     document.title = title + ' — LASTRO';
@@ -155,6 +156,7 @@ function mount(focus) {
       img.src = 'assets/mapa/' + node.art + '.webp';
       card.append(img);
     }
+    if(node.kind==='person'&&!node.art){const badge=element('span',node.initials||node.title.split(' ').map(s=>s[0]).slice(0,2).join(''));badge.className='person-initials';badge.setAttribute('aria-hidden','true');card.append(badge);}
     const caption = document.createElement('div');
     caption.className = 'caption';
     const heading = element('strong', node.title);
@@ -185,10 +187,10 @@ function mount(focus) {
     world.append(card);
     cards.set(node.id, card);
     card.addEventListener('click', event => {
-      if (!event.target.closest('a,button') && (topic || neighbors.get(current).includes(node.id))) navigate(node.id);
+      if (!event.target.closest('a,button') && (topic || byId.get(current).group===node.group || neighbors.get(current).includes(node.id))) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && (topic || neighbors.get(current).includes(node.id))) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && (topic || byId.get(current).group===node.group || neighbors.get(current).includes(node.id))) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -226,6 +228,7 @@ function mount(focus) {
     if (value) value.textContent = Math.round(state.zoom * 100) + '%';
     updateSideThreads();
   });
+  if(!topic){world.style.width=abolition.width+'px';world.style.height=abolition.height+'px';tracks.setAttribute('width',abolition.width);tracks.setAttribute('height',abolition.height);}
   if(topic) { const width=topic.route.length*1100+900; world.style.width=width+'px'; world.style.height='1400px'; tracks.setAttribute('width',width); tracks.setAttribute('height',1400); world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
   const zoomIn = viewport.querySelector('#map-zoom-in');
   const zoomOut = viewport.querySelector('#map-zoom-out');
@@ -240,7 +243,6 @@ function mount(focus) {
   window.addEventListener('resize',onResize);
 
   function groupIds(id) {
-    if(!topic) return undefined;
     const group=byId.get(id)?.group;
     return nodes.filter(n=>n.group===group).map(n=>n.id);
   }
@@ -255,14 +257,14 @@ function mount(focus) {
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = topic ? key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key) : key === id || neighbors.get(id).includes(key);
+      const reachable = key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key);
       card.inert = !reachable;
       card.tabIndex = reachable && key !== id ? 0 : -1;
       card.setAttribute('aria-hidden',String(!reachable));
     }
-    const period = abolition.periods.includes(id) ? id : 'abolicao';
+    const period = byId.get(id).group || id;
     for (const marker of document.querySelectorAll('[data-period]')) {
-      marker.setAttribute('aria-current', marker.dataset.period === period ? 'step' : 'false');
+      const selected=marker.dataset.period===period;marker.setAttribute('aria-current',selected?'step':'false');if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
     routes.replaceChildren();
     for (const key of neighbors.get(id)) {
@@ -381,6 +383,10 @@ function mount(focus) {
     }
     const catalogId=window.LastroCatalog.catalogId(node.id.replace(/-evidencia$/,''));
     if(window.LastroCatalog.nodes.some(n=>n.id===catalogId))content.append(sourceLink('Consultar no acervo →','explorar.html#'+catalogId));
+    const related=window.LastroCatalog.neighbors(catalogId).filter(e=>window.LastroCatalog.historicalMap.some(n=>n.id===e.id));
+    if(topic&&related.length){content.append(element('h3','Outros registros históricos'));for(const e of related){const record=window.LastroCatalog.historicalMap.find(n=>n.id===e.id);content.append(sourceLink(record.title+' · '+e.relation+' →','mapa.html#'+record.id));}}
+    if(node.id==='territorios-quilombolas'||node.id==='quilombolas-pernambuco'){const other=node.id==='territorios-quilombolas'?'quilombolas-pernambuco':'territorios-quilombolas';const compare=sourceLink('Comparar com '+(other==='quilombolas-pernambuco'?'Pernambuco':'Brasil')+' →','mapa.html#'+other);compare.addEventListener('click',event=>{if(topic||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();document.querySelector('#evidence').close();navigate(other)});content.append(compare);}
+    if(node.kind==='person'&&!node.art)content.append(element('small','Identificação tipográfica; retrato documental ainda não curado.'));
     if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
   }

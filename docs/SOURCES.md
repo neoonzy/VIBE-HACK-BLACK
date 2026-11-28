@@ -32,3 +32,46 @@ Canais institucionais cadastrados; em 28/11/2026, Museu da Abolição, Iphan e R
 
 ## Territórios quilombolas
 IBGE, O Brasil Quilombola: https://www.ibge.gov.br/brasil-quilombola/ — Censo 2022, segunda apuração, 1.330.186 pessoas quilombolas, 167.769 dentro dos territórios oficialmente delimitados (12,61%) e 1.162.417 fora (87,39%). Delimitação formal na data de referência de 31/07/2022; não equivale a titulação definitiva. Não publicar endereços ou coordenadas sensíveis. As gravuras do mapa permanecem conceituais; a curadoria documental é pendente (#12).
+
+## Ampliação editorial — memória, cultura e direitos
+A seleção privilegia protagonismo, mulheres negras, cultura, conexão com Pernambuco e direitos. O mapa de relações é temático, não representa uma cadeia causal nem uma cartografia real. Retratos sem direitos e procedência confirmados usam iniciais, não reconstruções. Fontes consultadas em 28/11/2026:
+- Fundação Cultural Palmares — Zumbi dos Palmares: https://www.gov.br/palmares/pt-br/assuntos/noticias/zumbi-dos-palmares
+- UFF — Impressões Rebeldes: Revolta dos Malês: https://www.historia.uff.br/impressoesrebeldes/revolta/revolta-dos-males/
+- UFF — Intelectuais Negros: Luiz Gama: https://www.historia.uff.br/intelectuaisnegros/node/1
+- USP — Maria Firmina dos Reis: https://www.fflch.usp.br/47415
+- Biblioteca Nacional — edição fac-similar de Úrsula: https://cpbn.bn.gov.br/planor/handle/20.500.12156.6/54406?show=full
+- Ipeafro — Frente Negra Brasileira: https://ipeafro.org.br/acervo-digital/documentos/teatro-experimental-do-negro/antecedentes-do-ten/frente-negra-brasileira/
+- Ministério da Cultura — Solano Trindade: https://escult.cultura.gov.br/mod/page/view.php?id=259
+- Arquivo Nacional / Memórias Reveladas — Abdias Nascimento: https://www.gov.br/memoriasreveladas/pt-br/assuntos/noticias/conheca-abdias-nascimento-um-dos-pioneiros-do-movimento-antirracista-brasileiro/
+- Ministério da Igualdade Racial — Teatro Experimental do Negro: https://www.gov.br/igualdaderacial/pt-br/assuntos/noticias/ha-82-anos-o-teatro-experimental-do-negro-entrava-em-cena/
+- Arquivo Nacional — Carolina Maria de Jesus: https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/serie-mulheres-e-o-arquivo-carolina-de-jesus
+- Prefeitura de Belo Horizonte — Lélia Gonzalez: https://prefeitura.pbh.gov.br/cultura/ric/personalidades-negras/lelia-gonzalez
+- Arquivo Nacional / Memórias Reveladas — Movimento Negro Unificado: https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/movimento-negro-unificado
+- Ministério da Igualdade Racial — Maria Beatriz Nascimento: https://www.gov.br/igualdaderacial/pt-br/assuntos/noticias/maria-beatriz-nascimento-e-inscrita-no-livro-dos-herois-e-heroinas-da-patria/
+- STF — Art. 68 do ADCT: https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=68&abrirBase=AD
+- Decreto 4.887/2003 — regularização quilombola: https://www.planalto.gov.br/ccivil_03/decreto/2003/d4887.htm
+- Lei 10.639/2003: https://www.planalto.gov.br/ccivil_03/leis/2003/l10.639.htm
+- Lei 11.645/2008: https://planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11645.htm
+- Iphan — registro do Maracatu Nação: https://bcr.iphan.gov.br/acoes-de-salvaguarda/registro-do-maracatu-nacao-como-patrimonio-cultural-do-brasil/
+- IBGE, O Brasil Quilombola: https://www.ibge.gov.br/brasil-quilombola/ — Pernambuco, segunda apuração: 78.864 pessoas quilombolas, 6.769 dentro e 72.095 fora de territórios oficialmente delimitados. Percentuais calculados a partir desses totais: 8.58% e 91.42%. Comparável ao Brasil pelo mesmo recorte; não é taxa de titulação.
+
+## Protagonismo em Pernambuco — curadoria complementar (28/11/2026)
+Seleção orientada por autoria e protagonismo, diversidade de expressões, fontes institucionais/acadêmicas e conexão com o acervo já existente. Inclui o Recife, litoral, Zona da Mata, Sertão e Agreste; não representa um mapa geográfico nem um inventário exaustivo. Relações temáticas são identificadas como tais. Os 12 novos registros usam as seguintes páginas consultadas:
+- Fundaj — Dona Santa (Rainha do Maracatu Elefante): https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/dona-santa-rainha-do-maracatu-elefante/
+- Fundaj — Maracatu Elefante: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/maracatu-elefante/
+- Fundaj — Badia: a grande dama do carnaval de Recife: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/badia-a-grande-dama-do-carnaval-de-recife/
+- Fundaj — Lia de Itamaracá: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/lia-de-itamaraca/
+- Secretaria de Cultura de Pernambuco — Lia de Itamaracá: https://www.cultura.pe.gov.br/canal/secretaria-de-cultura-2/a-cirandeira-lia-de-itamaraca-e-a-proxima-convidada-do-outras-palavras-digital/
+- Iphan — reconhecimento da Ciranda do Nordeste e seus detentores: https://www.gov.br/iphan/pt-br/assuntos/noticias/em-pernambuco-iphan-acompanha-entrega-diplomas-para-cirandeiras-e-cirandeiros
+- Prefeitura do Recife — Naná Vasconcelos: https://www2.recife.pe.gov.br/pagina/nana-vasconcelos
+- Fundaj — Mestre Salustiano: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/mestre-salustiano/
+- Iphan — Maracatu de Baque Solto: https://bcr.iphan.gov.br/bens-culturais/maracatu-baque-solto/
+- Fundaj — Patrimônio Vivo de Pernambuco: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/patrimonio-vivo-de-pernambuco/
+- Editora UFPE / LAHOI — Movimentos sociais negros em Pernambuco: memória(s) e história(s): https://editora.ufpe.br/books/catalog/book/663
+- UNICAP — O movimento negro unificado de Pernambuco e o Jornal Negritude (1986–1988): https://periodicos.unicap.br/historia/article/view/1428
+- UFF — Movimentos negros em Pernambuco e a imprensa negra como estratégia de luta: https://periodicos.uff.br/cantareira/article/view/19994
+- Ibram — Museu da Abolição: https://www.gov.br/museus/pt-br/museus-ibram/museu-da-abolicao
+- Fundaj — Conceição das Crioulas: https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/conceicao-das-crioulas/
+- Prefeitura de Salgueiro — Conceição das Crioulas: https://www.salgueiro.pe.gov.br/municipio/distritos/2-conceicao-das-crioulas.html
+- Incra — Comunidade quilombola recebe título de regularização de terras em Pernambuco (27/10/2020): https://www.gov.br/incra/pt-br/assuntos/noticias/comunidade-quilombola-recebe-titulo-de-regularizacao-de-terras-em-pernambuco
+- IBGE, O Brasil Quilombola: https://www.ibge.gov.br/brasil-quilombola/ — confirmação dos totais revisados de Pernambuco (6.769 dentro, 72.095 fora; 78.864 pessoas). Castainho usa hectares e um episódio datado em 2020; não comparar diretamente com percentuais censitários nem inferir situação fundiária atual.

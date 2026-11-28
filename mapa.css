@@ -169,3 +169,6 @@ dialog::backdrop{background:#000b}dialog form{text-align:right}dialog h2{font-si
 #world.continuous .pulse{opacity:.35}
 #world.continuous .rail:not(.map-thread){stroke-width:2}
 #world.continuous .thread-hit{stroke-width:34}
+
+/* A growing historical graph is explored one thematic nucleus at a time. */
+.continuous-periods button{flex:0 0 auto;min-width:96px;padding:.5rem .7rem}.person-initials{display:grid;place-items:center;width:5.7rem;height:5.7rem;border:3px solid var(--hot);border-radius:50%;margin:0 auto;background:var(--panel);color:var(--amber);font:700 1.65rem ui-monospace,monospace}.node:not(.current)[tabindex="0"]{cursor:pointer}.periods{position:relative}.continuous-periods{scrollbar-width:thin} 
