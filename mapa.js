@@ -26,7 +26,11 @@ function mount(focus) {
       nodes.push({...local.center,x,y,main:true,group:step.id,slope:slopes[i] || 0});
       const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
       for (const [j,n] of satellites.entries()) {
-        if (nodes.some(v=>v.id===n.id)) continue;
+        const existing=nodes.find(v=>v.id===n.id);
+        if(existing){
+          if(!edges.some(([a,b])=>(a===step.id&&b===n.id)||(a===n.id&&b===step.id))){edges.push([step.id,n.id,(x+existing.x)/2,(y+existing.y)/2+70]);const label=local.questions[n.id]||'Conteúdo relacionado';relations.set(step.id+'/'+n.id,label);relations.set(n.id+'/'+step.id,label)}
+          continue;
+        }
         const dx = (Math.floor(j/2)%3-1)*290;
         const dy = (j%2===0?-1:1)*(310+Math.floor(j/6)*260);
         nodes.push({...n,x:x+dx,y:y+dy,group:step.id});
@@ -107,7 +111,7 @@ function mount(focus) {
   function threadSegment(a,b) {
     const span=b.x-a.x;
     const left=span*.36, right=span*.36;
-    return `C${a.x+left} ${a.y+left*a.slope} ${b.x-right} ${b.y-right*b.slope} ${b.x} ${b.y}`;
+    return `C${a.x+left} ${a.y+left*(a.slope||0)} ${b.x-right} ${b.y-right*(b.slope||0)} ${b.x} ${b.y}`;
   }
   {
     const chronological = edges.filter(e => e[4]);
@@ -206,10 +210,10 @@ function mount(focus) {
     world.append(card);
     cards.set(node.id, card);
     card.addEventListener('click', event => {
-      if (!event.target.closest('a,button') && true) navigate(node.id);
+      if (!event.target.closest('a,button')) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && true) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -285,10 +289,10 @@ function mount(focus) {
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = true;
-      card.inert = !reachable;
+      const reachable = key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key);
+      card.inert = false;
       card.tabIndex = reachable && key !== id ? 0 : -1;
-      card.setAttribute('aria-hidden',String(!reachable));
+      card.removeAttribute('aria-hidden');
     }
     const period = byId.get(id).group || id;
     for (const marker of document.querySelectorAll('[data-period]')) {
@@ -332,6 +336,8 @@ function mount(focus) {
     const destination = camera.frameState(id, groupIds(id));
     const originNode = byId.get(oldId);
     const finalNode = byId.get(id);
+    // A ligação distante pode estar oculta antes da viagem.
+    edge?.path.classList.remove('edge-hidden','edge-muted');
     const length = edge?.path.getTotalLength() || 0;
     const started = performance.now();
     target = id;

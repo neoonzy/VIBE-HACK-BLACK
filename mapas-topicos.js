@@ -47,13 +47,16 @@ export function topicMap(id, abolitionNodes) {
       satellites.push({node:card(neighbor, theme), label:'Sequência do percurso'});
     }
   }
-  if (id === 'liberdade') {
-    for(const n of abolitionNodes.filter(n=>['jose-do-patrocinio','luiz-gama','maria-firmina'].includes(n.id))) satellites.push({node:n,label:'Personalidade ligada à abolição'});
-  }
   const catalog=window.LastroCatalog;
   for(const relation of catalog.neighbors(catalog.catalogId(id))){
     const node=abolitionNodes.find(n=>n.id===relation.id);
     if(node&&!satellites.some(s=>s.node.id===node.id))satellites.push({node,label:relation.relation});
+  }
+  // Complementa as relações documentadas sem duplicar personalidades já presentes.
+  if (id === 'liberdade') {
+    for (const node of abolitionNodes.filter(n => ['jose-do-patrocinio','luiz-gama','maria-firmina'].includes(n.id))) {
+      if (!satellites.some(s => s.node.id === node.id)) satellites.push({node,label:'Personalidade ligada à abolição'});
+    }
   }
   // Um nó de evidência mantém acessível o conteúdo específico deste marco.
   const evidence = {...center, mapId:null, id:id+'-evidencia', title:step.title, summary:step.body};
