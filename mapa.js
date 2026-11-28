@@ -12,7 +12,34 @@ let sequence = 0;
 let lastDirection = history.state?.direction || 1;
 
 function mount(focus) {
-  const topic = topicMap(new URLSearchParams(location.search).get('marco'), abolition.nodes);
+  const requested = new URLSearchParams(location.search).get('marco');
+  const seed = topicMap(requested, abolition.nodes);
+  const topic = seed && (() => {
+    const nodes = [], edges = [], relations = new Map(), questions = {};
+    const ids = new Set(seed.route.map(s => s.id));
+    for (const [i, step] of seed.route.entries()) {
+      const local = topicMap(step.id, abolition.nodes);
+      const x = 720 + i * 1100, y = 530;
+      nodes.push({...local.center,x,y,main:true,group:step.id});
+      const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
+      for (const [j,n] of satellites.entries()) {
+        if (nodes.some(v=>v.id===n.id)) continue;
+        const dx = (Math.floor(j/2)%3-1)*270;
+        const dy = (j%2===0?-1:1)*(280+Math.floor(j/6)*250);
+        nodes.push({...n,x:x+dx,y:y+dy,group:step.id});
+        edges.push([step.id,n.id,x+dx*.25,y+dy*.6]);
+        const label=local.questions[n.id] || 'Conteúdo relacionado';
+        relations.set(step.id+'/'+n.id,label); relations.set(n.id+'/'+step.id,label);
+      }
+      if(i) {
+        const prev=seed.route[i-1].id;
+        edges.push([prev,step.id,x-550,y+(i%2?260:-260),true]);
+        relations.set(prev+'/'+step.id,'Seguir o fio histórico');
+        relations.set(step.id+'/'+prev,'Voltar pelo fio histórico');
+      }
+    }
+    return {...seed,nodes,edges,relations,questions};
+  })();
   const {nodes, edges, questions} = topic || abolition;
   if (topic) {
     const title = (topic.theme === 'educacao' ? 'Educação' : 'Justiça') + ' · ' + topic.center.title;
@@ -24,14 +51,14 @@ function mount(focus) {
     const periodsBar = document.querySelector('.periods');
     periodsBar.replaceChildren();
     periodsBar.setAttribute('aria-label', 'Marcos do percurso');
-    for (const i of [topic.index-1, topic.index, topic.index+1]) {
+    for (const i of topic.route.keys()) {
       const step = topic.route[i];
       if (!step) continue;
       const a = sourceLink(step.date, 'mapa.html?marco=' + step.id);
       a.dataset.map = step.id;
       a.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (step.id !== topic.step.id) {
+        if (step.id !== current) {
           event.preventDefault();
           if (byId.has(step.id)) navigate(step.id);
         }
@@ -56,7 +83,7 @@ function mount(focus) {
   let camera;
   let threadAnimation = 0;
   function isMapGate(id) {
-    return Boolean(topic && byId.get(id)?.mapId && id !== topic.step.id);
+    return false;
   }
 
   function destinationLabel(id) {
@@ -66,7 +93,7 @@ function mount(focus) {
 
 
   function readLocation() {
-    return byId.has(location.hash.slice(1)) ? location.hash.slice(1) : nodes[0].id;
+    return byId.has(location.hash.slice(1)) ? location.hash.slice(1) : (topic?.step.id || nodes[0].id);
   }
 
   function element(tag, text) {
@@ -75,23 +102,22 @@ function mount(focus) {
     return el;
   }
 
-  for (const [from, to, cx, cy] of edges) {
+  for (const [from, to, cx, cy, main] of edges) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    path.setAttribute('d', main ? `M${a.x+125} ${a.y} C${a.x+360} ${cy} ${b.x-360} ${cy} ${b.x-125} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
     lights.setAttribute('class', 'pulse');
     tracks.append(lights);
-    if (isMapGate(from) || isMapGate(to)) {
+    if (main) {
       path.classList.add('map-thread');
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
-        if (current === from) navigate(to);
-        else if (current === to && !target) navigate(from);
+        navigate(current === to ? from : to);
       });
       tracks.append(hit);
     }
@@ -104,6 +130,7 @@ function mount(focus) {
   for (const node of nodes) {
     const card = document.createElement('article');
     card.className = node.kind === 'person' ? 'node person' : 'node';
+    if(node.main) card.classList.add('main-node');
     card.style.left = node.x + 'px';
     card.style.top = node.y + 'px';
     card.dataset.nodeId = node.id;
@@ -132,7 +159,7 @@ function mount(focus) {
       gate.className = 'gate-link';
       gate.addEventListener('click', event => {
         event.stopPropagation();
-        if (current !== node.id && neighbors.get(current).includes(node.id)) {
+        if (current !== node.id ) {
           event.preventDefault();
           navigate(node.id);
         }
@@ -143,7 +170,7 @@ function mount(focus) {
     world.append(card);
     cards.set(node.id, card);
     card.addEventListener('click', () => {
-      if (neighbors.get(current).includes(node.id)) navigate(node.id);
+      navigate(node.id);
     });
     card.addEventListener('keydown', event => {
       if ((event.key === 'Enter' || event.key === ' ') && neighbors.get(current).includes(node.id)) {
@@ -177,7 +204,8 @@ function mount(focus) {
 
   function drawSideThreads() {
     viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
-    if (!topic || current !== topic.step.id) return;
+    if (topic) return;
+    return;
     for (const direction of [1,-1]) {
       const next = topic.route[topic.index + direction];
       if (!next) continue;
@@ -198,6 +226,7 @@ function mount(focus) {
     if (value) value.textContent = Math.round(state.zoom * 100) + '%';
     updateSideThreads();
   });
+  if(topic) { world.style.width=(topic.route.length*1100+900)+'px'; world.style.height='1400px'; world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
   const zoomIn = viewport.querySelector('#map-zoom-in');
   const zoomOut = viewport.querySelector('#map-zoom-out');
   const fitButton = viewport.querySelector('#map-fit');
@@ -206,22 +235,27 @@ function mount(focus) {
   fitButton?.addEventListener('click', () => camera.frame(current));
   function onResize() {
     if (camera.hasManualPosition()) camera.set(camera.get(),camera.get().zoom);
-    else camera.frame(current);
+    else camera.frame(current, groupIds(current));
   }
   window.addEventListener('resize',onResize);
 
+  function groupIds(id) {
+    if(!topic) return undefined;
+    const group=byId.get(id)?.group;
+    return nodes.filter(n=>n.group===group).map(n=>n.id);
+  }
   function arrive(id, focus) {
     current = id;
     target = null;
     animation = 0;
-    camera.frame(id);
+    camera.frame(id, groupIds(id));
     for (const [key, card] of cards) {
       card.classList.toggle('current', key === id);
       card.classList.toggle('connected', neighbors.get(id).includes(key));
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = key === id || neighbors.get(id).includes(key);
+      const reachable = true;
       card.inert = !reachable;
       card.tabIndex = reachable && key !== id ? 0 : -1;
       card.setAttribute('aria-hidden',String(!reachable));
@@ -243,6 +277,7 @@ function mount(focus) {
       button.addEventListener('click', () => navigate(key));
       routes.append(button);
     }
+    for(const marker of document.querySelectorAll('[data-map]')) marker.setAttribute('aria-current',marker.dataset.map===byId.get(id).group?'step':'false');
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
@@ -253,22 +288,22 @@ function mount(focus) {
   function travel(id, focus = true) {
     cancelAnimationFrame(animation);
     const edge = paths.get(current + '/' + id);
-    if (!edge || reduced.matches) {
+    if (reduced.matches) {
       arrive(id,focus);
       return;
     }
     const oldId = current;
     const initial = camera.get();
-    const destination = camera.frameState(id);
+    const destination = camera.frameState(id, groupIds(id));
     const originNode = byId.get(oldId);
     const finalNode = byId.get(id);
-    const length = edge.path.getTotalLength();
+    const length = edge?.path.getTotalLength() || 0;
     const started = performance.now();
     target = id;
     viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
-    edge.path.classList.add('traveling');
+    edge?.path.classList.add('traveling');
     function finish() {
-      edge.path.classList.remove('traveling');
+      edge?.path.classList.remove('traveling');
       arrive(id,focus);
     }
     function step(now) {
@@ -278,8 +313,8 @@ function mount(focus) {
         return;
       }
       const ease = t*t*(3-2*t);
-      const distance = length * (edge.reverse ? 1-ease : ease);
-      const point = edge.path.getPointAtLength(distance);
+      const distance = length * (edge?.reverse ? 1-ease : ease);
+      const point = edge?.path.getPointAtLength(distance) || {x:originNode.x+(finalNode.x-originNode.x)*ease,y:originNode.y+(finalNode.y-originNode.y)*ease};
       const linearX = originNode.x + (finalNode.x-originNode.x)*ease;
       const linearY = originNode.y + (finalNode.y-originNode.y)*ease;
       const curveWeight = .56*Math.sin(Math.PI*ease);
