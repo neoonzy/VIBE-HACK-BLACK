@@ -14,3 +14,10 @@ Revisar periodicamente links, recortes e data de publicação. Não criar uma li
 - STF, Tema 506, decisão de 26/06/2024: https://www.stf.jus.br/arquivo/informativo/documento/informativo1143.htm — presunção relativa para cannabis, não legalização comercial. Verificar atualizações legais antes de orientar qualquer caso concreto.
 - DPPE: https://www.defensoria.pe.def.br/criminal/ — encaminhamento institucional.
 - Lei Áurea: https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm — documento histórico; não é prova de relação causal isolada com indicadores modernos.
+
+## Linha do tempo — fontes adicionais
+- Lei de Terras (1850): https://www.planalto.gov.br/ccivil_03/leis/lim/lim601.htm — aquisição de terras devolutas; não implica causalidade isolada sobre resultados atuais.
+- Vieira e Arends-Kuenning (2019): https://doi.org/10.1016/j.econedurev.2019.101931 — diferenças em diferenças, políticas anteriores à lei nacional; efeito sobre matrícula de grupos-alvo.
+- Mello (2022): https://doi.org/10.1257/pol.20190639 — pp. 168 e 183, expansão de reservas de 0 a 50% estimada em +7 p.p. na proporção de ingressantes não brancos de escola pública no curso médio. Dados de instituições públicas 2010–2015; não confundir com série Andifes. Texto: https://www.anpec.org.br/haralambos/2022/submissao/arquivos/013-d1ef7c0c4ab4adb02bd1a9542924bbe5.pdf
+- IBGE (2019): https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25989-pretos-ou-pardos-estao-mais-escolarizados-mas-desigualdade-em-relacao-aos-brancos-permanece — em 2018, 36,1% dos jovens brancos e 18,3% dos pretos/pardos de 18 a 24 anos frequentavam ou haviam concluído ensino superior. Não usar como denominador de composição dos graduandos.
+- STF, Tema 506: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4034145&numeroTema=506 — decisão histórica de 2024, não avaliação de seus efeitos.
