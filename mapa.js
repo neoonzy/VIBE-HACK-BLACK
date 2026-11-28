@@ -1,4 +1,27 @@
-import {nodes, edges, periods, questions, timelineLinks} from './mapa-dados.js';
+import * as abolition from './mapa-dados.js';
+import {topicMap} from './mapas-topicos.js';
+
+const topic = topicMap(new URLSearchParams(location.search).get('marco'), abolition.nodes);
+const {nodes, edges, questions} = topic || abolition;
+if (topic) {
+  const title = (topic.theme === 'educacao' ? 'Educação' : 'Justiça') + ' · ' + topic.center.title;
+  document.title = title + ' — LASTRO';
+  const heading = document.querySelector('h1');
+  heading.className = 'topic-title';
+  heading.textContent = title;
+  document.querySelector('.chronicle').href = topic.center.chronicle;
+  const periodsBar = document.querySelector('.periods');
+  periodsBar.replaceChildren();
+  periodsBar.setAttribute('aria-label', 'Marcos do percurso');
+  for (const i of [topic.index-1, topic.index, topic.index+1]) {
+    const step = topic.route[i];
+    if (!step) continue;
+    const a = sourceLink(step.date, 'mapa.html?marco=' + step.id);
+    a.setAttribute('aria-label', step.date + ' · ' + step.title);
+    if (i === topic.index) a.setAttribute('aria-current','step');
+    periodsBar.append(a);
+  }
+}
 
 const world = document.querySelector('#world');
 const tracks = document.querySelector('#tracks');
@@ -48,10 +71,6 @@ for (const node of nodes) {
     img.alt = '';
     img.src = 'assets/mapa/' + node.art + '.webp';
     card.append(img);
-  } else {
-    const bar = document.createElement('div');
-    bar.className = 'measure';
-    card.append(bar);
   }
   const caption = document.createElement('div');
   caption.className = 'caption';
@@ -92,7 +111,7 @@ function arrive(id, focus) {
     // A navegação equivalente por teclado e leitor de tela fica fora do canvas.
     card.setAttribute('aria-hidden', String(key !== id));
   }
-  const period = periods.includes(id) ? id : 'abolicao';
+  const period = abolition.periods.includes(id) ? id : 'abolicao';
   for (const marker of document.querySelectorAll('[data-period]')) {
     marker.setAttribute('aria-current', marker.dataset.period === period ? 'step' : 'false');
   }
@@ -100,7 +119,8 @@ function arrive(id, focus) {
   for (const key of neighbors.get(id)) {
     const button = element('button', '');
     button.type = 'button';
-    button.append(element('small', questions[key]), element('strong', byId.get(key).title + ' →'));
+    const relation = topic?.relations.get(id + '/' + key) || questions[key];
+    button.append(element('small', relation), element('strong', byId.get(key).title + ' →'));
     button.addEventListener('click', () => navigate(key));
     routes.append(button);
   }
@@ -165,13 +185,23 @@ function showSources(node) {
     a.rel = 'noopener noreferrer';
     content.append(a);
   }
+  if (node.chart) {
+    content.append(element('h3',node.chart.title));
+    const data = document.createElement('ul');
+    for (const row of node.rows) data.append(element('li', row.label + ' · ' + row.value.toLocaleString('pt-BR') + '%'));
+    content.append(data,element('p',node.chart.note));
+  }
+  if (node.effect) content.append(element('p','+' + node.effect.value + ' ' + node.effect.label + ' · ' + node.effect.caption),element('p',node.effect.note));
+  if (node.chronicle) content.append(sourceLink('Ler este marco no Fio da História →',node.chronicle));
+  if (node.id === 'vozes' || node.id === 'vozes-evidencia') content.append(element('p','Referência cultural: Racionais MC’s, Capítulo 4, Versículo 3, álbum Sobrevivendo no Inferno (1997).'));
+  if (topic && node.chronicle && node.id !== topic.step.id && !node.id.endsWith('-evidencia')) content.append(sourceLink('Explorar o mapa deste marco →','mapa.html?marco='+node.id));
   if (node.id === 'abolicao') {
     content.append(element('h3', 'Continuar no fio da história'));
-    for (const {label, theme, step} of timelineLinks) {
+    for (const {label, theme, step} of abolition.timelineLinks) {
       content.append(sourceLink(label + ' · ' + step.date, 'historia.html#' + theme + '/' + step.id));
     }
   }
-  content.append(element('small', 'Gravuras ilustrativas do protótipo.'));
+  if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo.'));
   document.querySelector('#evidence').showModal();
 }
 

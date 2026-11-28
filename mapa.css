@@ -23,3 +23,8 @@ header .chronicle{font:600 .9rem/1.35 -apple-system,sans-serif;color:var(--dim);
 #routes button{text-align:left}#routes small,#routes strong{display:block}#routes small{color:var(--dim);font-weight:400;margin-bottom:.3rem}
 dialog{width:min(92%,32rem);max-height:80svh;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
 dialog::backdrop{background:#000b}dialog form{text-align:right}dialog h2{font-size:1.45rem}dialog a{display:block;padding:.6rem 0}dialog small{display:block;color:var(--dim);margin-top:1rem}
+.topic-title{margin:0;padding:.65rem 1rem;color:var(--amber);font:600 1rem/1.35 ui-monospace,monospace;text-align:center}
+.periods a{display:grid;place-items:center;min-height:44px;flex:1;max-width:14rem;padding:.25rem .5rem;color:var(--dim);text-align:center;text-decoration:none;border-bottom:3px solid transparent}
+.periods a[aria-current=step]{border-color:var(--hot);color:var(--hot)}
+#evidence-content p{white-space:pre-line}
+.node.current .caption>p{max-height:8rem;overflow:auto}

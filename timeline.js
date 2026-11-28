@@ -41,6 +41,8 @@
  }
  function renderDetail(){
   const s=step(),p=$('timeline-detail');p.dataset.phase=s.phase;p.replaceChildren();
+  const mapLink=el('a','source-button','Percorrer o mapa deste marco →');mapLink.href='mapa.html?marco='+s.id;
+  p.append(mapLink);
   const meta=el('div','event-meta'),chip=el('span','phase-chip',D.phases[s.phase]);meta.append(chip,el('span','event-date',s.date));
   const h=el('h3',null,s.title);h.id='event-title';h.tabIndex=-1;p.append(meta,h,el('p','event-body',s.body));renderChart(s,p);
   if(s.effect){const e=el('div','evidence');e.append(el('strong',null,'Efeito estimado da política'),el('div','feature-number','+'+s.effect.value+' '+s.effect.label),el('p','feature-label',s.effect.caption),el('p','chart-note',s.effect.note));p.append(e)}
