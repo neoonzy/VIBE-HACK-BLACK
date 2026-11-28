@@ -1,6 +1,6 @@
 'use strict';
-const series=[{year:2003,value:34,context:'Antes da lei federal, ações afirmativas já começavam a ser adotadas por instituições brasileiras.'},{year:2014,value:47.6,context:'Dois anos após a aprovação da Lei de Cotas, o perfil dos graduandos federais já registrava mudanças.'},{year:2018,value:51,context:'Pretos e pardos passaram a representar cerca de metade dos graduandos no universo pesquisado.'}];
-const source={andifes:'https://www.epsjv.fiocruz.br/node/10499',inep:'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/censo-da-educacao-superior/mec-e-inep-divulgam-resultado-do-censo-superior-2023/',law:'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm'};
+const series=window.LastroCatalog.educationSeries;
+const source=Object.fromEntries(Object.entries(window.LastroCatalog.sources).map(([id,s])=>[id,s.url]));
 const link=(url,label)=>'<a class="source-link" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
 const chapters=[
 {label:'Vozes',tag:'1997 / CULTURA COMO MEMÓRIA',title:'Uma denúncia que atravessou gerações.',body:'Em Capítulo 4, Versículo 3, os Racionais MC\'s retratam a exclusão da população negra do ensino superior. A música é um registro cultural de sua época e uma porta de entrada para investigar a realidade brasileira.',extra:'<div class="feature-number">1997</div><p class="feature-label">Sobrevivendo no Inferno · Racionais MC\'s</p><p class="note">O percentual mencionado na obra não é um ponto de uma série estatística comparável. Vamos investigar a mudança com pesquisas de perfil estudantil.</p>'},
