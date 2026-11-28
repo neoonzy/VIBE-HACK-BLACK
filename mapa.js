@@ -19,13 +19,16 @@ function mount(focus) {
     const ids = new Set(seed.route.map(s => s.id));
     for (const [i, step] of seed.route.entries()) {
       const local = topicMap(step.id, abolition.nodes);
-      const x = 720 + i * 1100, y = 530;
-      nodes.push({...local.center,x,y,main:true,group:step.id});
+      const heights = [530,620,475,550,650,535,455,590,610,480,545,640,530];
+      const offsets = [0,100,-40,130,-60,35,100,-45,65,-80,40,100,0];
+      const x = 720 + i * 1100 + (offsets[i] || 0), y = heights[i] || 530;
+      const slopes = [.12,-.32,.26,.08,-.25,-.18,.24,.06,-.29,.22,.10,-.26,.08];
+      nodes.push({...local.center,x,y,main:true,group:step.id,slope:slopes[i] || 0});
       const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
       for (const [j,n] of satellites.entries()) {
         if (nodes.some(v=>v.id===n.id)) continue;
-        const dx = (Math.floor(j/2)%3-1)*270;
-        const dy = (j%2===0?-1:1)*(280+Math.floor(j/6)*250);
+        const dx = (Math.floor(j/2)%3-1)*290;
+        const dy = (j%2===0?-1:1)*(310+Math.floor(j/6)*260);
         nodes.push({...n,x:x+dx,y:y+dy,group:step.id});
         edges.push([step.id,n.id,x+dx*.25,y+dy*.6]);
         const label=local.questions[n.id] || 'Conteúdo relacionado';
@@ -101,7 +104,12 @@ function mount(focus) {
     return el;
   }
 
-  if (topic) {
+  function threadSegment(a,b) {
+    const span=b.x-a.x;
+    const left=span*.36, right=span*.36;
+    return `C${a.x+left} ${a.y+left*a.slope} ${b.x-right} ${b.y-right*b.slope} ${b.x} ${b.y}`;
+  }
+  {
     const chronological = edges.filter(e => e[4]);
     const first = byId.get(chronological[0]?.[0]);
     if (first) {
@@ -109,33 +117,44 @@ function mount(focus) {
       let d = 'M'+first.x+' '+first.y;
       for (const [from,to,cx,cy] of chronological) {
         const a=byId.get(from), b=byId.get(to);
-        d += ` C${a.x+365} ${cy} ${b.x-365} ${cy} ${b.x} ${b.y}`;
+        d += ' '+threadSegment(a,b);
       }
       thread.setAttribute('d',d);
       thread.setAttribute('class','rail map-thread continuous-thread');
       tracks.append(thread);
     }
   }
+  const edgeViews = [];
   for (const [from, to, cx, cy, main] of edges) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', main ? `M${a.x} ${a.y} C${a.x+365} ${a.y+(cy-a.y)} ${b.x-365} ${b.y+(cy-b.y)} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    const distant = !main && a.group !== b.group;
+    const upper = Math.min(a.y,b.y,180)-90;
+    const curve = distant ? `M${a.x} ${a.y} C${a.x} ${upper} ${b.x} ${upper} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`;
+    path.setAttribute('d', main ? `M${a.x} ${a.y} ${threadSegment(a,b)}` : curve);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
     lights.setAttribute('class', 'pulse');
     tracks.append(lights);
+    if (!main) path.classList.add(distant?'distant-rail':'local-rail');
     if (main) {
       path.classList.add('map-thread');
       path.style.stroke = 'transparent';
       lights.style.display = 'none';
+    }
+    {
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
-        navigate(current === to ? from : to);
+        const destination=current===to?from:current===from?to:(Math.abs(byId.get(current).x-a.x)<Math.abs(byId.get(current).x-b.x)?from:to);
+        navigate(destination);
       });
       tracks.append(hit);
+      edgeViews.push({from,to,main,distant,path,lights,hit});
+      const label=(topic?.relations || abolition.relations).get(from+'/'+to) || 'Seguir fio histórico';
+      const tip=document.createElementNS(tracks.namespaceURI,'title');tip.textContent=label;hit.append(tip);
     }
     paths.set(from + '/' + to, {path, reverse:false});
     paths.set(to + '/' + from, {path, reverse:true});
@@ -187,10 +206,10 @@ function mount(focus) {
     world.append(card);
     cards.set(node.id, card);
     card.addEventListener('click', event => {
-      if (!event.target.closest('a,button') && (topic || byId.get(current).group===node.group || neighbors.get(current).includes(node.id))) navigate(node.id);
+      if (!event.target.closest('a,button') && true) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && (topic || byId.get(current).group===node.group || neighbors.get(current).includes(node.id))) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && true) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -228,7 +247,7 @@ function mount(focus) {
     if (value) value.textContent = Math.round(state.zoom * 100) + '%';
     updateSideThreads();
   });
-  if(!topic){world.style.width=abolition.width+'px';world.style.height=abolition.height+'px';tracks.setAttribute('width',abolition.width);tracks.setAttribute('height',abolition.height);}
+  if(!topic){world.classList.add('continuous');world.style.width=abolition.width+'px';world.style.height=abolition.height+'px';tracks.setAttribute('width',abolition.width);tracks.setAttribute('height',abolition.height);}
   if(topic) { const width=topic.route.length*1100+900; world.style.width=width+'px'; world.style.height='1400px'; tracks.setAttribute('width',width); tracks.setAttribute('height',1400); world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
   const zoomIn = viewport.querySelector('#map-zoom-in');
   const zoomOut = viewport.querySelector('#map-zoom-out');
@@ -251,13 +270,22 @@ function mount(focus) {
     target = null;
     animation = 0;
     camera.frame(id, groupIds(id));
+    const activeGroup=byId.get(id).group;
+    const exploring=!byId.get(id).main;
+    for(const e of edgeViews){
+      const incident=e.from===id||e.to===id;
+      const visible=!e.distant||incident && (exploring || focus);
+      for(const el of [e.path,e.lights,e.hit]){el.classList.toggle('edge-hidden',!visible);el.classList.toggle('edge-active',incident&&!e.main);el.classList.toggle('edge-muted',exploring&&!incident&&!e.main);}
+    }
+    world.classList.toggle('exploring',exploring);
     for (const [key, card] of cards) {
       card.classList.toggle('current', key === id);
+      card.classList.toggle('unrelated', exploring && byId.get(key).group!==activeGroup && !neighbors.get(id).includes(key));
       card.classList.toggle('connected', neighbors.get(id).includes(key));
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key);
+      const reachable = true;
       card.inert = !reachable;
       card.tabIndex = reachable && key !== id ? 0 : -1;
       card.setAttribute('aria-hidden',String(!reachable));
