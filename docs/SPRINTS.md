@@ -26,7 +26,7 @@ Sprints curtas, orientadas a entregas demonstráveis. A duração depende da equ
 - Cada sprint deve entregar um incremento utilizável, sem regressão da jornada anterior.
 
 ## Definition of done
-Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. S1 integrada à main; S2 implementada em branch de desenvolvimento, validação de navegador e revisão editorial pendentes. S3–S5 planejadas.
+Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. S1 e S2 integradas à main; refinamento temporal no PR #8. S3 em desenvolvimento sobre a branch temporal; S4–S5 planejadas. Validação de navegador e revisão editorial pendentes.
 
 ## Sprint 2 — critérios de aceitação
 - Busca ignora caixa e acentos, combina termos e filtros; estado vazio claro.
@@ -42,3 +42,19 @@ Código revisado, critérios testados, fontes auditadas, documentação atualiza
 - [x] Revelar dados conforme o marco e apresentar indicadores com seus denominadores.
 - [x] Distinguir mudança observada, avaliação de impacto e ausência de evidência.
 - [ ] Validar interação, reflow, teclado, contraste e revisão editorial em navegador.
+
+## Sprint 3 — Protagonismo e Futuro / Rotas de memória
+
+Meta: converter a cronologia selecionável da Sprint 2 em um percurso editorial contínuo, ligando memória, dados, políticas e ação local. Base: PR #8, preservando os 20 marcos e fontes. Sem dependências externas.
+
+| História | Entrega | Estado |
+| --- | --- | --- |
+| S3.1 | Scrollytelling nativo com palco temporal responsivo e mudança de atmosfera | Implementado |
+| S3.2 | Controle persistente, índice, seleção de percurso e links profundos | Implementado |
+| S3.3 | Comparação de até dois valores, notas metodológicas e lacunas explícitas | Implementado |
+| S3.4 | Painel de fontes e modo compacto alternativo | Implementado |
+| S3.5 | Diretório de Recife, perfis culturais, filtros e canais oficiais | Incremento inicial implementado |
+| S3.6 | Curadoria comunitária, oportunidades específicas com validade e mapa opcional | Pendente |
+| S3.7 | Teste em iPhone/Android/desktop, leitor de tela, foco, contraste e revisão editorial | Pendente |
+
+Aceite: 20 marcos em ordem; scroll atualiza ano; slider e índice levam ao marco; sem números interpolados; comparações não combinam denominadores distintos; fontes podem ser consultadas sem perder posição; busca sem acentos; nenhuma vaga anunciada sem confirmação; nenhuma coleta de localização. O mapa fica fora deste incremento até haver curadoria geográfica e consentimento.
