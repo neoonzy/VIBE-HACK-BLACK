@@ -32,4 +32,4 @@
 .curation-note{margin:64px 0;padding:28px 0;border-top:1px solid var(--line);max-width:75ch}
 .future-page :focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 @media(max-width:900px){.action-grid,.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.future-page .wrap{width:calc(100% - 32px)}.future-hero,.directory-head{grid-template-columns:1fr;gap:12px;padding-top:24px}.action-grid,.directory-grid{grid-template-columns:1fr}.action-grid button{min-height:110px}.directory-controls{grid-template-columns:1fr}.future-page .masthead nav{flex-wrap:wrap;gap:10px}.future-page .edition{display:none}.action-strip{margin-bottom:32px}}
+@media(max-width:540px){.future-page .wrap{width:calc(100% - 32px)}.future-hero,.directory-head{grid-template-columns:1fr;gap:12px;padding-top:24px}.action-grid,.directory-grid{grid-template-columns:1fr}.action-grid button{min-height:110px}.directory-controls{grid-template-columns:1fr}.action-strip{margin-bottom:32px}}

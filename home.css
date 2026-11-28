@@ -1,9 +1,9 @@
 /* Home: map-first editorial experience. Shared palette is kept in identidade.css. */
 .home .wrap{width:min(1240px,calc(100% - 64px))}
-.home .masthead{padding:16px 0;min-height:64px}
-.home .masthead nav{align-items:center;gap:clamp(12px,2vw,28px)}
-.home .masthead nav a{padding:8px 0;white-space:nowrap}
-.home-nav-primary{color:var(--hot);border-bottom:2px solid var(--hot)}
+
+
+
+
 .home-intro{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;padding:36px 0 28px}
 .home-intro .eyebrow{color:var(--dim);margin-bottom:16px}
 .home-intro h1{font-size:clamp(54px,7.5vw,104px);line-height:.91;letter-spacing:-.075em;margin:0}
@@ -65,9 +65,9 @@
 .home footer.wrap{flex-wrap:wrap;color:var(--dim)}
 .home footer>a:not(.brand){font-size:13px}
 .home-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:900px){.home .wrap{width:calc(100% - 40px)}.home-intro{gap:24px}.home .masthead .edition{display:none}.path-card{padding:15px}}
-@media(max-width:660px){.home .wrap{width:calc(100% - 28px)}.home .masthead{flex-wrap:wrap;gap:8px;padding:12px 0}.home .masthead nav{width:100%;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}.home .masthead nav a{font-size:12px;min-height:44px;display:flex;align-items:center}.home-intro{grid-template-columns:1fr;gap:10px;padding:23px 0 20px}.home-intro .eyebrow{font-size:10px;margin-bottom:12px}.home-intro h1{font-size:clamp(42px,11vw,66px);line-height:.98}.desktop-break{display:none}.home-intro-copy p{font-size:15px;margin:0 0 6px}.home-intro-copy .home-text-link{font-size:12px}.map-top{align-items:center;gap:8px;padding:12px 0}.map-top .eyebrow{font-size:9px;margin-bottom:5px}.map-top h2{font-size:22px}.map-open{white-space:normal;max-width:132px;gap:5px!important;font-size:12px!important;padding:9px!important}.map-shell{border-radius:12px}.map-bottom{align-items:flex-start;flex-direction:column;padding:12px;gap:8px}.home-counts{width:100%;justify-content:space-between;gap:6px;font-size:10px}.home-counts strong{font-size:17px}.map-bottom .home-text-link{font-size:12px}.home-map{margin-bottom:40px}.home-section-heading{grid-template-columns:1fr;gap:8px}.path-grid{grid-template-columns:1fr}.path-card{padding:18px}.path-art{height:60px}.home-alternate{margin-bottom:32px}.home-legacy{padding-bottom:24px}.home .future{margin-bottom:32px}.home footer.wrap{gap:12px}}
-@media(max-width:360px){.home .wrap{width:calc(100% - 20px)}.map-top h2{font-size:19px}.map-open{max-width:114px}.home-counts{font-size:9px}.home-counts strong{font-size:15px}.home .masthead nav a{font-size:11px}}
+@media(max-width:900px){.home .wrap{width:calc(100% - 40px)}.home-intro{gap:24px}.path-card{padding:15px}}
+@media(max-width:660px){.home .wrap{width:calc(100% - 28px)}.home-intro{grid-template-columns:1fr;gap:10px;padding:23px 0 20px}.home-intro .eyebrow{font-size:10px;margin-bottom:12px}.home-intro h1{font-size:clamp(42px,11vw,66px);line-height:.98}.desktop-break{display:none}.home-intro-copy p{font-size:15px;margin:0 0 6px}.home-intro-copy .home-text-link{font-size:12px}.map-top{align-items:center;gap:8px;padding:12px 0}.map-top .eyebrow{font-size:9px;margin-bottom:5px}.map-top h2{font-size:22px}.map-open{white-space:normal;max-width:132px;gap:5px!important;font-size:12px!important;padding:9px!important}.map-shell{border-radius:12px}.map-bottom{align-items:flex-start;flex-direction:column;padding:12px;gap:8px}.home-counts{width:100%;justify-content:space-between;gap:6px;font-size:10px}.home-counts strong{font-size:17px}.map-bottom .home-text-link{font-size:12px}.home-map{margin-bottom:40px}.home-section-heading{grid-template-columns:1fr;gap:8px}.path-grid{grid-template-columns:1fr}.path-card{padding:18px}.path-art{height:60px}.home-alternate{margin-bottom:32px}.home-legacy{padding-bottom:24px}.home .future{margin-bottom:32px}.home footer.wrap{gap:12px}}
+@media(max-width:360px){.home .wrap{width:calc(100% - 20px)}.map-top h2{font-size:19px}.map-open{max-width:114px}.home-counts{font-size:9px}.home-counts strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.home *{scroll-behavior:auto!important}}
 
 @media(max-width:660px){.home-map-frame{height:680px}.map-embed-top,.map-embed-note{padding:10px;gap:8px}.map-embed-note{flex-direction:column;align-items:flex-start}.map-embed-top .home-text-link{font-size:11px;white-space:nowrap}.map-embed-note .home-text-link{min-height:44px;align-items:center}}
