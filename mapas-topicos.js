@@ -48,7 +48,12 @@ export function topicMap(id, abolitionNodes) {
     }
   }
   if (id === 'liberdade') {
-    satellites.push({node:{...abolitionNodes.find(n => n.kind === 'person')}, label:'Quem mobilizou a imprensa pela abolição?'});
+    for(const n of abolitionNodes.filter(n=>['jose-do-patrocinio','luiz-gama','maria-firmina'].includes(n.id))) satellites.push({node:n,label:'Personalidade ligada à abolição'});
+  }
+  const catalog=window.LastroCatalog;
+  for(const relation of catalog.neighbors(catalog.catalogId(id))){
+    const node=abolitionNodes.find(n=>n.id===relation.id);
+    if(node&&!satellites.some(s=>s.node.id===node.id))satellites.push({node,label:relation.relation});
   }
   // Um nó de evidência mantém acessível o conteúdo específico deste marco.
   const evidence = {...center, mapId:null, id:id+'-evidencia', title:step.title, summary:step.body};
