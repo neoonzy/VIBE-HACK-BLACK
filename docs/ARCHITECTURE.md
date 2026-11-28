@@ -23,3 +23,6 @@ Servidor estático local; publicar em hospedagem estática posteriormente. Sem s
 
 ### Sprint 3
 A experiência imersiva mantém timeline-data.js como fonte única; immersive.js materializa os marcos em ordem, sincroniza controle discreto com scroll via requestAnimationFrame, abre diálogos nativos e integra o diretório future-data.js. O modo compacto permanece em historia-lista.html. Não há servidor, conta ou geolocalização.
+
+### ADR-004 — Fio histórico
+O módulo thread-model.js define relações editoriais com alvos existentes, matriz fracionária e posições cronológicas. thread.css adiciona a gramática visual. immersive.js sincroniza o palco, os marcos horizontais e a narrativa; sem dependência externa. As ilustrações abstratas não são documentos históricos.

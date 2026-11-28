@@ -10,7 +10,7 @@ Sem dependências de npm, chaves ou banco de dados nas sprints 1 e 2.
 ```bash
 git clone https://github.com/neoonzy/VIBE-HACK-BLACK.git
 cd VIBE-HACK-BLACK
-git checkout feat/lastro-sprint-3
+git checkout feat/lastro-fio-da-historia
 python3 -m http.server 8000
 ```
 
@@ -59,3 +59,6 @@ Na página Acervo, teste a busca `cotas`, `justica` e um termo inexistente; perc
 - `immersive.js` e `immersive.css`: interface nova, sem bibliotecas adicionais; reutilizam `timeline-data.js`.
 - `future-data.js`: diretório inicial de cinco canais institucionais; busca e filtro; sem mapa nem promessa de vaga ativa.
 - Validação de dados: `node tests/sprint3.test.cjs` (além dos testes anteriores). Testes de navegador e revisão editorial pendentes.
+
+## O fio da história
+Régua navegável, conexões editoriais entre temas, matriz de 100 unidades e série temporal com marco legislativo. Execute `node tests/thread.test.cjs`. O modo compacto e o diretório permanecem disponíveis. Validação visual e curadoria de fotografias pendentes.

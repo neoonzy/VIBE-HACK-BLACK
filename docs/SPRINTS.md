@@ -58,3 +58,10 @@ Meta: converter a cronologia selecionável da Sprint 2 em um percurso editorial 
 | S3.7 | Teste em iPhone/Android/desktop, leitor de tela, foco, contraste e revisão editorial | Pendente |
 
 Aceite: 20 marcos em ordem; scroll atualiza ano; slider e índice levam ao marco; sem números interpolados; comparações não combinam denominadores distintos; fontes podem ser consultadas sem perder posição; busca sem acentos; nenhuma vaga anunciada sem confirmação; nenhuma coleta de localização. O mapa fica fora deste incremento até haver curadoria geográfica e consentimento.
+
+## Refinamento da Sprint 3 — O fio da história
+- Linha contínua de cenas com gramática gráfica por fase (ilustração abstrata, não diagrama causal).
+- Régua horizontal de marcos, slider e controles sincronizados com a rolagem; ordem editorial, não escala cronológica.
+- Matriz de 100 unidades com preenchimento fracionário exato; gráfico temporal com eixo em anos e marco de 2012; nenhuma observação fabricada.
+- Conexões editoriais explícitas, inclusive entre percursos, em diálogo contextual com navegação direta.
+- Preservados modo compacto, fontes, acervo e diretório. Figma inacessível e fotografia documental não incluída sem curadoria de direitos. Validação de navegador, leitores de tela e revisão visual ainda necessárias.
