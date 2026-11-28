@@ -17,3 +17,12 @@ Servidor estático local; publicar em hospedagem estática posteriormente. Sem s
 
 ## ADR-002 — Acervo navegável sem infraestrutura
 `catalog.js` é a fonte de entidades, indicadores e relações versionadas. A interface original de educação reutiliza a série e os links do catálogo. `explorar.html` e `explore.js` expõem busca por termos normalizados e relações de vizinhança bidirecionais (rótulos de associação, não setas causais). Cada nó tem URL por hash; não há dados de usuário ou servidor. `explore.css` mantém o design original com layout adaptativo. A busca não é semântica; IA permanece para S4. Testes Node verificam integridade das referências e comportamento da busca.
+
+## ADR-003 — Narrativas temporais como entrada principal
+`historia.html`, `timeline.js`, `timeline.css` e `timeline-data.js` formam a camada narrativa, com marcos editoriais ordenados (slider ordinal, não escala temporal). Gráfico de série usa espaçamento proporcional aos anos e eixo de 0 a 100%. As barras oferecem alternativa textual e seleção. Métricas descritivas e estimativas causais são visualmente separadas. O acervo anterior permanece como exploração livre. A camada narrativa repete alguns dados do catálogo por enquanto; unificar a fonte de dados antes de ampliar temas. Sem dependências remotas.
+
+### Sprint 3
+A experiência imersiva mantém timeline-data.js como fonte única; immersive.js materializa os marcos em ordem, sincroniza controle discreto com scroll via requestAnimationFrame, abre diálogos nativos e integra o diretório future-data.js. O modo compacto permanece em historia-lista.html. Não há servidor, conta ou geolocalização.
+
+### ADR-004 — Fio histórico
+O módulo thread-model.js define relações editoriais com alvos existentes, matriz fracionária e posições cronológicas. thread.css adiciona a gramática visual. immersive.js sincroniza o palco, os marcos horizontais e a narrativa; sem dependência externa. As ilustrações abstratas não são documentos históricos.
