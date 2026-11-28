@@ -10,11 +10,11 @@ Sem dependências de npm, chaves ou banco de dados nas sprints 1 e 2.
 ```bash
 git clone https://github.com/neoonzy/VIBE-HACK-BLACK.git
 cd VIBE-HACK-BLACK
-git checkout feat/lastro-fio-da-historia
+git checkout main
 python3 -m http.server 8000
 ```
 
-Abra http://localhost:8000. Depois que o PR for integrado, utilize a branch main.
+Abra http://localhost:8000. O mapa também está disponível em /mapa.html.
 
 ## Primeiro incremento
 - Percurso interativo de acesso à universidade: Vozes, Mobilização, Transformação, Resultados e Futuro.
@@ -50,7 +50,8 @@ Abra http://localhost:8000. Depois que o PR for integrado, utilize a branch main
 5. Confira console, contraste e leitor de tela.
 
 Status: sprints 1 e 2 implementadas; sintaxe JS verificada, testes de navegador e revisão editorial com público ainda pendentes. Não há IA, mapa, contas, parcerias confirmadas ou oportunidades verificadas em tempo real neste incremento.
-\n
+
+
 Na página Acervo, teste a busca `cotas`, `justica` e um termo inexistente; percorra os cinco marcos de Justiça; selecione cada indicador; abra relações, use voltar/avançar do navegador e confira links diretos. Testes de interface em navegador continuam pendentes.
 
 ## Sprint 3 — Rotas de memória
@@ -62,3 +63,6 @@ Na página Acervo, teste a busca `cotas`, `justica` e um termo inexistente; perc
 
 ## O fio da história
 Régua navegável, conexões editoriais entre temas, matriz de 100 unidades e série temporal com marco legislativo. Execute `node tests/thread.test.cjs`. O modo compacto e o diretório permanecem disponíveis. Validação visual e curadoria de fotografias pendentes.
+
+## Integração do conhecimento
+`timeline-data.js` mantém indicadores e fontes compartilhadas. `catalog.js` projeta os 20 marcos, conserva IDs públicos e contém os cinco registros do mapa da abolição; `mapa-dados.js` define geometria e adapta os registros. Consulte `mapa.html#territorios-quilombolas`. Execute todos os testes com `node --test tests/*.test.cjs`. Validação editorial, revisão das imagens e iPhone físico permanecem pendentes.

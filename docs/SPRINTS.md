@@ -26,7 +26,7 @@ Sprints curtas, orientadas a entregas demonstráveis. A duração depende da equ
 - Cada sprint deve entregar um incremento utilizável, sem regressão da jornada anterior.
 
 ## Definition of done
-Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. S1 e S2 integradas à main; refinamento temporal no PR #8. S3 em desenvolvimento sobre a branch temporal; S4–S5 planejadas. Validação de navegador e revisão editorial pendentes.
+Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. S1 e S2 integradas à main; refinamento temporal no PR #8. S3 parcialmente integrada à main via PRs #14 e #17; S4 adiada para após o hackathon; S5 parcialmente executada. Validação de navegador e revisão editorial pendentes.
 
 ## Sprint 2 — critérios de aceitação
 - Busca ignora caixa e acentos, combina termos e filtros; estado vazio claro.
@@ -65,3 +65,6 @@ Aceite: 20 marcos em ordem; scroll atualiza ano; slider e índice levam ao marco
 - Matriz de 100 unidades com preenchimento fracionário exato; gráfico temporal com eixo em anos e marco de 2012; nenhuma observação fabricada.
 - Conexões editoriais explícitas, inclusive entre percursos, em diálogo contextual com navegação direta.
 - Preservados modo compacto, fontes, acervo e diretório. Figma inacessível e fotografia documental não incluída sem curadoria de direitos. Validação de navegador, leitores de tela e revisão visual ainda necessárias.
+
+### Integração — issue #11
+Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartilhados e projeções para os 20 marcos. O registro quilombola usa a segunda apuração do Censo 2022. Aceite técnico: integridade, busca e links diretos. Ainda é necessário revisar conteúdo e créditos com a curadoria (#12), validar no iPhone (#10/#6) e testar a publicação.

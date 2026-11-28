@@ -58,10 +58,8 @@ function mount(focus) {
       a.dataset.map = step.id;
       a.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (step.id !== current) {
-          event.preventDefault();
-          if (byId.has(step.id)) navigate(step.id);
-        }
+        event.preventDefault();
+        if (step.id !== current && byId.has(step.id)) navigate(step.id);
       });
       a.setAttribute('aria-label', step.date + ' · ' + step.title);
       if (i === topic.index) a.setAttribute('aria-current','step');
@@ -186,11 +184,11 @@ function mount(focus) {
     card.append(caption);
     world.append(card);
     cards.set(node.id, card);
-    card.addEventListener('click', () => {
-      navigate(node.id);
+    card.addEventListener('click', event => {
+      if (!event.target.closest('a,button') && (topic || neighbors.get(current).includes(node.id))) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if ((event.key === 'Enter' || event.key === ' ') && neighbors.get(current).includes(node.id)) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && (topic || neighbors.get(current).includes(node.id))) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -221,21 +219,6 @@ function mount(focus) {
 
   function drawSideThreads() {
     viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
-    if (topic) return;
-    return;
-    for (const direction of [1,-1]) {
-      const next = topic.route[topic.index + direction];
-      if (!next) continue;
-      const button = element('button',direction > 0 ? '→' : '←');
-      button.type = 'button';
-      button.className = 'side-thread ' + (direction > 0 ? 'forward' : 'backward');
-      button.dataset.date = next.date;
-      button.setAttribute('aria-label','Seguir o fio até ' + next.date + ' · ' + next.title);
-      button.title = button.getAttribute('aria-label');
-      button.addEventListener('click', () => navigate(next.id));
-      viewport.append(button);
-    }
-    updateSideThreads();
   }
 
   camera = createMapCamera(viewport,world,nodes,state => {
@@ -243,13 +226,13 @@ function mount(focus) {
     if (value) value.textContent = Math.round(state.zoom * 100) + '%';
     updateSideThreads();
   });
-  if(topic) { world.style.width=(topic.route.length*1100+900)+'px'; world.style.height='1400px'; world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
+  if(topic) { const width=topic.route.length*1100+900; world.style.width=width+'px'; world.style.height='1400px'; tracks.setAttribute('width',width); tracks.setAttribute('height',1400); world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
   const zoomIn = viewport.querySelector('#map-zoom-in');
   const zoomOut = viewport.querySelector('#map-zoom-out');
   const fitButton = viewport.querySelector('#map-fit');
   zoomIn?.addEventListener('click', () => camera.zoomCenter(1.25));
   zoomOut?.addEventListener('click', () => camera.zoomCenter(.8));
-  fitButton?.addEventListener('click', () => camera.frame(current));
+  fitButton?.addEventListener('click', () => camera.frame(current, groupIds(current)));
   function onResize() {
     if (camera.hasManualPosition()) camera.set(camera.get(),camera.get().zoom);
     else camera.frame(current, groupIds(current));
@@ -272,7 +255,7 @@ function mount(focus) {
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = true;
+      const reachable = topic ? key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key) : key === id || neighbors.get(id).includes(key);
       card.inert = !reachable;
       card.tabIndex = reachable && key !== id ? 0 : -1;
       card.setAttribute('aria-hidden',String(!reachable));
@@ -285,7 +268,7 @@ function mount(focus) {
     for (const key of neighbors.get(id)) {
       const button = element('button', '');
       button.type = 'button';
-      const relation = topic?.relations.get(id + '/' + key) || questions[key];
+      const relation = (topic?.relations || abolition.relations).get(id + '/' + key) || questions[key];
       button.append(element('small', relation), element('strong', byId.get(key).title + ' →'));
       if (isMapGate(key)) {
         button.className = 'route-gate';
@@ -294,7 +277,12 @@ function mount(focus) {
       button.addEventListener('click', () => navigate(key));
       routes.append(button);
     }
-    for(const marker of document.querySelectorAll('[data-map]')) marker.setAttribute('aria-current',marker.dataset.map===byId.get(id).group?'step':'false');
+    for(const marker of document.querySelectorAll('[data-map]')) {
+      const selected=marker.dataset.map===byId.get(id).group;
+      marker.setAttribute('aria-current',selected?'step':'false');
+      if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
+    }
+    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('.chronicle').href='historia.html#'+topic.theme+'/'+step.id;document.querySelector('h1').textContent=(topic.theme==='educacao'?'Educação':'Justiça')+' · '+step.title;}}
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
@@ -345,7 +333,7 @@ function mount(focus) {
   }
 
   function navigate(id) {
-    if (target || id === current) return;
+    if (target || id === current || !byId.has(id)) return;
     if (switching) return;
     if (isMapGate(id)) {
       const next = byId.get(id);
@@ -391,7 +379,9 @@ function mount(focus) {
         content.append(sourceLink(label + ' · ' + step.date, 'historia.html#' + theme + '/' + step.id));
       }
     }
-    if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo.'));
+    const catalogId=window.LastroCatalog.catalogId(node.id.replace(/-evidencia$/,''));
+    if(window.LastroCatalog.nodes.some(n=>n.id===catalogId))content.append(sourceLink('Consultar no acervo →','explorar.html#'+catalogId));
+    if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
   }
 
