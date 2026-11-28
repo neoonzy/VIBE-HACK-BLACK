@@ -38,9 +38,9 @@
   if(n.id==='racionais')s.append(el('p','feature-label',"Referência cultural: Racionais MC's, Sobrevivendo no Inferno, 1997."));
   p.append(s);
   if(n.mapHref){const a=el('a','source-link','Explorar mapa histórico ↗');a.href=n.mapHref;p.append(a)}
-  for(const ref of n.timelineRefs||[]){const a=el('a','source-link',ref.date+' · '+ref.title+' ↗');a.href='historia.html#'+ref.theme+'/'+ref.id;p.append(a);const map=el('a','source-link','Mapa deste marco ↗');map.href='mapa.html?marco='+ref.id;p.append(map)}
-  const actions=window.LastroFuture.related(n.id);if(actions.length){const a=el('a','source-link','Caminhos de ação relacionados ('+actions.length+') ↗');a.href='futuro.html?marco='+encodeURIComponent(n.id)+'#buscar';p.append(a)}
-  if(n.topic==='educacao'){const a=el('a','source-link','Abrir jornada original de educação ↗');a.href='index.html#journey';p.append(a)}
+  for(const ref of n.timelineRefs||[]){const a=el('a','source-link',ref.date+' · '+ref.title+' ↗');a.href='historia.html#'+ref.theme+'/'+ref.id;p.append(a);const map=el('a','source-link','Mapa deste acontecimento ↗');map.href='mapa.html?marco='+ref.id;p.append(map)}
+  const actions=window.LastroFuture.related(n.id);if(actions.length){const a=el('a','source-link','Iniciativas e oportunidades relacionadas ('+actions.length+') ↗');a.href='futuro.html?marco='+encodeURIComponent(n.id)+'#buscar';p.append(a)}
+  if(n.topic==='educacao'){const a=el('a','source-link','Conheça a história do acesso à educação ↗');a.href='index.html#journey';p.append(a)}
  }
  function renderGraph(){
   const n=byId.get(active),g=$('graph'),neighbors=el('div','graph-neighbors');g.replaceChildren(el('div','graph-center',n.title),neighbors);
