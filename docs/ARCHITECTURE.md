@@ -29,3 +29,6 @@ O módulo thread-model.js define relações editoriais com alvos existentes, mat
 
 ### ADR-005 — Integração incremental do conhecimento
 Indicadores quantitativos e fontes são compartilhados a partir de timeline-data.js; catalog.js projeta os marcos com aliases para preservar URLs e mantém os cinco registros históricos usados pelo mapa. mapa-dados.js contém geometria e adapta o catálogo; thread-model.js mantém relações da cronologia. O catálogo ainda mantém textos editoriais legados para os registros antigos, evitando alterações silenciosas de conteúdo. A unificação completa da redação e metadados de fontes é etapa posterior. Não há coleta de localização nem cartografia geográfica.
+
+### Núcleos pernambucanos
+O catálogo mantém conteúdo e relações; mapa-dados.js associa cada registro a um único núcleo de até quatro elementos. O enquadramento é local ao núcleo e os links conectam grupos. Os 20 marcos cronológicos e IDs anteriores não mudam.

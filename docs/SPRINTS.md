@@ -71,3 +71,6 @@ Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartil
 
 ### Ampliação do mapa de memória
 21 registros em seis núcleos temáticos; 8 novas personalidades, 7 marcos históricos e um recorte estadual do Censo 2022. Seleção por núcleos, conexões editoriais, referências e comparação Pernambuco/Brasil. Curadoria de retratos e validação visual permanecem pendentes.
+
+### Ampliação pernambucana
+12 novos registros, incluindo 5 personalidades e 7 marcos/instituições/organizações. 4 núcleos regionais e fontes revisadas para os novos conteúdos; 33 registros em 10 núcleos no total. Revisão comunitária e retratos permanecem pendentes.
