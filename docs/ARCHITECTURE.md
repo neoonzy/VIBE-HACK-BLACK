@@ -32,3 +32,6 @@ Indicadores quantitativos e fontes são compartilhados a partir de timeline-data
 
 ### Núcleos pernambucanos
 O catálogo mantém conteúdo e relações; mapa-dados.js associa cada registro a um único núcleo de até quatro elementos. O enquadramento é local ao núcleo e os links conectam grupos. Os 20 marcos cronológicos e IDs anteriores não mudam.
+
+### Fio orgânico e integração dos núcleos
+O fio contínuo liga os dez núcleos por ordem editorial, não por cronologia estrita ou causalidade. As 51 relações históricas do catálogo são preservadas; segmentos adicionais são apenas navegação. O mapa de Educação e Justiça agrega registros relacionados do catálogo, incluindo personalidades. O enquadramento permanece local e o índice fornece navegação por teclado entre núcleos.

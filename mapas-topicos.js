@@ -47,8 +47,10 @@ export function topicMap(id, abolitionNodes) {
       satellites.push({node:card(neighbor, theme), label:'Sequência do percurso'});
     }
   }
-  if (id === 'liberdade') {
-    satellites.push({node:{...abolitionNodes.find(n => n.kind === 'person')}, label:'Quem mobilizou a imprensa pela abolição?'});
+  const catalog=window.LastroCatalog;
+  for(const relation of catalog.neighbors(catalog.catalogId(id))){
+    const node=abolitionNodes.find(n=>n.id===relation.id);
+    if(node&&!satellites.some(s=>s.node.id===node.id))satellites.push({node,label:relation.relation});
   }
   // Um nó de evidência mantém acessível o conteúdo específico deste marco.
   const evidence = {...center, mapId:null, id:id+'-evidencia', title:step.title, summary:step.body};
