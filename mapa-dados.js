@@ -9,7 +9,7 @@ groups.forEach((g,i)=>{
  const heights=[530,620,475,550,650,535,455,590,610,480];
  const slopes=[.12,-.32,.26,.08,-.25,-.18,.24,.06,-.29,.22];
  const x=600+i*1100+(offsets[i%offsets.length]||0),y=heights[i%heights.length];
- const slots=[[0,0],[-270,-295],[270,-295],[0,310]];
+ const slots=[[0,0],[-250,-300],[250,-300],[0,330]];
  g.ids.forEach((id,j)=>geometry.set(id,{x:x+slots[j][0],y:y+slots[j][1],group:g.id,main:j===0,slope:slopes[i%slopes.length]}));
 });
 export const width=groups.length*1100+900,height=1400;

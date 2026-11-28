@@ -31,8 +31,8 @@ function mount(focus) {
           if(!edges.some(([a,b])=>(a===step.id&&b===n.id)||(a===n.id&&b===step.id))){edges.push([step.id,n.id,(x+existing.x)/2,(y+existing.y)/2+70]);const label=local.questions[n.id]||'Conteúdo relacionado';relations.set(step.id+'/'+n.id,label);relations.set(n.id+'/'+step.id,label)}
           continue;
         }
-        const dx = (Math.floor(j/2)%3-1)*270;
-        const dy = (j%2===0?-1:1)*(280+Math.floor(j/6)*250);
+        const dx = (Math.floor(j/2)%3-1)*290;
+        const dy = (j%2===0?-1:1)*(310+Math.floor(j/6)*260);
         nodes.push({...n,x:x+dx,y:y+dy,group:step.id});
         edges.push([step.id,n.id,x+dx*.25,y+dy*.6]);
         const label=local.questions[n.id] || 'Conteúdo relacionado';
@@ -128,26 +128,37 @@ function mount(focus) {
       tracks.append(thread);
     }
   }
+  const edgeViews = [];
   for (const [from, to, cx, cy, main] of edges) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', main ? `M${a.x} ${a.y} ${threadSegment(a,b)}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    const distant = !main && a.group !== b.group;
+    const upper = Math.min(a.y,b.y,180)-90;
+    const curve = distant ? `M${a.x} ${a.y} C${a.x} ${upper} ${b.x} ${upper} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`;
+    path.setAttribute('d', main ? `M${a.x} ${a.y} ${threadSegment(a,b)}` : curve);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
     lights.setAttribute('class', 'pulse');
     tracks.append(lights);
+    if (!main) path.classList.add(distant?'distant-rail':'local-rail');
     if (main) {
       path.classList.add('map-thread');
       path.style.stroke = 'transparent';
       lights.style.display = 'none';
+    }
+    {
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
-        navigate(current === to ? from : to);
+        const destination=current===to?from:current===from?to:(Math.abs(byId.get(current).x-a.x)<Math.abs(byId.get(current).x-b.x)?from:to);
+        navigate(destination);
       });
       tracks.append(hit);
+      edgeViews.push({from,to,main,distant,path,lights,hit});
+      const label=(topic?.relations || abolition.relations).get(from+'/'+to) || 'Seguir fio histórico';
+      const tip=document.createElementNS(tracks.namespaceURI,'title');tip.textContent=label;hit.append(tip);
     }
     paths.set(from + '/' + to, {path, reverse:false});
     paths.set(to + '/' + from, {path, reverse:true});
@@ -199,10 +210,10 @@ function mount(focus) {
     world.append(card);
     cards.set(node.id, card);
     card.addEventListener('click', event => {
-      if (!event.target.closest('a,button')  ) navigate(node.id);
+      if (!event.target.closest('a,button')) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && true) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -263,8 +274,17 @@ function mount(focus) {
     target = null;
     animation = 0;
     camera.frame(id, groupIds(id));
+    const activeGroup=byId.get(id).group;
+    const exploring=!byId.get(id).main;
+    for(const e of edgeViews){
+      const incident=e.from===id||e.to===id;
+      const visible=!e.distant||incident && (exploring || focus);
+      for(const el of [e.path,e.lights,e.hit]){el.classList.toggle('edge-hidden',!visible);el.classList.toggle('edge-active',incident&&!e.main);el.classList.toggle('edge-muted',exploring&&!incident&&!e.main);}
+    }
+    world.classList.toggle('exploring',exploring);
     for (const [key, card] of cards) {
       card.classList.toggle('current', key === id);
+      card.classList.toggle('unrelated', exploring && byId.get(key).group!==activeGroup && !neighbors.get(id).includes(key));
       card.classList.toggle('connected', neighbors.get(id).includes(key));
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
@@ -316,6 +336,8 @@ function mount(focus) {
     const destination = camera.frameState(id, groupIds(id));
     const originNode = byId.get(oldId);
     const finalNode = byId.get(id);
+    // A ligação distante pode estar oculta antes da viagem.
+    edge?.path.classList.remove('edge-hidden','edge-muted');
     const length = edge?.path.getTotalLength() || 0;
     const started = performance.now();
     target = id;
