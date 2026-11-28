@@ -34,6 +34,8 @@
   const s=el('div','node-source');n.sources.forEach(id=>s.append(anchor(C.sources[id])));
   if(n.id==='racionais')s.append(el('p','feature-label',"Referência cultural: Racionais MC's, Sobrevivendo no Inferno, 1997."));
   p.append(s);
+  if(n.mapHref){const a=el('a','source-link','Explorar mapa histórico ↗');a.href=n.mapHref;p.append(a)}
+  for(const ref of n.timelineRefs||[]){const a=el('a','source-link',ref.date+' · '+ref.title+' ↗');a.href='historia.html#'+ref.theme+'/'+ref.id;p.append(a);const map=el('a','source-link','Mapa deste marco ↗');map.href='mapa.html?marco='+ref.id;p.append(map)}
   if(n.topic==='educacao'){const a=el('a','source-link','Abrir jornada original de educação ↗');a.href='index.html#journey';p.append(a)}
  }
  function renderGraph(){
