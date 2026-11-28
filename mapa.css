@@ -172,3 +172,17 @@ dialog::backdrop{background:#000b}dialog form{text-align:right}dialog h2{font-si
 
 /* A growing historical graph is explored one thematic nucleus at a time. */
 .continuous-periods button{flex:0 0 auto;min-width:96px;padding:.5rem .7rem}.person-initials{display:grid;place-items:center;width:5.7rem;height:5.7rem;border:3px solid var(--hot);border-radius:50%;margin:0 auto;background:var(--panel);color:var(--amber);font:700 1.65rem ui-monospace,monospace}.node:not(.current)[tabindex="0"]{cursor:pointer}.periods{position:relative}.continuous-periods{scrollbar-width:thin} 
+
+/* Constelações: a topologia continua completa; só relações distantes incidentes são reveladas. */
+#world.continuous .edge-hidden{display:none!important;pointer-events:none!important}
+#world.continuous .local-rail{stroke:#b78a58;stroke-dasharray:6 8;opacity:.7}
+#world.continuous .distant-rail{stroke:#ffbf72;stroke-width:4;stroke-dasharray:12 7;opacity:1}
+#world.continuous .rail.edge-active{stroke:#ffd08b;stroke-width:5;opacity:1}
+#world.continuous .rail.edge-muted{opacity:.18}
+#world.continuous .pulse{display:none}
+#world.continuous .node.unrelated{opacity:.35}
+#world.continuous .node.unrelated:hover{opacity:1}
+#world.continuous .thread-hit{stroke:transparent;fill:none;pointer-events:stroke;cursor:pointer}
+#world.continuous .thread-hit:hover{stroke:#ffc47755}
+#world.continuous .continuous-thread{filter:drop-shadow(0 0 5px #d98b3d88);pointer-events:none}
+#world.continuous .rail.traveling{stroke:#ffe0a7;stroke-width:6;opacity:1}
