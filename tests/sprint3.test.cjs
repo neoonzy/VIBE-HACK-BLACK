@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const F=require('../future-data.js'),D=require('../timeline-data.js');
+assert.equal(F.items.length,5);
+assert.equal(new Set(F.items.map(i=>i.id)).size,F.items.length);
+assert.ok(F.items.every(i=>i.url.startsWith('https://')&&i.location&&i.description));
+assert.equal(F.search('maracatu')[0].id,'maracatu');
+assert.equal(F.search('EDUCACAO','Educação')[0].id,'proaes');
+assert.equal(F.search('inexistente').length,0);
+assert.equal(F.search('','Cultura').length,2);
+assert.equal(Object.values(D.routes).flat().length,20);
+console.log('OK: future directory filters and route integrity.');

@@ -21,3 +21,11 @@ Revisar periodicamente links, recortes e data de publicação. Não criar uma li
 - Mello (2022): https://doi.org/10.1257/pol.20190639 — pp. 168 e 183, expansão de reservas de 0 a 50% estimada em +7 p.p. na proporção de ingressantes não brancos de escola pública no curso médio. Dados de instituições públicas 2010–2015; não confundir com série Andifes. Texto: https://www.anpec.org.br/haralambos/2022/submissao/arquivos/013-d1ef7c0c4ab4adb02bd1a9542924bbe5.pdf
 - IBGE (2019): https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25989-pretos-ou-pardos-estao-mais-escolarizados-mas-desigualdade-em-relacao-aos-brancos-permanece — em 2018, 36,1% dos jovens brancos e 18,3% dos pretos/pardos de 18 a 24 anos frequentavam ou haviam concluído ensino superior. Não usar como denominador de composição dos graduandos.
 - STF, Tema 506: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4034145&numeroTema=506 — decisão histórica de 2024, não avaliação de seus efeitos.
+
+## Diretório inicial — Recife (Sprint 3)
+Canais consultados em 28/11/2026. Não são vagas confirmadas, nem parcerias.
+- Ibram: https://www.gov.br/museus/pt-br/museus-ibram/museu-da-abolicao
+- Iphan: https://bcr.iphan.gov.br/bens-culturais/maracatu-nacao/
+- Prefeitura: https://conecta.recife.pe.gov.br/servico/845
+- UFPE: https://www.ufpe.br/proaes
+- Secult-PE: https://www.cultura.pe.gov.br/

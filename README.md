@@ -10,7 +10,7 @@ Sem dependências de npm, chaves ou banco de dados nas sprints 1 e 2.
 ```bash
 git clone https://github.com/neoonzy/VIBE-HACK-BLACK.git
 cd VIBE-HACK-BLACK
-git checkout feat/lastro-timeline
+git checkout feat/lastro-sprint-3
 python3 -m http.server 8000
 ```
 
@@ -52,3 +52,10 @@ Abra http://localhost:8000. Depois que o PR for integrado, utilize a branch main
 Status: sprints 1 e 2 implementadas; sintaxe JS verificada, testes de navegador e revisão editorial com público ainda pendentes. Não há IA, mapa, contas, parcerias confirmadas ou oportunidades verificadas em tempo real neste incremento.
 \n
 Na página Acervo, teste a busca `cotas`, `justica` e um termo inexistente; percorra os cinco marcos de Justiça; selecione cada indicador; abra relações, use voltar/avançar do navegador e confira links diretos. Testes de interface em navegador continuam pendentes.
+
+## Sprint 3 — Rotas de memória
+- `historia.html`: narrativa vertical com palco temporal sticky no desktop, anos tipográficos no mobile, controle fixo de marcos, índice e fontes em diálogo.
+- `historia-lista.html`: experiência compacta anterior preservada.
+- `immersive.js` e `immersive.css`: interface nova, sem bibliotecas adicionais; reutilizam `timeline-data.js`.
+- `future-data.js`: diretório inicial de cinco canais institucionais; busca e filtro; sem mapa nem promessa de vaga ativa.
+- Validação de dados: `node tests/sprint3.test.cjs` (além dos testes anteriores). Testes de navegador e revisão editorial pendentes.

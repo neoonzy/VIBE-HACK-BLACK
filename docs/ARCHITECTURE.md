@@ -20,3 +20,6 @@ Servidor estático local; publicar em hospedagem estática posteriormente. Sem s
 
 ## ADR-003 — Narrativas temporais como entrada principal
 `historia.html`, `timeline.js`, `timeline.css` e `timeline-data.js` formam a camada narrativa, com marcos editoriais ordenados (slider ordinal, não escala temporal). Gráfico de série usa espaçamento proporcional aos anos e eixo de 0 a 100%. As barras oferecem alternativa textual e seleção. Métricas descritivas e estimativas causais são visualmente separadas. O acervo anterior permanece como exploração livre. A camada narrativa repete alguns dados do catálogo por enquanto; unificar a fonte de dados antes de ampliar temas. Sem dependências remotas.
+
+### Sprint 3
+A experiência imersiva mantém timeline-data.js como fonte única; immersive.js materializa os marcos em ordem, sincroniza controle discreto com scroll via requestAnimationFrame, abre diálogos nativos e integra o diretório future-data.js. O modo compacto permanece em historia-lista.html. Não há servidor, conta ou geolocalização.
