@@ -2,6 +2,10 @@
 (function(root){
 'use strict';
 const sources={
+ quilombolas:{name:'IBGE — O Brasil Quilombola, Censo 2022 (segunda apuração)',url:'https://www.ibge.gov.br/brasil-quilombola/'},
+ palmares:{name:'Fundação Cultural Palmares · Quilombo',url:'https://www.gov.br/palmares/pt-br/departamentos/protecao-preservacao-e-articulacao/serra-da-barriga-1/quilombo'},
+ frente:{name:'Revista Brasileira de Educação · Frente Negra Brasileira e a questão da educação',url:'https://ri.ufs.br/bitstream/riufs/20797/2/FrenteNegraBrasileiraEducacao.pdf'},
+ patrocinio:{name:'Biblioteca Nacional · O abolicionista José do Patrocínio',url:'https://bndigital.bn.gov.br/artigos/o-abolicionista-jose-do-patrocinio/'},
  terras:{name:'Lei de Terras — 1850',url:'https://www.planalto.gov.br/ccivil_03/leis/lim/lim601.htm'},
  ab:{name:'Lei Áurea — 1888',url:'https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm'},
  andifes:{name:'Fiocruz / Andifes — perfil dos graduandos',url:'https://www.epsjv.fiocruz.br/node/10499'},
@@ -42,6 +46,7 @@ const justice=[
 {id:'j-direitos',year:2026,date:'Presente',phase:'acao',title:'Acesso à orientação e à defesa',body:'A Defensoria Pública de Pernambuco oferece serviços de assistência jurídica. Consulte os canais oficiais; esta página é educativa, não oferece aconselhamento para casos individuais.',bridge:'Conhecer o funcionamento das instituições pode ajudar a localizar serviços de apoio.',sources:['defense']}
 ];
 const charts={
+ quilombolas:{title:'Local de residência da população quilombola, Brasil — Censo 2022',kind:'bars',rows:[{label:'Dentro de territórios oficialmente delimitados',value:12.61},{label:'Fora de territórios oficialmente delimitados',value:87.39}],note:'IBGE, segunda apuração: 167.769 de 1.330.186 pessoas quilombolas. Delimitação formal até 31/07/2022; não equivale a titulação definitiva nem à proporção de comunidades reconhecidas.'},
  composition:{title:'Estudantes pretos e pardos nas instituições federais pesquisadas',kind:'series',rows:[{label:'2003',year:2003,value:34},{label:'2014',year:2014,value:47.6},{label:'2018',year:2018,value:51}],note:'Andifes / Fiocruz. Valores arredondados. Percentual de graduandos, não taxa de acesso da população.'},
  gap:{title:'Jovens de 18 a 24 anos no superior ou com superior concluído, 2018',kind:'bars',rows:[{label:'Brancos',value:36.1},{label:'Pretos e pardos',value:18.3}],note:'IBGE. Percentual dentro de cada grupo racial e etário.'},
  completion:{title:'Conclusão até 2023 — coorte ingressante em 2014',kind:'bars',rows:[{label:'Cotistas',value:51},{label:'Não cotistas',value:41}],note:'Inep. Rede federal; comparação por modalidade de ingresso.'},

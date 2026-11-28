@@ -1,31 +1,28 @@
 /* Acervo editorial versionado. As relações não implicam causalidade. */
 (function(root){
 'use strict';
-const sources={
- andifes:{name:'Andifes / EPSJV-Fiocruz',year:2022,url:'https://www.epsjv.fiocruz.br/node/10499'},
- inep:{name:'Inep — Censo Superior 2023',year:2024,url:'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/censo-da-educacao-superior/mec-e-inep-divulgam-resultado-do-censo-superior-2023/'},
- law:{name:'Lei 12.711/2012 — texto consolidado',year:2012,url:'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm'},
- drugs:{name:'Lei 11.343/2006 — Câmara dos Deputados',year:2006,url:'https://www2.camara.leg.br/legin/fed/lei/2006/lei-11343-23-agosto-2006-545399-normaatualizada-pl.html'},
- ipea:{name:'Ipea / MJSP — perfil e produção de provas',year:2023,url:'https://agenciagov.ebc.com.br/noticias/202309/pesquisa-traca-perfil-de-pessoas-processadas-em-acoes-criminais-por-trafico-de-drogas'},
- stf:{name:'STF — Tema 506, informativo 1143',year:2024,url:'https://www.stf.jus.br/arquivo/informativo/documento/informativo1143.htm'},
- defense:{name:'Defensoria Pública de Pernambuco — área criminal',url:'https://www.defensoria.pe.def.br/criminal/'},
- ufpe:{name:'UFPE — PROAES',url:'https://www.ufpe.br/proaes'},
- abolition:{name:'Lei Áurea — Lei 3.353/1888',year:1888,url:'https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm'}
-};
-const educationSeries=[
-{year:2003,value:34,context:'Antes da lei federal, ações afirmativas já começavam a ser adotadas por instituições brasileiras.'},
-{year:2014,value:47.6,context:'Dois anos após a aprovação da Lei de Cotas, o perfil dos graduandos federais já registrava mudanças.'},
-{year:2018,value:51,context:'Pretos e pardos passaram a representar cerca de metade dos graduandos no universo pesquisado.'}
+const D=typeof module!=='undefined'&&module.exports?require('./timeline-data.js'):root.LastroTimeline;
+const T=typeof module!=='undefined'&&module.exports?require('./thread-model.js'):root.LastroThread;
+const sources={...D.sources,law:D.sources.cotas,drugs:D.sources.law,ipea:D.sources.ipeaNews,ufpe:D.sources.proaes,abolition:D.sources.ab};
+const contexts=[
+'Antes da lei federal, ações afirmativas já começavam a ser adotadas por instituições brasileiras.',
+'Dois anos após a aprovação da Lei de Cotas, o perfil dos graduandos federais já registrava mudanças.',
+'Pretos e pardos passaram a representar cerca de metade dos graduandos no universo pesquisado.'
 ];
+const educationSeries=D.charts.composition.rows.map((r,i)=>({year:r.year,value:r.value,context:contexts[i]}));
 const metrics=[
-{id:'edu-2003',value:34,label:'2003',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
-{id:'edu-2014',value:47.6,label:'2014',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
-{id:'edu-2018',value:51,label:'2018',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
-{id:'concl-cota',value:51,label:'Cotistas',population:'Coorte ingressante em 2014 na rede federal, conclusão até 2023',source:'inep'},
-{id:'concl-outros',value:41,label:'Não cotistas',population:'Coorte ingressante em 2014 na rede federal, conclusão até 2023',source:'inep'},
-{id:'justice-race',value:68.7,label:'Réus não brancos',population:'Processos da Justiça estadual com informação de raça/cor disponível, decisões de 2019',source:'ipea'},
-{id:'justice-age',value:73.6,label:'Réus até 30 anos',population:'Processos da Justiça estadual com informação de idade disponível, decisões de 2019',source:'ipea'},
-{id:'justice-use',value:30,label:'Alegaram uso pessoal',population:'Réus processados por tráfico na Justiça estadual, pesquisa sobre decisões de 2019',source:'ipea'}
+{id:'edu-2003',value:D.charts.composition.rows[0].value,label:'2003',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
+{id:'edu-2014',value:D.charts.composition.rows[1].value,label:'2014',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
+{id:'edu-2018',value:D.charts.composition.rows[2].value,label:'2018',population:'Graduandos das instituições federais pesquisadas pela Andifes; pretos e pardos',source:'andifes'},
+{id:'concl-cota',value:D.charts.completion.rows[0].value,label:'Cotistas',population:'Coorte ingressante em 2014 na rede federal, conclusão até 2023',source:'inep'},
+{id:'concl-outros',value:D.charts.completion.rows[1].value,label:'Não cotistas',population:'Coorte ingressante em 2014 na rede federal, conclusão até 2023',source:'inep'},
+{id:'justice-race',value:D.charts.justice.rows[0].value,label:'Réus não brancos',population:'Processos da Justiça estadual com informação de raça/cor disponível, decisões de 2019',source:'ipea'},
+{id:'justice-age',value:D.charts.justice.rows[1].value,label:'Réus até 30 anos',population:'Processos da Justiça estadual com informação de idade disponível, decisões de 2019',source:'ipea'},
+{id:'justice-use',value:D.charts.justice.rows[2].value,label:'Alegaram uso pessoal',population:'Réus processados por tráfico na Justiça estadual, pesquisa sobre decisões de 2019',source:'ipea'},
+{id:'quilombo-dentro',value:D.charts.quilombolas.rows[0].value,label:'Dentro de territórios delimitados',population:D.charts.quilombolas.note,source:'quilombolas'},
+{id:'quilombo-fora',value:D.charts.quilombolas.rows[1].value,label:'Fora de territórios delimitados',population:D.charts.quilombolas.note,source:'quilombolas'},
+{id:'gap-brancos',value:D.charts.gap.rows[0].value,label:'Brancos',population:D.charts.gap.title,source:'ibge'},
+{id:'gap-pretos-pardos',value:D.charts.gap.rows[1].value,label:'Pretos e pardos',population:D.charts.gap.title,source:'ibge'}
 ];
 const nodes=[
 {id:'abolicao',topic:'memoria',kind:'Marco histórico',date:'1888',title:'Liberdade jurídica, direitos em disputa',summary:'A Lei Áurea extinguiu juridicamente a escravidão. Seu texto não instituiu medidas de acesso à terra, moradia ou educação para as pessoas libertas.',note:'O pós-abolição envolve múltiplos processos e resistências; a lei, isoladamente, não explica todos os indicadores atuais.',sources:['abolition'],tags:'escravidão pós-abolição história desigualdade'},
@@ -50,12 +47,54 @@ const routes={
  educacao:['racionais','cotas','perfil','conclusao','permanencia'],
  justica:['lei-drogas','perfil-penal','stf-506','avaliacao-penal','defensoria']
 };
+
+// Canonical editorial map records. Camera geometry is a presentation concern.
+const historicalMap=[
+{id:'escravidao-resistencia',title:'Escravidão e resistência',date:'Antes de 1888',kind:'Marco histórico',art:'resistencia',summary:'Nos quilombos, comunidades negras defenderam a liberdade e construíram modos de viver em comum.',note:'Palmares, na Serra da Barriga, é um dos territórios em que essa resistência ganhou forma.',sources:['palmares'],tags:'quilombo palmares resistência'},
+{id:'abolicao',title:'Abolição',date:'13 de maio de 1888',kind:'Marco histórico',art:'imprensa',summary:'Fugas, quilombos e campanhas abolicionistas pressionaram pelo fim da escravidão. A Lei Áurea formalizou essa conquista.',note:D.routes.educacao.find(s=>s.id==='liberdade').body,sources:['abolition'],tags:'liberdade pós-abolição'},
+{id:'pos-abolicao',title:'Pós-abolição',date:'Depois de 1888',kind:'Marco histórico',art:'organizacao',summary:'A Frente Negra Brasileira fez da educação uma frente de luta. Entre 1931 e 1937, organizou ações educativas para a população negra.',note:'A trajetória da Frente Negra Brasileira permite acompanhar a organização coletiva pela educação nas décadas seguintes à abolição.',sources:['frente'],tags:'educação frente negra organização'},
+{id:'jose-do-patrocinio',title:'José do Patrocínio',date:'Jornalista e abolicionista',kind:'Personalidade',art:'patrocinio',summary:'Na imprensa e em discursos públicos, José do Patrocínio mobilizou leitores pela abolição.',note:'Na Gazeta da Tarde, Patrocínio participou da campanha abolicionista. Sua atuação conecta a história da imprensa à mobilização pela liberdade.',sources:['patrocinio'],tags:'imprensa jornalista abolicionista'},
+{id:'territorios-quilombolas',title:'Territórios quilombolas',date:'2022 · Censo',kind:'Direitos e dados',summary:'O Censo 2022 registrou 1.330.186 pessoas quilombolas. Delas, 12,61% viviam em territórios quilombolas oficialmente delimitados.',note:D.charts.quilombolas.note+' A residência fora desses limites não implica ausência de identidade ou vínculo comunitário. Nenhuma localização sensível é publicada.',sources:['quilombolas'],metrics:['quilombo-dentro','quilombo-fora'],chart:'quilombolas',tags:'território quilombola censo direitos terra'}
+];
+const mapEdges=[
+['escravidao-resistencia','abolicao','Resistência negra e conquista da liberdade'],
+['escravidao-resistencia','jose-do-patrocinio','Diferentes formas de mobilização abolicionista'],
+['jose-do-patrocinio','abolicao','Imprensa e mobilização pela abolição'],
+['abolicao','pos-abolicao','Da liberdade jurídica à organização por direitos'],
+['pos-abolicao','territorios-quilombolas','Continuidade das lutas coletivas por direitos'],
+['territorios-quilombolas','escravidao-resistencia','Memória e continuidade das comunidades quilombolas']
+];
+for(const record of historicalMap){
+ const n={...record,topic:'memoria',mapHref:'mapa.html#'+record.id};
+ const index=nodes.findIndex(x=>x.id===record.id);
+ if(index>=0)nodes[index]={...nodes[index],...n};else nodes.push(n);
+}
+edges.push(...mapEdges);
+// Keep existing public catalog IDs and guided routes; project the remaining
+// timeline records instead of creating duplicate independent editorial entries.
+const aliases={liberdade:'abolicao','j-liberdade':'abolicao',vozes:'racionais',base:'perfil',primeiro:'perfil',maioria:'perfil',lei:'cotas',permanencia:'conclusao',agora:'permanencia','j-lei':'lei-drogas','j-dados':'perfil-penal','j-stf':'stf-506','j-avaliar':'avaliacao-penal','j-direitos':'defensoria'};
+const catalogId=id=>aliases[id]||id;
+const chartMetrics={gap:['gap-brancos','gap-pretos-pardos']};
+for(const [topic,steps] of Object.entries(D.routes)){
+ for(const s of steps){
+  const id=catalogId(s.id);let n=nodes.find(n=>n.id===id);
+  const ref={theme:topic,id:s.id,date:s.date,title:s.title};
+  if(!n){n={id,topic,kind:D.phases[s.phase],date:s.date,title:s.title,summary:s.body,note:s.bridge,sources:s.sources.map(k=>k==='law'?'drugs':k==='ipea'?'ipea':k),tags:s.title+' '+s.body,...(chartMetrics[s.chart]?{metrics:chartMetrics[s.chart]}:{})};nodes.push(n)}
+  (n.timelineRefs??=[]).push(ref);
+ }
+}
+for(const [a,b,label] of T.links){
+ const u=catalogId(a),v=catalogId(b);
+ if(u!==v&&!edges.some(e=>(e[0]===u&&e[1]===v)||(e[0]===v&&e[1]===u)))edges.push([u,v,label]);
+}
+edges.push(['territorios-quilombolas','terra','Acesso à terra em diferentes contextos históricos'],['pos-abolicao','mobilizacao','Organização coletiva pela educação']);
+
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function search(query,topic='todos'){
  const terms=normalize(query).split(/\s+/).filter(Boolean);
  return nodes.filter(n=>(topic==='todos'||n.topic===topic)&&terms.every(t=>normalize([n.title,n.summary,n.note,n.kind,n.date,n.tags].join(' ')).includes(t)));
 }
 function neighbors(id){return edges.filter(e=>e[0]===id||e[1]===id).map(e=>({id:e[0]===id?e[1]:e[0],relation:e[2]}));}
-const api={version:'2.0.0',sources,educationSeries,metrics,nodes,edges,routes,normalize,search,neighbors};
+const api={version:'3.0.0',historicalMap,mapEdges,catalogId,sources,educationSeries,metrics,nodes,edges,routes,normalize,search,neighbors};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LastroCatalog=api;
 })(typeof globalThis==='undefined'?this:globalThis);
