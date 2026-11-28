@@ -57,10 +57,13 @@ export function topicMap(id, abolitionNodes) {
   const edges = [];
   const questions = {[id]:'Voltar à pergunta central'};
   for (const [i, {node, label}] of satellites.entries()) {
-    const angle = 2 * Math.PI * i / satellites.length - Math.PI / 2;
-    const dx = 305 * Math.cos(angle), dy = 255 * Math.sin(angle);
+    // Reserve a faixa horizontal para o fio que une os marcos.
+    const upper = i % 2 === 0;
+    const count = upper ? Math.ceil(satellites.length / 2) : Math.floor(satellites.length / 2);
+    const dx = (Math.floor(i / 2) - (count - 1) / 2) * 240;
+    const dy = upper ? -258 : 258;
     nodes.push({...node, x:720+dx, y:530+dy});
-    edges.push([id,node.id,720+dx*.52-dy*.22,530+dy*.52+dx*.22]);
+    edges.push([id,node.id,720+dx*.12,530+dy*.72]);
     questions[node.id] = label;
   }
   // Preserve relações documentadas também entre os nós periféricos.
