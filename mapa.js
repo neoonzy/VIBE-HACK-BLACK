@@ -148,7 +148,8 @@ function mount(focus) {
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
-        navigate(current === to ? from : to);
+        const destination=current===to?from:current===from?to:(Math.abs(byId.get(current).x-a.x)<Math.abs(byId.get(current).x-b.x)?from:to);
+        navigate(destination);
       });
       tracks.append(hit);
       edgeViews.push({from,to,main,distant,path,lights,hit});
@@ -273,7 +274,7 @@ function mount(focus) {
     const exploring=!byId.get(id).main;
     for(const e of edgeViews){
       const incident=e.from===id||e.to===id;
-      const visible=!e.distant||incident;
+      const visible=!e.distant||incident && (exploring || focus);
       for(const el of [e.path,e.lights,e.hit]){el.classList.toggle('edge-hidden',!visible);el.classList.toggle('edge-active',incident&&!e.main);el.classList.toggle('edge-muted',exploring&&!incident&&!e.main);}
     }
     world.classList.toggle('exploring',exploring);
