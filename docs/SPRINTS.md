@@ -68,3 +68,6 @@ Aceite: 20 marcos em ordem; scroll atualiza ano; slider e índice levam ao marco
 
 ### Integração — issue #11
 Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartilhados e projeções para os 20 marcos. O registro quilombola usa a segunda apuração do Censo 2022. Aceite técnico: integridade, busca e links diretos. Ainda é necessário revisar conteúdo e créditos com a curadoria (#12), validar no iPhone (#10/#6) e testar a publicação.
+
+### Ampliação do mapa de memória
+21 registros em seis núcleos temáticos; 8 novas personalidades, 7 marcos históricos e um recorte estadual do Censo 2022. Seleção por núcleos, conexões editoriais, referências e comparação Pernambuco/Brasil. Curadoria de retratos e validação visual permanecem pendentes.

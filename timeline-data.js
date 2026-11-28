@@ -2,6 +2,25 @@
 (function(root){
 'use strict';
 const sources={
+ zumbi:{"name":"Fundação Cultural Palmares — Zumbi dos Palmares","url":"https://www.gov.br/palmares/pt-br/assuntos/noticias/zumbi-dos-palmares"},
+ males:{"name":"UFF — Impressões Rebeldes: Revolta dos Malês","url":"https://www.historia.uff.br/impressoesrebeldes/revolta/revolta-dos-males/"},
+ gama:{"name":"UFF — Intelectuais Negros: Luiz Gama","url":"https://www.historia.uff.br/intelectuaisnegros/node/1"},
+ firmina:{"name":"USP — Maria Firmina dos Reis","url":"https://www.fflch.usp.br/47415"},
+ ursula:{"name":"Biblioteca Nacional — edição fac-similar de Úrsula","url":"https://cpbn.bn.gov.br/planor/handle/20.500.12156.6/54406?show=full"},
+ fnb:{"name":"Ipeafro — Frente Negra Brasileira","url":"https://ipeafro.org.br/acervo-digital/documentos/teatro-experimental-do-negro/antecedentes-do-ten/frente-negra-brasileira/"},
+ solano:{"name":"Ministério da Cultura — Solano Trindade","url":"https://escult.cultura.gov.br/mod/page/view.php?id=259"},
+ abdias:{"name":"Arquivo Nacional / Memórias Reveladas — Abdias Nascimento","url":"https://www.gov.br/memoriasreveladas/pt-br/assuntos/noticias/conheca-abdias-nascimento-um-dos-pioneiros-do-movimento-antirracista-brasileiro/"},
+ ten:{"name":"Ministério da Igualdade Racial — Teatro Experimental do Negro","url":"https://www.gov.br/igualdaderacial/pt-br/assuntos/noticias/ha-82-anos-o-teatro-experimental-do-negro-entrava-em-cena/"},
+ carolina:{"name":"Arquivo Nacional — Carolina Maria de Jesus","url":"https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/serie-mulheres-e-o-arquivo-carolina-de-jesus"},
+ lelia:{"name":"Prefeitura de Belo Horizonte — Lélia Gonzalez","url":"https://prefeitura.pbh.gov.br/cultura/ric/personalidades-negras/lelia-gonzalez"},
+ mnu:{"name":"Arquivo Nacional / Memórias Reveladas — Movimento Negro Unificado","url":"https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/movimento-negro-unificado"},
+ beatriz:{"name":"Ministério da Igualdade Racial — Maria Beatriz Nascimento","url":"https://www.gov.br/igualdaderacial/pt-br/assuntos/noticias/maria-beatriz-nascimento-e-inscrita-no-livro-dos-herois-e-heroinas-da-patria/"},
+ adct:{"name":"STF — Art. 68 do ADCT","url":"https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=68&abrirBase=AD"},
+ decreto:{"name":"Decreto 4.887/2003 — regularização quilombola","url":"https://www.planalto.gov.br/ccivil_03/decreto/2003/d4887.htm"},
+ ensino:{"name":"Lei 10.639/2003","url":"https://www.planalto.gov.br/ccivil_03/leis/2003/l10.639.htm"},
+ ensino2008:{"name":"Lei 11.645/2008","url":"https://planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11645.htm"},
+ maracatu:{"name":"Iphan — registro do Maracatu Nação","url":"https://bcr.iphan.gov.br/acoes-de-salvaguarda/registro-do-maracatu-nacao-como-patrimonio-cultural-do-brasil/"},
+
  quilombolas:{name:'IBGE — O Brasil Quilombola, Censo 2022 (segunda apuração)',url:'https://www.ibge.gov.br/brasil-quilombola/'},
  palmares:{name:'Fundação Cultural Palmares · Quilombo',url:'https://www.gov.br/palmares/pt-br/departamentos/protecao-preservacao-e-articulacao/serra-da-barriga-1/quilombo'},
  frente:{name:'Revista Brasileira de Educação · Frente Negra Brasileira e a questão da educação',url:'https://ri.ufs.br/bitstream/riufs/20797/2/FrenteNegraBrasileiraEducacao.pdf'},
@@ -46,6 +65,7 @@ const justice=[
 {id:'j-direitos',year:2026,date:'Presente',phase:'acao',title:'Acesso à orientação e à defesa',body:'A Defensoria Pública de Pernambuco oferece serviços de assistência jurídica. Consulte os canais oficiais; esta página é educativa, não oferece aconselhamento para casos individuais.',bridge:'Conhecer o funcionamento das instituições pode ajudar a localizar serviços de apoio.',sources:['defense']}
 ];
 const charts={
+ quilombolasPE:{"title":"Local de residência da população quilombola, Pernambuco — Censo 2022","kind":"bars","rows":[{"label":"Dentro de territórios oficialmente delimitados","value":8.58},{"label":"Fora de territórios oficialmente delimitados","value":91.42}],"note":"IBGE, segunda apuração: 6.769 de 78.864 pessoas em territórios oficialmente delimitados; 72.095 fora. Data de referência 31/07/2022. Não é percentual de titulação."},
  quilombolas:{title:'Local de residência da população quilombola, Brasil — Censo 2022',kind:'bars',rows:[{label:'Dentro de territórios oficialmente delimitados',value:12.61},{label:'Fora de territórios oficialmente delimitados',value:87.39}],note:'IBGE, segunda apuração: 167.769 de 1.330.186 pessoas quilombolas. Delimitação formal até 31/07/2022; não equivale a titulação definitiva nem à proporção de comunidades reconhecidas.'},
  composition:{title:'Estudantes pretos e pardos nas instituições federais pesquisadas',kind:'series',rows:[{label:'2003',year:2003,value:34},{label:'2014',year:2014,value:47.6},{label:'2018',year:2018,value:51}],note:'Andifes / Fiocruz. Valores arredondados. Percentual de graduandos, não taxa de acesso da população.'},
  gap:{title:'Jovens de 18 a 24 anos no superior ou com superior concluído, 2018',kind:'bars',rows:[{label:'Brancos',value:36.1},{label:'Pretos e pardos',value:18.3}],note:'IBGE. Percentual dentro de cada grupo racial e etário.'},

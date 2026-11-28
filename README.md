@@ -66,3 +66,6 @@ Régua navegável, conexões editoriais entre temas, matriz de 100 unidades e s�
 
 ## Integração do conhecimento
 `timeline-data.js` mantém indicadores e fontes compartilhadas. `catalog.js` projeta os 20 marcos, conserva IDs públicos e contém os cinco registros do mapa da abolição; `mapa-dados.js` define geometria e adapta os registros. Consulte `mapa.html#territorios-quilombolas`. Execute todos os testes com `node --test tests/*.test.cjs`. Validação editorial, revisão das imagens e iPhone físico permanecem pendentes.
+
+## Mapa ampliado
+O mapa de memória reúne 21 registros em seis núcleos temáticos. Acesse `mapa.html#lelia-gonzalez`, `mapa.html#solano-trindade` ou `mapa.html#quilombolas-pernambuco`. Os vinte marcos cronológicos originais são preservados; os novos registros também aparecem no acervo. As iniciais identificam personalidades sem retrato documental validado.
