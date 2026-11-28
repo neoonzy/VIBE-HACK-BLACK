@@ -35,3 +35,10 @@ Código revisado, critérios testados, fontes auditadas, documentação atualiza
 - Indicadores do Ipea apresentam recortes e não são usados como avaliação pós-2024.
 - Links diretos por fragmento, histórico de navegação e foco no título ao selecionar.
 - Catálogo validado por testes automatizados; regressão visual e revisão editorial pendentes.
+
+## Sprint 2 — refinamento da experiência
+- [x] Promover a linha do tempo a entrada principal.
+- [x] Navegação por tema, marcos, slider, anterior/próximo e URLs compartilháveis.
+- [x] Revelar dados conforme o marco e apresentar indicadores com seus denominadores.
+- [x] Distinguir mudança observada, avaliação de impacto e ausência de evidência.
+- [ ] Validar interação, reflow, teclado, contraste e revisão editorial em navegador.

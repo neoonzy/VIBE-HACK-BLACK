@@ -24,3 +24,6 @@ Mobile first, WCAG 2.2 AA como meta, teclado, foco visível, contraste, moviment
 
 ## Escopo e validação
 Primeiro percurso completo de educação. Não prometer redução da desigualdade por uso do aplicativo. Medir compreensão pré/pós, capacidade de verificar fontes, cliques em encaminhamentos e feedback qualitativo com consentimento. Não há parcerias confirmadas.
+
+## Revisão de experiência — linha do tempo como eixo
+A entrada principal agora é a jornada cronológica temática. Cada marco contém contexto, conexão com desigualdades, mobilização ou resposta institucional, evidência com recorte, e limites. A avaliação de impacto tem categoria visual própria. O acervo continua disponível para pesquisa livre. Não representar causalidades não demonstradas nem fazer da desigualdade a única narrativa negra.

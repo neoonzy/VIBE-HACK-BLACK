@@ -10,7 +10,7 @@ Sem dependências de npm, chaves ou banco de dados nas sprints 1 e 2.
 ```bash
 git clone https://github.com/neoonzy/VIBE-HACK-BLACK.git
 cd VIBE-HACK-BLACK
-git checkout feat/lastro-sprint-2
+git checkout feat/lastro-timeline
 python3 -m http.server 8000
 ```
 
@@ -28,6 +28,13 @@ Abra http://localhost:8000. Depois que o PR for integrado, utilize a branch main
 - Explorador de conexões e percursos guiados, com links diretos por fragmento de URL.
 - Segundo percurso: justiça e seletividade penal (Lei de Drogas, Ipea, Tema 506 do STF, avaliação e Defensoria).
 - Teste de integridade do catálogo: `node tests/catalog.test.cjs`.
+
+## Evolução da UX — História em transformação
+- Entrada principal em `historia.html`, com 13 marcos de educação e 7 de justiça, cronologia selecionável e controle por teclado/deslizamento.
+- Gráficos de composição estudantil revelados conforme o marco; comparação de conclusão, hiato de acesso e perfil penal.
+- Avaliação de impacto com estudo quase experimental de 2019 e estimativa econométrica de Mello (2022), separadas de associações descritivas.
+- Testes de dados: `node tests/timeline.test.cjs`.
+- Validação visual e revisão editorial pendentes.
 
 ## Documentação
 - [Produto e requisitos](docs/PRODUCT.md)
