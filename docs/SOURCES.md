@@ -23,9 +23,12 @@ Revisar periodicamente links, recortes e data de publicação. Não criar uma li
 - STF, Tema 506: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4034145&numeroTema=506 — decisão histórica de 2024, não avaliação de seus efeitos.
 
 ## Diretório inicial — Recife (Sprint 3)
-Canais consultados em 28/11/2026. Não são vagas confirmadas, nem parcerias.
+Canais institucionais cadastrados; em 28/11/2026, Museu da Abolição, Iphan e Recife Sem Racismo foram confirmados em páginas oficiais. UFPE e Cultura PE ainda requerem conferência individual. Não são vagas confirmadas, nem parcerias.
 - Ibram: https://www.gov.br/museus/pt-br/museus-ibram/museu-da-abolicao
 - Iphan: https://bcr.iphan.gov.br/bens-culturais/maracatu-nacao/
 - Prefeitura: https://conecta.recife.pe.gov.br/servico/845
 - UFPE: https://www.ufpe.br/proaes
 - Secult-PE: https://www.cultura.pe.gov.br/
+
+## Territórios quilombolas
+IBGE, O Brasil Quilombola: https://www.ibge.gov.br/brasil-quilombola/ — Censo 2022, segunda apuração, 1.330.186 pessoas quilombolas, 167.769 dentro dos territórios oficialmente delimitados (12,61%) e 1.162.417 fora (87,39%). Delimitação formal na data de referência de 31/07/2022; não equivale a titulação definitiva. Não publicar endereços ou coordenadas sensíveis. As gravuras do mapa permanecem conceituais; a curadoria documental é pendente (#12).

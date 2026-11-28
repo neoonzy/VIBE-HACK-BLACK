@@ -234,7 +234,7 @@ function mount(focus) {
     for (const key of neighbors.get(id)) {
       const button = element('button', '');
       button.type = 'button';
-      const relation = topic?.relations.get(id + '/' + key) || questions[key];
+      const relation = (topic?.relations || abolition.relations).get(id + '/' + key) || questions[key];
       button.append(element('small', relation), element('strong', byId.get(key).title + ' →'));
       if (isMapGate(key)) {
         button.className = 'route-gate';
@@ -339,7 +339,9 @@ function mount(focus) {
         content.append(sourceLink(label + ' · ' + step.date, 'historia.html#' + theme + '/' + step.id));
       }
     }
-    if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo.'));
+    const catalogId=window.LastroCatalog.catalogId(node.id.replace(/-evidencia$/,''));
+    if(window.LastroCatalog.nodes.some(n=>n.id===catalogId))content.append(sourceLink('Consultar no acervo →','explorar.html#'+catalogId));
+    if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
   }
 
