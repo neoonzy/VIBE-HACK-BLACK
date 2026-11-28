@@ -8,11 +8,14 @@
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
  function btn(cls,text,fn){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
  function anchor(s){const a=el('a','source-link',s.name+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';return a}
- function renderResults(){
+ function renderResults(revealActive=false){
+  const box=$('results'),previousTop=box.scrollTop;
   const list=C.search($('search').value,topic);$('result-count').textContent=list.length+' '+(list.length===1?'resultado':'resultados');
-  $('results').replaceChildren();
+  box.replaceChildren();
   if(!list.length)$('results').append(el('p','note','Nenhum resultado. Tente outro termo ou limpe os filtros.'));
-  list.forEach(n=>{const b=btn('result',undefined,()=>select(n.id,true));b.setAttribute('aria-current',String(n.id===active));b.append(el('small',null,n.kind+' · '+n.date),el('strong',null,n.title));$('results').append(b)});
+  list.forEach(n=>{const b=btn('result',undefined,()=>select(n.id,true));b.setAttribute('aria-current',String(n.id===active));b.append(el('small',null,n.kind+' · '+n.date),el('strong',null,n.title));box.append(b)});
+  box.scrollTop=revealActive===true?previousTop:0;
+  if(revealActive===true){const selected=box.querySelector('[aria-current="true"]');if(selected){const outer=box.getBoundingClientRect(),inner=selected.getBoundingClientRect();if(inner.top<outer.top)box.scrollTop+=inner.top-outer.top-4;else if(inner.bottom>outer.bottom)box.scrollTop+=inner.bottom-outer.bottom+4;}}
  }
  function renderMetrics(n,parent){
   if(!n.metrics)return;
@@ -56,8 +59,8 @@
   if(route&&!C.routes[route].includes(id))route=null;
   if(active!==id)metric=null;active=id;
   if(historyMode==='push'&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
-  renderResults();renderDetail();renderGraph();renderRoute();
-  if(focus)$('node-title').focus();
+  renderResults(true);renderDetail();renderGraph();renderRoute();
+  if(focus)$('node-title').focus({preventScroll:!window.matchMedia('(max-width:780px)').matches});
  }
  function setTopic(t){topic=t;document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===t)));renderResults()}
  $('search').addEventListener('input',renderResults);
