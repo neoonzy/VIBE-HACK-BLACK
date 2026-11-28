@@ -77,3 +77,6 @@ Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartil
 
 ### Refinamento da entrada — mapa em primeiro plano
 Home incorpora o mapa de constelações atualizado da main (PR #22), com seleção sincronizada, controles e fontes compartilhados. Percursos guiados, oportunidades e leitura anterior preservados. Testes de lógica e integração estática; validação visual e gestos reais em navegador pendentes.
+
+### Incremento Protagonismo e Futuro
+Diretório dedicado com 14 perfis e canais, seis categorias, filtros por tipo, busca e relações explícitas com o catálogo. A home, o mapa e a linha do tempo encaminham à ação; links diretos por ID. Não anuncia vagas ativas; nenhuma localização sensível. S3.5 ampliada; S3.6 continua parcial (validades e oportunidades específicas exigem monitoramento editorial, cartografia e consentimento ainda pendentes). Retratos documentais de José do Patrocínio e Luiz Gama referenciados em suas fichas; arquivos locais e revisão visual ainda pendentes. S3.7/S5: executar testes no navegador e com usuários antes de publicar.
