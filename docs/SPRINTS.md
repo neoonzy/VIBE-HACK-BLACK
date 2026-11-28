@@ -74,3 +74,6 @@ Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartil
 
 ### Ampliação pernambucana
 12 novos registros, incluindo 5 personalidades e 7 marcos/instituições/organizações. 4 núcleos regionais e fontes revisadas para os novos conteúdos; 33 registros em 10 núcleos no total. Revisão comunitária e retratos permanecem pendentes.
+
+### Refinamento da entrada — mapa em primeiro plano
+Home incorpora o mapa de constelações atualizado da main (PR #22), com seleção sincronizada, controles e fontes compartilhados. Percursos guiados, oportunidades e leitura anterior preservados. Testes de lógica e integração estática; validação visual e gestos reais em navegador pendentes.

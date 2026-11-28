@@ -2,7 +2,22 @@ import * as abolition from './mapa-dados.js';
 import {topicMap} from './mapas-topicos.js';
 import {createMapCamera} from './mapa-camera.js';
 
+const embedded=new URLSearchParams(location.search).get('embed')==='1' && window.parent!==window;
 const viewport = document.querySelector('#viewport');
+if(embedded){
+ document.body.classList.add('map-embedded');
+ viewport.dataset.gestures='off';
+ const button=document.createElement('button');
+ button.type='button';button.id='map-gesture-toggle';button.textContent='Arrastar mapa';
+ button.setAttribute('aria-pressed','false');
+ button.addEventListener('click',()=>{
+  const on=viewport.dataset.gestures!=='on';
+  viewport.dataset.gestures=on?'on':'off';
+  button.setAttribute('aria-pressed',String(on));
+  button.textContent=on?'Liberar rolagem':'Arrastar mapa';
+ });
+ viewport.querySelector('#map-tools').prepend(button);
+}
 const template = viewport.innerHTML;
 const periodsTemplate = document.querySelector('.periods').innerHTML;
 let switching = false;
@@ -322,6 +337,7 @@ function mount(focus) {
     drawSideThreads();
     if (focus) active.focus({preventScroll:true});
     document.querySelector('#status').textContent = 'Você está em ' + byId.get(id).title;
+    if(embedded)window.parent.postMessage({type:'lastro:map-selection',id},location.origin);
   }
 
   function travel(id, focus = true) {
@@ -379,13 +395,15 @@ function mount(focus) {
       changeScene(dir);
       return;
     }
-    history.pushState({depth:(history.state?.depth || 0)+1}, '', '#' + id);
+    if(embedded)history.replaceState(null,'','#'+id);
+    else history.pushState({depth:(history.state?.depth || 0)+1}, '', '#' + id);
     travel(id);
   }
 
   function sourceLink(label, href) {
     const a = element('a', label);
     a.href = href;
+    if(embedded && !href.startsWith('mapa.html'))a.target='_top';
     return a;
   }
 

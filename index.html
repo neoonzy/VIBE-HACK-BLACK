@@ -1,34 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100c09">
 <meta name="description" content="LASTRO — explore a história, as conquistas e os futuros da população negra brasileira.">
-<title>LASTRO — História em transformação</title>
-<link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css">
+<title>LASTRO — Explore as conexões da história</title>
+<link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
 <script src="timeline-data.js" defer></script><script src="thread-model.js" defer></script><script src="catalog.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js" defer></script><script type="module" src="home.js"></script>
 </head>
-<body>
-<a class="skip" href="#journey">Pular para a jornada</a>
+<body class="home">
+<a class="skip" href="#mapa">Pular para o mapa interativo</a>
 <header class="masthead wrap">
 <a class="brand" href="#inicio" aria-label="Lastro, início">&lt;LASTRO/&gt;</a>
-<nav aria-label="Navegação principal"><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="#sources">Fontes</a><a href="historia.html#future">Oportunidades ↗</a></nav>
+<nav aria-label="Navegação principal"><a class="home-nav-primary" href="#mapa" aria-current="page">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="historia.html#future">Oportunidades</a></nav>
 <span class="edition">RECIFE · EDIÇÃO 03</span>
 </header>
 <main id="inicio">
-<section class="hero wrap">
-<div class="hero-copy"><p class="eyebrow"><span class="dot"></span> MEMÓRIA VIVA / 001</p>
-<h1>A história<br>não <em>terminou.</em></h1>
-<p class="intro">Conheça as raízes das desigualdades, quem lutou para transformá-las e os caminhos que podemos construir agora.</p>
-<a class="button" href="historia.html">Começar a explorar <span aria-hidden="true">↘</span></a></div>
-<aside class="hero-art" aria-label="Da memória ao futuro">
-<div class="orbit" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
-<div class="art-caption"><p>O passado não é destino.</p><span>MEMÓRIA → CONQUISTA → FUTURO</span></div>
-</aside>
+<section class="home-intro wrap" aria-labelledby="home-title">
+<div><p class="eyebrow"><span class="dot"></span> MEMÓRIA VIVA · RECIFE, BRASIL</p><h1 id="home-title">A história não<br class="desktop-break"> <em>terminou.</em></h1></div>
+<div class="home-intro-copy"><p>Explore as conexões entre quem resistiu, quem transformou e quem continua construindo a história negra brasileira.</p><a href="#mapa" class="home-text-link">Escolha por onde começar <span aria-hidden="true">↓</span></a></div>
 </section>
-<section class="wrap" style="padding-bottom:32px"><p class="eyebrow">NOVO / O FIO DA HISTÓRIA</p><h2>Outras histórias, outras conexões.</h2><p>Percorra as raízes históricas, as desigualdades e as políticas que mudaram trajetórias. Siga o fio histórico, compare dados, explore conexões e descubra caminhos de ação em Recife.</p><a class="button" href="historia.html#justica/j-liberdade">Explorar justiça e seletividade penal ↗</a> <a class="button" href="mapa.html#escravidao-resistencia">Percorrer o mapa da abolição →</a> <a class="button" href="mapa.html#maracatu-nacao">Explorar Pernambuco →</a></section>
-<section class="journey wrap" id="journey" aria-labelledby="journey-title">
+<section class="home-map wrap" id="mapa" aria-labelledby="map-title">
+  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história. Muitas conexões.</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#escravidao-resistencia">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
+  <div class="map-shell">
+    <div class="map-embed-top"><span><span class="live-dot"></span> CONSTELAÇÕES / <span id="map-group-label">Resistência</span></span><a class="home-text-link" href="#paths-title">Pular mapa ↓</a></div>
+    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#escravidao-resistencia" title="Mapa interativo do LASTRO — constelações históricas" loading="eager"></iframe>
+    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#escravidao-resistencia" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
+    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">33</strong> registros</span><span><strong id="count-people">14</strong> personalidades</span><span><strong id="count-groups">10</strong> núcleos</span></div><a href="mapa.html#maracatu-nacao" class="home-text-link">Explorar Pernambuco <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
+</section>
+<section class="home-pathways wrap" aria-labelledby="paths-title"><div class="home-section-heading"><div><p class="eyebrow">PERCURSOS GUIADOS</p><h2 id="paths-title">Por onde você quer ir?</h2></div><p>Siga uma pergunta para conectar o passado às transformações do presente.</p></div>
+<div class="path-grid">
+<a class="path-card path-local" href="mapa.html#maracatu-nacao"><span class="path-index">01 / PERNAMBUCO</span><div class="path-art" aria-hidden="true"><span>PE</span><i></i><i></i></div><h3>A cultura que nos move.</h3><p>Conheça os saberes, as personalidades e a memória negra de Pernambuco.</p><span class="path-action">Explorar o mapa <b aria-hidden="true">↗</b></span></a>
+<a class="path-card" href="mapa.html?marco=liberdade"><span class="path-index">02 / EDUCAÇÃO</span><div class="path-art path-data" aria-hidden="true"><span>34%</span><i></i><span>51%</span></div><h3>Quem tem o direito de estar aqui?</h3><p>Da abolição às ações afirmativas: de 34% (2003) a 51% (2018) de graduandos pretos e pardos nas federais pesquisadas pela Andifes. Mudança observada, não efeito causal isolado.</p><span class="path-action">Seguir as conexões <b aria-hidden="true">↗</b></span></a>
+<a class="path-card" href="mapa.html?marco=j-liberdade"><span class="path-index">03 / JUSTIÇA</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Como os direitos se transformam?</h3><p>Conheça mudanças jurídicas, desigualdades e os limites das evidências existentes.</p><span class="path-action">Investigar o percurso <b aria-hidden="true">↗</b></span></a>
+</div><div class="home-alternate"><a href="historia.html" class="home-text-link">Prefere uma leitura cronológica? Explore o fio da história ↗</a><a href="explorar.html" class="home-text-link">Buscar no acervo ↗</a></div></section>
+<section class="journey wrap home-legacy" id="journey" aria-labelledby="journey-title"><details id="legacy-journey"><summary><span><small>PERCURSO GUIADO · LEITURA</small><strong>O direito de estar aqui.</strong></span><span class="legacy-expand" aria-hidden="true">+</span></summary><div class="legacy-content">
 <div class="section-head"><div><p class="eyebrow">PERCURSO 01 / EDUCAÇÃO</p><h2 id="journey-title">O direito de estar aqui.</h2></div><p>Explore a transformação do acesso à universidade brasileira, da denúncia cultural às possibilidades de hoje.</p></div>
 <div class="journey-grid">
 <aside class="rail"><div class="rail-top"><span>SEU PERCURSO</span><span id="progress-label">01 / 05</span></div><div class="track"><div id="progress-bar"></div></div>
@@ -37,18 +46,18 @@
 <div id="chapter-content"></div>
 <div class="chapter-controls"><button id="prev" type="button">← Anterior</button><button id="next" class="button" type="button">Próximo capítulo →</button></div>
 </article></div>
-<noscript><p>Ative JavaScript para navegar no percurso. Consulte as fontes abaixo para acessar os dados.</p></noscript>
+<noscript><p>Ative JavaScript para navegar no percurso. Consulte as fontes abaixo para acessar os dados.</p></noscript></div></details>
 </section>
-<section class="future wrap" id="future"><div><p class="eyebrow">CONHECIMENTO EM AÇÃO</p><h2>O futuro também<br>é um direito.</h2><p>Encontre caminhos para entrar e permanecer na universidade.</p></div>
+<section class="future wrap" id="future"><div><p class="eyebrow">CONHECIMENTO EM AÇÃO</p><h2>O futuro também<br>é um direito.</h2><p>Encontre caminhos para entrar e permanecer na universidade e descubra iniciativas culturais e canais de apoio em Recife.</p><a class="button home-future-cta" href="historia.html#future">Explorar oportunidades e iniciativas ↗</a></div>
 <div class="action-list"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm" target="_blank" rel="noopener noreferrer"><span><small>01 / DIREITOS</small><strong>Conheça a Lei de Cotas</strong><span>Consulte a legislação vigente e o edital da instituição.</span></span><b aria-hidden="true">↗</b></a>
 <a href="https://www.ufpe.br/proaes" target="_blank" rel="noopener noreferrer"><span><small>02 / RECIFE</small><strong>Assistência estudantil da UFPE</strong><span>Informações institucionais sobre permanência. Consulte os editais.</span></span><b aria-hidden="true">↗</b></a>
 <a href="https://acessounico.mec.gov.br/" target="_blank" rel="noopener noreferrer"><span><small>03 / INGRESSO</small><strong>Portal Único de Acesso</strong><span>Consulte os programas e calendários oficiais do MEC.</span></span><b aria-hidden="true">↗</b></a></div></section>
-<section class="sources wrap" id="sources"><p class="eyebrow">TRANSPARÊNCIA / 01</p><h2>De onde vem o conhecimento?</h2><p>Dados, documentos e produção cultural têm naturezas diferentes. Cada evidência precisa de contexto.</p>
+<section class="sources wrap home-sources" id="sources"><p class="eyebrow">TRANSPARÊNCIA</p><h2>De onde vem o conhecimento?</h2><p>Dados, documentos e produção cultural têm naturezas diferentes. Cada evidência precisa de contexto. As fontes de cada acontecimento estão disponíveis no mapa e no acervo.</p><a href="explorar.html" class="home-text-link">Consultar fontes no acervo ↗</a><details class="home-source-list"><summary>Referências do percurso educacional</summary>
 <details><summary>Andifes / Fiocruz — perfil estudantil</summary><p>Síntese publicada em 2022 dos levantamentos de graduandos das instituições federais. Valores arredondados; não equivalem a todas as universidades do país.</p><a href="https://www.epsjv.fiocruz.br/node/10499" target="_blank" rel="noopener noreferrer">Consultar a reportagem ↗</a></details>
 <details><summary>Inep — Censo da Educação Superior 2023</summary><p>Conclusão até 2023 da coorte ingressante em 2014 na rede federal. Comparação descritiva por modalidade de ingresso, não uma estimativa de causalidade.</p><a href="https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/censo-da-educacao-superior/mec-e-inep-divulgam-resultado-do-censo-superior-2023/" target="_blank" rel="noopener noreferrer">Consultar o Inep ↗</a></details>
 <details><summary>Legislação — ações afirmativas</summary><p>Lei 12.711/2012, com alterações posteriores, incluindo a Lei 14.723/2023.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm" target="_blank" rel="noopener noreferrer">Consultar texto legal ↗</a></details>
-<details><summary>Racionais MC's — Sobrevivendo no Inferno, 1997</summary><p>Capítulo 4, Versículo 3 é referência cultural do percurso. O número citado na música não é tratado como dado comparável aos levantamentos oficiais.</p></details>
+<details><summary>Racionais MC's — Sobrevivendo no Inferno, 1997</summary><p>Capítulo 4, Versículo 3 é referência cultural do percurso. O número citado na música não é tratado como dado comparável aos levantamentos oficiais.</p></details></details>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#inicio">&lt;LASTRO/&gt;</a><p>Conhecer. Compreender. Construir.</p><span>PROTÓTIPO · VIBEHACK BLACK</span></footer>
+<footer class="wrap"><a class="brand" href="#inicio">&lt;LASTRO/&gt;</a><p>Conhecer. Compreender. Construir.</p><a href="#sources">Fontes e transparência</a><span>VIBEHACK BLACK · RECIFE</span></footer>
 </body></html>
