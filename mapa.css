@@ -172,3 +172,35 @@ dialog::backdrop{background:#000b}dialog form{text-align:right}dialog h2{font-si
 
 /* A growing historical graph is explored one thematic nucleus at a time. */
 .continuous-periods button{flex:0 0 auto;min-width:96px;padding:.5rem .7rem}.person-initials{display:grid;place-items:center;width:5.7rem;height:5.7rem;border:3px solid var(--hot);border-radius:50%;margin:0 auto;background:var(--panel);color:var(--amber);font:700 1.65rem ui-monospace,monospace}.node:not(.current)[tabindex="0"]{cursor:pointer}.periods{position:relative}.continuous-periods{scrollbar-width:thin} 
+
+/* Constelações: a topologia continua completa; só relações distantes incidentes são reveladas. */
+#world.continuous .edge-hidden{display:none!important;pointer-events:none!important}
+#world.continuous .local-rail{stroke:#b78a58;stroke-dasharray:6 8;opacity:.7}
+#world.continuous .distant-rail{stroke:#ffbf72;stroke-width:4;stroke-dasharray:12 7;opacity:1}
+#world.continuous .rail.edge-active{stroke:#ffd08b;stroke-width:5;opacity:1}
+#world.continuous .rail.edge-muted{opacity:.18}
+#world.continuous .pulse{display:none}
+#world.continuous .node.unrelated{opacity:.35}
+#world.continuous .node.unrelated:hover{opacity:1}
+#world.continuous .thread-hit{stroke:transparent;fill:none;pointer-events:stroke;cursor:pointer}
+#world.continuous .thread-hit:hover{stroke:#ffc47755}
+#world.continuous .continuous-thread{filter:drop-shadow(0 0 5px #d98b3d88);pointer-events:none}
+#world.continuous .rail.traveling{stroke:#ffe0a7;stroke-width:6;opacity:1}
+
+/* Home embedding uses the same scene, rails, cards, evidence and camera. */
+body.map-embedded{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.map-embedded>header{display:none}
+.map-embedded main{height:100%;min-height:0}
+.map-embedded .periods{flex:0 0 auto}
+.map-embedded #viewport{flex:1 1 auto;min-height:240px}
+.map-embedded #viewport[data-gestures=off]{touch-action:pan-y;cursor:default}
+.map-embedded #viewport[data-gestures=on]{touch-action:none}
+.map-embedded #viewport[data-gestures=off]:active{cursor:default}
+.map-embedded nav{flex:0 1 auto;max-height:172px;overflow-y:auto;padding:10px 12px;scrollbar-width:thin}
+.map-embedded .dock{max-width:none}
+.map-embedded #routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}
+.map-embedded #routes button{font-size:.85rem}
+.map-embedded #map-tools{max-width:calc(100% - 16px);right:8px;bottom:8px;gap:2px}
+.map-embedded #map-gesture-toggle{font-size:.73rem;line-height:1.2;white-space:normal;padding:.35rem;max-width:86px}
+.map-embedded #map-gesture-toggle[aria-pressed=true]{color:var(--bg);background:var(--hot)}
+@media(max-width:420px){.map-embedded #map-tools button{min-width:40px;padding:.35rem}.map-embedded #map-tools #map-fit{font-size:.72rem}.map-embedded #map-zoom-value{min-width:35px}.map-embedded #routes{grid-template-columns:1fr 1fr}.map-embedded nav{max-height:160px}}

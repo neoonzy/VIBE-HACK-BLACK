@@ -75,6 +75,7 @@ export function createMapCamera(viewport, world, nodes, onMove = () => {}) {
   }
 
   function canPan(event) {
+    if (viewport.dataset?.gestures==='off') return false;
     if (event.pointerType === 'mouse' && event.button !== 0) return false;
     return !event.target.closest('.node, .side-thread, #map-tools, .thread-hit, button, a');
   }
@@ -107,7 +108,7 @@ export function createMapCamera(viewport, world, nodes, onMove = () => {}) {
   }
 
   function onWheel(event) {
-    if (event.target.closest('#map-tools')) return;
+    if (viewport.dataset?.gestures==='off' || event.target.closest('#map-tools')) return;
     event.preventDefault();
     zoomAt(Math.exp(-event.deltaY * .0012),event.clientX,event.clientY);
   }

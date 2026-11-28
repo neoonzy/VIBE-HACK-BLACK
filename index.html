@@ -24,22 +24,9 @@
 <section class="home-map wrap" id="mapa" aria-labelledby="map-title">
   <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história. Muitas conexões.</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#escravidao-resistencia">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
   <div class="map-shell">
-    <div class="map-toolbar"><span class="map-toolbar-label">Escolha um núcleo</span><div class="home-groups" id="home-groups" role="group" aria-label="Núcleos históricos"><a href="mapa.html#escravidao-resistencia">Resistência</a><a href="mapa.html#abolicao">Abolição</a><a href="mapa.html#maracatu-nacao">PE · Maracatus</a><a href="mapa.html#conceicao-crioulas">PE · Territórios</a></div></div>
-    <div class="home-map-grid">
-      <div class="home-graph-panel">
-        <div class="graph-header"><span><span class="live-dot"></span> <span id="map-group-label">Resistência</span></span><span id="map-position" aria-hidden="true">01 / 10</span></div>
-        <div id="home-graph" class="home-graph" aria-label="Registros e conexões do núcleo">
-          <svg class="home-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 52 Q38 36 25 17"/><path d="M50 52 Q62 36 75 17"/></svg>
-          <a class="map-node map-node-main" style="--x:50%;--y:52%" href="mapa.html#escravidao-resistencia"><small>ANTES DE 1888</small><strong>Escravidão e resistência</strong></a>
-          <a class="map-node map-node-person" style="--x:25%;--y:17%" href="mapa.html#zumbi"><span class="map-badge">ZP</span><strong>Zumbi dos Palmares</strong></a>
-          <a class="map-node" style="--x:75%;--y:17%" href="mapa.html#revolta-males"><small>1835</small><strong>Revolta dos Malês</strong></a>
-        </div>
-        <div class="graph-footer"><span>Conexões editoriais, não relações de causa e efeito.</span><span class="graph-hint">Selecione um registro <span aria-hidden="true">↗</span></span></div>
-      </div>
-      <aside class="home-map-detail" id="home-detail" aria-labelledby="home-node-title">
-        <p class="eyebrow detail-kicker">MARCO HISTÓRICO · ANTES DE 1888</p><h3 id="home-node-title">Escravidão e resistência</h3><p>Nos quilombos, comunidades negras defenderam a liberdade e construíram modos de viver em comum.</p><a class="button detail-open" href="mapa.html#escravidao-resistencia">Explorar este registro <span aria-hidden="true">↗</span></a><a class="home-text-link" href="explorar.html#escravidao-resistencia">Consultar no acervo e ver fontes ↗</a>
-      </aside>
-    </div>
+    <div class="map-embed-top"><span><span class="live-dot"></span> CONSTELAÇÕES / <span id="map-group-label">Resistência</span></span><a class="home-text-link" href="#paths-title">Pular mapa ↓</a></div>
+    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#escravidao-resistencia" title="Mapa interativo do LASTRO — constelações históricas" loading="eager"></iframe>
+    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#escravidao-resistencia" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
     <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">33</strong> registros</span><span><strong id="count-people">14</strong> personalidades</span><span><strong id="count-groups">10</strong> núcleos</span></div><a href="mapa.html#maracatu-nacao" class="home-text-link">Explorar Pernambuco <span aria-hidden="true">↗</span></a></div>
   </div>
   <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
