@@ -12,16 +12,16 @@ for(const [select,values] of [[category,F.items.map(i=>i.category)],[kind,F.item
 function clearContext(){context='';const u=new URL(location.href);u.searchParams.delete('marco');history.replaceState(null,'',u);render()}
 function render(){
   banner.replaceChildren();banner.hidden=!context;
-  if(context){banner.append(el('strong','Conectado a: '+byId.get(context).title));const b=el('button','Ver todos os caminhos');b.type='button';b.addEventListener('click',clearContext);banner.append(b)}
+  if(context){banner.append(el('strong','Conectado a: '+byId.get(context).title));const b=el('button','Ver todas as iniciativas');b.type='button';b.addEventListener('click',clearContext);banner.append(b)}
   const matches=F.search(q.value,category.value,kind.value,context);
-  $('directory-count').textContent=matches.length+' de '+F.items.length+' caminhos encontrados';
+  $('directory-count').textContent=matches.length+' de '+F.items.length+' iniciativas encontradas';
   results.replaceChildren();
   for(const button of document.querySelectorAll('[data-category]'))button.setAttribute('aria-pressed',String(button.dataset.category===category.value));
-  if(!matches.length){results.append(el('p','Nenhum caminho encontrado. Experimente limpar os filtros ou consultar o diretório completo.'));return}
+  if(!matches.length){results.append(el('p','Nenhuma iniciativa encontrada. Experimente limpar os filtros ou consultar o diretório completo.'));return}
   for(const item of matches){
     const card=el('article',null,'directory-card');card.id=item.id;card.setAttribute('aria-labelledby','title-'+item.id);
     const title=el('h3',item.title);title.id='title-'+item.id;
-    card.append(el('small',item.category.toUpperCase()+' / '+item.kind,'card-type'),title,el('p',item.location),el('p',item.description),el('p','Como acessar: '+item.eligibility),el('p','Situação: '+item.status+' · sem prazo confirmado.'));
+    card.append(el('small',item.category.toUpperCase()+' / '+item.kind,'card-type'),title,el('p',item.location),el('p',item.description),el('p','Como acessar: '+item.eligibility),el('p','Consulte a instituição para informações sobre inscrições e prazos.'));
     const details=el('details'),summary=el('summary','Conexões com a história ('+item.relations.length+')'),list=el('ul');
     for(const [id,reason] of item.relations){const target=byId.get(id);if(!target)continue;const li=el('li');li.append(link(target.title,target.mapHref||'explorar.html#'+id),el('p',reason));list.append(li)}
     details.append(summary,list);if(context)details.open=true;card.append(details,el('p','Fonte: '+item.source+' · curadoria '+item.checkedAt.split('-').reverse().join('/')));
