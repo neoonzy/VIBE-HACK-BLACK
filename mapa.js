@@ -12,7 +12,34 @@ let sequence = 0;
 let lastDirection = history.state?.direction || 1;
 
 function mount(focus) {
-  const topic = topicMap(new URLSearchParams(location.search).get('marco'), abolition.nodes);
+  const requested = new URLSearchParams(location.search).get('marco');
+  const seed = topicMap(requested, abolition.nodes);
+  const topic = seed && (() => {
+    const nodes = [], edges = [], relations = new Map(), questions = {};
+    const ids = new Set(seed.route.map(s => s.id));
+    for (const [i, step] of seed.route.entries()) {
+      const local = topicMap(step.id, abolition.nodes);
+      const x = 720 + i * 1100, y = 530;
+      nodes.push({...local.center,x,y,main:true,group:step.id});
+      const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
+      for (const [j,n] of satellites.entries()) {
+        if (nodes.some(v=>v.id===n.id)) continue;
+        const dx = (Math.floor(j/2)%3-1)*270;
+        const dy = (j%2===0?-1:1)*(280+Math.floor(j/6)*250);
+        nodes.push({...n,x:x+dx,y:y+dy,group:step.id});
+        edges.push([step.id,n.id,x+dx*.25,y+dy*.6]);
+        const label=local.questions[n.id] || 'Conteúdo relacionado';
+        relations.set(step.id+'/'+n.id,label); relations.set(n.id+'/'+step.id,label);
+      }
+      if(i) {
+        const prev=seed.route[i-1].id;
+        edges.push([prev,step.id,x-550,y+(i%2?260:-260),true]);
+        relations.set(prev+'/'+step.id,'Seguir o fio histórico');
+        relations.set(step.id+'/'+prev,'Voltar pelo fio histórico');
+      }
+    }
+    return {...seed,nodes,edges,relations,questions};
+  })();
   const {nodes, edges, questions} = topic || abolition;
   if (topic) {
     const title = (topic.theme === 'educacao' ? 'Educação' : 'Justiça') + ' · ' + topic.center.title;
@@ -24,17 +51,15 @@ function mount(focus) {
     const periodsBar = document.querySelector('.periods');
     periodsBar.replaceChildren();
     periodsBar.setAttribute('aria-label', 'Marcos do percurso');
-    for (const i of [topic.index-1, topic.index, topic.index+1]) {
+    for (const i of topic.route.keys()) {
       const step = topic.route[i];
       if (!step) continue;
       const a = sourceLink(step.date, 'mapa.html?marco=' + step.id);
       a.dataset.map = step.id;
       a.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (step.id !== topic.step.id) {
-          event.preventDefault();
-          if (byId.has(step.id)) navigate(step.id);
-        }
+        event.preventDefault();
+        if (step.id !== current && byId.has(step.id)) navigate(step.id);
       });
       a.setAttribute('aria-label', step.date + ' · ' + step.title);
       if (i === topic.index) a.setAttribute('aria-current','step');
@@ -56,7 +81,7 @@ function mount(focus) {
   let camera;
   let threadAnimation = 0;
   function isMapGate(id) {
-    return Boolean(topic && byId.get(id)?.mapId && id !== topic.step.id);
+    return false;
   }
 
   function destinationLabel(id) {
@@ -66,7 +91,7 @@ function mount(focus) {
 
 
   function readLocation() {
-    return byId.has(location.hash.slice(1)) ? location.hash.slice(1) : nodes[0].id;
+    return byId.has(location.hash.slice(1)) ? location.hash.slice(1) : (topic?.step.id || nodes[0].id);
   }
 
   function element(tag, text) {
@@ -75,23 +100,39 @@ function mount(focus) {
     return el;
   }
 
-  for (const [from, to, cx, cy] of edges) {
+  if (topic) {
+    const chronological = edges.filter(e => e[4]);
+    const first = byId.get(chronological[0]?.[0]);
+    if (first) {
+      const thread = document.createElementNS(tracks.namespaceURI,'path');
+      let d = 'M'+first.x+' '+first.y;
+      for (const [from,to,cx,cy] of chronological) {
+        const a=byId.get(from), b=byId.get(to);
+        d += ` C${a.x+365} ${cy} ${b.x-365} ${cy} ${b.x} ${b.y}`;
+      }
+      thread.setAttribute('d',d);
+      thread.setAttribute('class','rail map-thread continuous-thread');
+      tracks.append(thread);
+    }
+  }
+  for (const [from, to, cx, cy, main] of edges) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    path.setAttribute('d', main ? `M${a.x} ${a.y} C${a.x+365} ${a.y+(cy-a.y)} ${b.x-365} ${b.y+(cy-b.y)} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
     lights.setAttribute('class', 'pulse');
     tracks.append(lights);
-    if (isMapGate(from) || isMapGate(to)) {
+    if (main) {
       path.classList.add('map-thread');
+      path.style.stroke = 'transparent';
+      lights.style.display = 'none';
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
-        if (current === from) navigate(to);
-        else if (current === to && !target) navigate(from);
+        navigate(current === to ? from : to);
       });
       tracks.append(hit);
     }
@@ -104,6 +145,7 @@ function mount(focus) {
   for (const node of nodes) {
     const card = document.createElement('article');
     card.className = node.kind === 'person' ? 'node person' : 'node';
+    if(node.main) card.classList.add('main-node');
     card.style.left = node.x + 'px';
     card.style.top = node.y + 'px';
     card.dataset.nodeId = node.id;
@@ -132,7 +174,7 @@ function mount(focus) {
       gate.className = 'gate-link';
       gate.addEventListener('click', event => {
         event.stopPropagation();
-        if (current !== node.id && neighbors.get(current).includes(node.id)) {
+        if (current !== node.id ) {
           event.preventDefault();
           navigate(node.id);
         }
@@ -142,11 +184,11 @@ function mount(focus) {
     card.append(caption);
     world.append(card);
     cards.set(node.id, card);
-    card.addEventListener('click', () => {
-      if (neighbors.get(current).includes(node.id)) navigate(node.id);
+    card.addEventListener('click', event => {
+      if (!event.target.closest('a,button') && (topic || neighbors.get(current).includes(node.id))) navigate(node.id);
     });
     card.addEventListener('keydown', event => {
-      if ((event.key === 'Enter' || event.key === ' ') && neighbors.get(current).includes(node.id)) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ') && (topic || neighbors.get(current).includes(node.id))) {
         event.preventDefault();
         navigate(node.id);
       }
@@ -177,20 +219,6 @@ function mount(focus) {
 
   function drawSideThreads() {
     viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
-    if (!topic || current !== topic.step.id) return;
-    for (const direction of [1,-1]) {
-      const next = topic.route[topic.index + direction];
-      if (!next) continue;
-      const button = element('button',direction > 0 ? '→' : '←');
-      button.type = 'button';
-      button.className = 'side-thread ' + (direction > 0 ? 'forward' : 'backward');
-      button.dataset.date = next.date;
-      button.setAttribute('aria-label','Seguir o fio até ' + next.date + ' · ' + next.title);
-      button.title = button.getAttribute('aria-label');
-      button.addEventListener('click', () => navigate(next.id));
-      viewport.append(button);
-    }
-    updateSideThreads();
   }
 
   camera = createMapCamera(viewport,world,nodes,state => {
@@ -198,30 +226,36 @@ function mount(focus) {
     if (value) value.textContent = Math.round(state.zoom * 100) + '%';
     updateSideThreads();
   });
+  if(topic) { const width=topic.route.length*1100+900; world.style.width=width+'px'; world.style.height='1400px'; tracks.setAttribute('width',width); tracks.setAttribute('height',1400); world.classList.add('continuous'); document.querySelector('.periods').classList.add('continuous-periods'); }
   const zoomIn = viewport.querySelector('#map-zoom-in');
   const zoomOut = viewport.querySelector('#map-zoom-out');
   const fitButton = viewport.querySelector('#map-fit');
   zoomIn?.addEventListener('click', () => camera.zoomCenter(1.25));
   zoomOut?.addEventListener('click', () => camera.zoomCenter(.8));
-  fitButton?.addEventListener('click', () => camera.frame(current));
+  fitButton?.addEventListener('click', () => camera.frame(current, groupIds(current)));
   function onResize() {
     if (camera.hasManualPosition()) camera.set(camera.get(),camera.get().zoom);
-    else camera.frame(current);
+    else camera.frame(current, groupIds(current));
   }
   window.addEventListener('resize',onResize);
 
+  function groupIds(id) {
+    if(!topic) return undefined;
+    const group=byId.get(id)?.group;
+    return nodes.filter(n=>n.group===group).map(n=>n.id);
+  }
   function arrive(id, focus) {
     current = id;
     target = null;
     animation = 0;
-    camera.frame(id);
+    camera.frame(id, groupIds(id));
     for (const [key, card] of cards) {
       card.classList.toggle('current', key === id);
       card.classList.toggle('connected', neighbors.get(id).includes(key));
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      const reachable = key === id || neighbors.get(id).includes(key);
+      const reachable = topic ? key === id || byId.get(key).group === byId.get(id).group || neighbors.get(id).includes(key) : key === id || neighbors.get(id).includes(key);
       card.inert = !reachable;
       card.tabIndex = reachable && key !== id ? 0 : -1;
       card.setAttribute('aria-hidden',String(!reachable));
@@ -243,6 +277,12 @@ function mount(focus) {
       button.addEventListener('click', () => navigate(key));
       routes.append(button);
     }
+    for(const marker of document.querySelectorAll('[data-map]')) {
+      const selected=marker.dataset.map===byId.get(id).group;
+      marker.setAttribute('aria-current',selected?'step':'false');
+      if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
+    }
+    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('.chronicle').href='historia.html#'+topic.theme+'/'+step.id;document.querySelector('h1').textContent=(topic.theme==='educacao'?'Educação':'Justiça')+' · '+step.title;}}
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
@@ -253,22 +293,22 @@ function mount(focus) {
   function travel(id, focus = true) {
     cancelAnimationFrame(animation);
     const edge = paths.get(current + '/' + id);
-    if (!edge || reduced.matches) {
+    if (reduced.matches) {
       arrive(id,focus);
       return;
     }
     const oldId = current;
     const initial = camera.get();
-    const destination = camera.frameState(id);
+    const destination = camera.frameState(id, groupIds(id));
     const originNode = byId.get(oldId);
     const finalNode = byId.get(id);
-    const length = edge.path.getTotalLength();
+    const length = edge?.path.getTotalLength() || 0;
     const started = performance.now();
     target = id;
     viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
-    edge.path.classList.add('traveling');
+    edge?.path.classList.add('traveling');
     function finish() {
-      edge.path.classList.remove('traveling');
+      edge?.path.classList.remove('traveling');
       arrive(id,focus);
     }
     function step(now) {
@@ -278,8 +318,8 @@ function mount(focus) {
         return;
       }
       const ease = t*t*(3-2*t);
-      const distance = length * (edge.reverse ? 1-ease : ease);
-      const point = edge.path.getPointAtLength(distance);
+      const distance = length * (edge?.reverse ? 1-ease : ease);
+      const point = edge?.path.getPointAtLength(distance) || {x:originNode.x+(finalNode.x-originNode.x)*ease,y:originNode.y+(finalNode.y-originNode.y)*ease};
       const linearX = originNode.x + (finalNode.x-originNode.x)*ease;
       const linearY = originNode.y + (finalNode.y-originNode.y)*ease;
       const curveWeight = .56*Math.sin(Math.PI*ease);
@@ -293,7 +333,7 @@ function mount(focus) {
   }
 
   function navigate(id) {
-    if (target || id === current) return;
+    if (target || id === current || !byId.has(id)) return;
     if (switching) return;
     if (isMapGate(id)) {
       const next = byId.get(id);

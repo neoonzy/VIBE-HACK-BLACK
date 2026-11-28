@@ -158,3 +158,14 @@ dialog::backdrop{background:#000b}dialog form{text-align:right}dialog h2{font-si
   #world .node{transition:none}
   #map-tools{backdrop-filter:none}
 }
+
+.continuous-periods{justify-content:flex-start;overflow-x:auto}
+.continuous-periods a{flex:0 0 auto;min-width:84px}
+#world.continuous .node{cursor:pointer;opacity:1}
+#world.continuous .node:not(.current){transform:translate(-50%,-50%) scale(.85)}
+#world.continuous .main-node:not(.current){transform:translate(-50%,-50%);border-color:var(--hot)}
+#world.continuous .main-node strong{color:var(--hot)}
+#world.continuous .map-thread{stroke-width:5;stroke-linecap:round}
+#world.continuous .pulse{opacity:.35}
+#world.continuous .rail:not(.map-thread){stroke-width:2}
+#world.continuous .thread-hit{stroke-width:34}
