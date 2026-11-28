@@ -9,7 +9,7 @@
  function renderRail(){
   const list=$('timeline-list');list.replaceChildren();
   route().forEach((s,i)=>{const li=el('li'),b=button('timeline-marker',undefined,()=>go(i,true));b.dataset.phase=s.phase;b.dataset.index=i;if(i===index)b.setAttribute('aria-current','step');b.append(el('small',null,s.date+' / '+D.phases[s.phase]),el('strong',null,s.title));li.append(b);list.append(li)});
-  const item=list.querySelector('[aria-current=step]');if(list.scrollWidth>list.clientWidth&&item){list.scrollLeft=item.offsetLeft-list.offsetLeft-8}
+  const item=list.querySelector('[aria-current=step]');if(list.scrollWidth>list.clientWidth&&item){list.scrollLeft+=item.getBoundingClientRect().left-list.getBoundingClientRect().left-8}
  }
  function renderControls(){
   const s=step(),length=route().length;
@@ -43,6 +43,7 @@
   const s=step(),p=$('timeline-detail');p.dataset.phase=s.phase;p.replaceChildren();
   const meta=el('div','event-meta'),chip=el('span','phase-chip',D.phases[s.phase]);meta.append(chip,el('span','event-date',s.date));
   const h=el('h3',null,s.title);h.id='event-title';h.tabIndex=-1;p.append(meta,h,el('p','event-body',s.body));renderChart(s,p);
+  if(s.effect){const e=el('div','evidence');e.append(el('strong',null,'Efeito estimado da política'),el('div','feature-number','+'+s.effect.value+' '+s.effect.label),el('p','feature-label',s.effect.caption),el('p','chart-note',s.effect.note));p.append(e)}
   if(s.study||s.missing){const e=el('div','evidence');e.append(el('strong',null,s.study?'Evidência de avaliação de impacto':'Lacuna de evidência'),el('p',null,s.study?'Estudo quase experimental: diferenças em diferenças. Escopo: programas anteriores à Lei de Cotas.':'Não apresentamos números de impacto pós-2024 sem dados comparáveis validados.'));p.append(e)}
   const bridge=el('div','bridge');bridge.append(el('strong',null,'Como isso se conecta à história?'),el('p',null,s.bridge));p.append(bridge);
   const details=el('details'),summary=el('summary',null,'Fontes e referências');details.append(summary);
@@ -52,7 +53,8 @@
  function go(i,focus=false,record=true){index=Math.max(0,Math.min(route().length-1,i));selected=Math.max(0,D.visibleRows(step()).length-1);renderControls();renderRail();renderDetail();if(record){const hash='#'+theme+'/'+step().id;if(location.hash!==hash)history.pushState(null,'',hash)}if(focus)$('event-title').focus()}
  function loadHash(){const [t,id]=location.hash.slice(1).split('/');theme=Object.hasOwn(D.routes,t)?t:'educacao';const i=route().findIndex(s=>s.id===id);go(i<0?0:i,false,false)}
  document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.theme;go(0,false)}));
- $('scrub').addEventListener('input',e=>go(Number(e.target.value),false));
+ $('scrub').addEventListener('input',e=>go(Number(e.target.value),false,false));
+ $('scrub').addEventListener('change',e=>go(Number(e.target.value),false,true));
  for(const id of ['time-prev','detail-prev'])$(id).addEventListener('click',()=>go(index-1,id==='detail-prev'));
  for(const id of ['time-next','detail-next'])$(id).addEventListener('click',()=>go(index+1,id==='detail-next'));
  window.addEventListener('popstate',loadHash);window.addEventListener('hashchange',loadHash);loadHash();
