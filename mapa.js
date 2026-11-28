@@ -19,8 +19,11 @@ function mount(focus) {
     const ids = new Set(seed.route.map(s => s.id));
     for (const [i, step] of seed.route.entries()) {
       const local = topicMap(step.id, abolition.nodes);
-      const x = 720 + i * 1100, y = 530;
-      nodes.push({...local.center,x,y,main:true,group:step.id});
+      const heights = [530,680,420,470,735,565,350,610,690,440,515,760,510];
+      const offsets = [0,80,-35,110,-70,35,90,-40,65,-80,40,100,0];
+      const x = 720 + i * 1100 + (offsets[i] || 0), y = heights[i] || 530;
+      const slopes = [.12,-.32,.08,.48,-.15,-.42,.26,.05,-.38,.31,.18,-.25,.06];
+      nodes.push({...local.center,x,y,main:true,group:step.id,slope:slopes[i] || 0});
       const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
       for (const [j,n] of satellites.entries()) {
         if (nodes.some(v=>v.id===n.id)) continue;
@@ -102,6 +105,11 @@ function mount(focus) {
     return el;
   }
 
+  function threadSegment(a,b) {
+    const span=b.x-a.x;
+    const left=span*.36, right=span*.36;
+    return `C${a.x+left} ${a.y+left*a.slope} ${b.x-right} ${b.y-right*b.slope} ${b.x} ${b.y}`;
+  }
   if (topic) {
     const chronological = edges.filter(e => e[4]);
     const first = byId.get(chronological[0]?.[0]);
@@ -110,7 +118,7 @@ function mount(focus) {
       let d = 'M'+first.x+' '+first.y;
       for (const [from,to,cx,cy] of chronological) {
         const a=byId.get(from), b=byId.get(to);
-        d += ` C${a.x+365} ${cy} ${b.x-365} ${cy} ${b.x} ${b.y}`;
+        d += ' '+threadSegment(a,b);
       }
       thread.setAttribute('d',d);
       thread.setAttribute('class','rail map-thread continuous-thread');
@@ -121,7 +129,7 @@ function mount(focus) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', main ? `M${a.x} ${a.y} C${a.x+365} ${a.y+(cy-a.y)} ${b.x-365} ${b.y+(cy-b.y)} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    path.setAttribute('d', main ? `M${a.x} ${a.y} ${threadSegment(a,b)}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
