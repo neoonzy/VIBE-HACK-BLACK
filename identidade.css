@@ -1,0 +1,13 @@
+/* Paleta do mapa de 1888, compartilhada pelas páginas do acervo. */
+:root {
+  color-scheme: dark;
+  --bg: #100c09;
+  --panel: #201914;
+  --text: #f6f0e8;
+  --dim: #d6bda3;
+  --line: #805332;
+  --hot: #ff9932;
+  --amber: #ffd19a;
+  --selected: #38271b;
+  --track: #624831;
+}
