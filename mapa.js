@@ -102,11 +102,26 @@ function mount(focus) {
     return el;
   }
 
+  if (topic) {
+    const chronological = edges.filter(e => e[4]);
+    const first = byId.get(chronological[0]?.[0]);
+    if (first) {
+      const thread = document.createElementNS(tracks.namespaceURI,'path');
+      let d = 'M'+first.x+' '+first.y;
+      for (const [from,to,cx,cy] of chronological) {
+        const a=byId.get(from), b=byId.get(to);
+        d += ` C${a.x+365} ${cy} ${b.x-365} ${cy} ${b.x} ${b.y}`;
+      }
+      thread.setAttribute('d',d);
+      thread.setAttribute('class','rail map-thread continuous-thread');
+      tracks.append(thread);
+    }
+  }
   for (const [from, to, cx, cy, main] of edges) {
     const a = byId.get(from);
     const b = byId.get(to);
     const path = document.createElementNS(tracks.namespaceURI, 'path');
-    path.setAttribute('d', main ? `M${a.x+125} ${a.y} C${a.x+360} ${cy} ${b.x-360} ${cy} ${b.x-125} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    path.setAttribute('d', main ? `M${a.x} ${a.y} C${a.x+365} ${a.y+(cy-a.y)} ${b.x-365} ${b.y+(cy-b.y)} ${b.x} ${b.y}` : `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
     path.setAttribute('class', 'rail');
     tracks.append(path);
     const lights = path.cloneNode();
@@ -114,6 +129,8 @@ function mount(focus) {
     tracks.append(lights);
     if (main) {
       path.classList.add('map-thread');
+      path.style.stroke = 'transparent';
+      lights.style.display = 'none';
       const hit = path.cloneNode();
       hit.setAttribute('class','thread-hit');
       hit.addEventListener('click', () => {
