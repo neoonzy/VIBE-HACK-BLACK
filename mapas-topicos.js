@@ -47,9 +47,6 @@ export function topicMap(id, abolitionNodes) {
       satellites.push({node:card(neighbor, theme), label:'Sequência do percurso'});
     }
   }
-  if (id === 'liberdade') {
-    for(const n of abolitionNodes.filter(n=>['jose-do-patrocinio','luiz-gama','maria-firmina'].includes(n.id))) satellites.push({node:n,label:'Personalidade ligada à abolição'});
-  }
   const catalog=window.LastroCatalog;
   for(const relation of catalog.neighbors(catalog.catalogId(id))){
     const node=abolitionNodes.find(n=>n.id===relation.id);
