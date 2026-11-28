@@ -13,7 +13,7 @@ if(frame){
   const group=M.groups.find(g=>g.id===node.group);
   $('map-group-label').textContent=group?.label||'Memória';
   $('map-open-top').href=selection.href;$('map-open-fallback').href=selection.href;
-  const catalogId=window.LastroCatalog.catalogId(node.id.replace(/-evidencia$/,''));const action=$('map-action-link');const related=window.LastroFuture.related(catalogId);action.href=related.length?'futuro.html?marco='+encodeURIComponent(catalogId)+'#buscar':'futuro.html';action.textContent=related.length?'Caminhos relacionados ('+related.length+') ↗':'Caminhos de ação ↗';
+  const catalogId=window.LastroCatalog.catalogId(node.id.replace(/-evidencia$/,''));const action=$('map-action-link');const related=window.LastroFuture.related(catalogId);action.href=related.length?'futuro.html?marco='+encodeURIComponent(catalogId)+'#buscar':'futuro.html';action.textContent=related.length?'Iniciativas e oportunidades relacionadas ('+related.length+') ↗':'Conheça iniciativas e oportunidades ↗';
   $('home-map-status').textContent=group?.label+' · '+selection.title;
  });
 }
