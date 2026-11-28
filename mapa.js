@@ -385,7 +385,7 @@ function mount(focus) {
     if(window.LastroCatalog.nodes.some(n=>n.id===catalogId))content.append(sourceLink('Consultar no acervo →','explorar.html#'+catalogId));
     const related=window.LastroCatalog.neighbors(catalogId).filter(e=>window.LastroCatalog.historicalMap.some(n=>n.id===e.id));
     if(topic&&related.length){content.append(element('h3','Outros registros históricos'));for(const e of related){const record=window.LastroCatalog.historicalMap.find(n=>n.id===e.id);content.append(sourceLink(record.title+' · '+e.relation+' →','mapa.html#'+record.id));}}
-    if(node.id==='territorios-quilombolas'||node.id==='quilombolas-pernambuco'){const other=node.id==='territorios-quilombolas'?'quilombolas-pernambuco':'territorios-quilombolas';content.append(sourceLink('Comparar com '+(other==='quilombolas-pernambuco'?'Pernambuco':'Brasil')+' →','mapa.html#'+other));}
+    if(node.id==='territorios-quilombolas'||node.id==='quilombolas-pernambuco'){const other=node.id==='territorios-quilombolas'?'quilombolas-pernambuco':'territorios-quilombolas';const compare=sourceLink('Comparar com '+(other==='quilombolas-pernambuco'?'Pernambuco':'Brasil')+' →','mapa.html#'+other);compare.addEventListener('click',event=>{if(topic||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();document.querySelector('#evidence').close();navigate(other)});content.append(compare);}
     if(node.kind==='person'&&!node.art)content.append(element('small','Identificação tipográfica; retrato documental ainda não curado.'));
     if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
