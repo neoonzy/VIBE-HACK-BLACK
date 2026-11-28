@@ -1,5 +1,6 @@
 import * as abolition from './mapa-dados.js';
 import {topicMap} from './mapas-topicos.js';
+import {createMapCamera} from './mapa-camera.js';
 
 const viewport = document.querySelector('#viewport');
 const template = viewport.innerHTML;
@@ -52,6 +53,8 @@ function mount(focus) {
   let current = readLocation();
   let animation = 0;
   let target = null;
+  let camera;
+  let threadAnimation = 0;
   function isMapGate(id) {
     return Boolean(topic && byId.get(id)?.mapId && id !== topic.step.id);
   }
@@ -103,6 +106,7 @@ function mount(focus) {
     card.className = node.kind === 'person' ? 'node person' : 'node';
     card.style.left = node.x + 'px';
     card.style.top = node.y + 'px';
+    card.dataset.nodeId = node.id;
     if (node.art) {
       const img = document.createElement('img');
       img.alt = '';
@@ -141,42 +145,86 @@ function mount(focus) {
     card.addEventListener('click', () => {
       if (neighbors.get(current).includes(node.id)) navigate(node.id);
     });
+    card.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && neighbors.get(current).includes(node.id)) {
+        event.preventDefault();
+        navigate(node.id);
+      }
+    });
   }
 
-  function positionCamera(point, zoom = 1) {
-    world.style.transform = `scale(${zoom}) translate(${-point.x}px, ${-point.y}px)`;
+  // As conexões internas permanecem no SVG do mundo; os fios entre abas usam
+  // bordas da tela e são recalculados durante pan/zoom, sem cobrir outros cards.
+  function updateSideThreads() {
+    cancelAnimationFrame(threadAnimation);
+    threadAnimation = requestAnimationFrame(() => {
+      const active = cards.get(current);
+      if (!active) return;
+      const cardBox = active.getBoundingClientRect();
+      const bounds = viewport.getBoundingClientRect();
+      const y = (cardBox.top + cardBox.bottom) / 2 - bounds.top;
+      const visible = cardBox.bottom > bounds.top && cardBox.top < bounds.bottom &&
+        cardBox.right > bounds.left && cardBox.left < bounds.right;
+      for (const button of viewport.querySelectorAll('.side-thread')) {
+        const forward = button.classList.contains('forward');
+        const distance = forward ? bounds.right-cardBox.right-36 : cardBox.left-bounds.left-36;
+        button.hidden = !visible || distance < 16 || y < 20 || y > bounds.height-20;
+        button.style.top = y + 'px';
+        button.style.setProperty('--rail-length', Math.max(0,distance) + 'px');
+      }
+    });
   }
 
   function drawSideThreads() {
-    viewport.querySelectorAll('.side-thread').forEach(line => line.remove());
+    viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
     if (!topic || current !== topic.step.id) return;
-    for (const direction of [-1, 1]) {
+    for (const direction of [1,-1]) {
       const next = topic.route[topic.index + direction];
       if (!next) continue;
-      const button = element('button', direction > 0 ? '→' : '←');
+      const button = element('button',direction > 0 ? '→' : '←');
+      button.type = 'button';
       button.className = 'side-thread ' + (direction > 0 ? 'forward' : 'backward');
-      button.style.setProperty('--half-card', cards.get(current).offsetWidth / 2 + 'px');
-      button.setAttribute('aria-label', 'Seguir o fio até ' + next.date + ' · ' + next.title);
+      button.dataset.date = next.date;
+      button.setAttribute('aria-label','Seguir o fio até ' + next.date + ' · ' + next.title);
       button.title = button.getAttribute('aria-label');
       button.addEventListener('click', () => navigate(next.id));
       viewport.append(button);
     }
+    updateSideThreads();
   }
+
+  camera = createMapCamera(viewport,world,nodes,state => {
+    const value = viewport.querySelector('#map-zoom-value');
+    if (value) value.textContent = Math.round(state.zoom * 100) + '%';
+    updateSideThreads();
+  });
+  const zoomIn = viewport.querySelector('#map-zoom-in');
+  const zoomOut = viewport.querySelector('#map-zoom-out');
+  const fitButton = viewport.querySelector('#map-fit');
+  zoomIn?.addEventListener('click', () => camera.zoomCenter(1.25));
+  zoomOut?.addEventListener('click', () => camera.zoomCenter(.8));
+  fitButton?.addEventListener('click', () => camera.frame(current));
+  function onResize() {
+    if (camera.hasManualPosition()) camera.set(camera.get(),camera.get().zoom);
+    else camera.frame(current);
+  }
+  window.addEventListener('resize',onResize);
 
   function arrive(id, focus) {
     current = id;
     target = null;
     animation = 0;
-    positionCamera(byId.get(id));
+    camera.frame(id);
     for (const [key, card] of cards) {
       card.classList.toggle('current', key === id);
       card.classList.toggle('connected', neighbors.get(id).includes(key));
       card.querySelector('.source').hidden = key !== id;
       const link = card.querySelector('.gate-link');
       if (link) link.tabIndex = key === id ? 0 : -1;
-      card.inert = key !== id && !neighbors.get(id).includes(key);
-      // A navegação equivalente por teclado e leitor de tela fica fora do canvas.
-      card.setAttribute('aria-hidden', String(key !== id));
+      const reachable = key === id || neighbors.get(id).includes(key);
+      card.inert = !reachable;
+      card.tabIndex = reachable && key !== id ? 0 : -1;
+      card.setAttribute('aria-hidden',String(!reachable));
     }
     const period = abolition.periods.includes(id) ? id : 'abolicao';
     for (const marker of document.querySelectorAll('[data-period]')) {
@@ -203,28 +251,42 @@ function mount(focus) {
   }
 
   function travel(id, focus = true) {
-    function finish() {
-      arrive(id, focus);
-    }
     cancelAnimationFrame(animation);
     const edge = paths.get(current + '/' + id);
     if (!edge || reduced.matches) {
-      finish();
+      arrive(id,focus);
       return;
     }
-    target = id;
-    viewport.querySelectorAll('.side-thread').forEach(line => line.remove());
+    const oldId = current;
+    const initial = camera.get();
+    const destination = camera.frameState(id);
+    const originNode = byId.get(oldId);
+    const finalNode = byId.get(id);
     const length = edge.path.getTotalLength();
-    const start = performance.now();
+    const started = performance.now();
+    target = id;
+    viewport.querySelectorAll('.side-thread').forEach(button => button.remove());
+    edge.path.classList.add('traveling');
+    function finish() {
+      edge.path.classList.remove('traveling');
+      arrive(id,focus);
+    }
     function step(now) {
-      const t = Math.min(1, (now - start) / 1050);
-      if (t === 1 || reduced.matches) {
+      const t = Math.min(1,(now-started)/850);
+      if (t >= 1 || reduced.matches) {
         finish();
         return;
       }
-      const progress = t * t * (3 - 2 * t);
-      const distance = length * (edge.reverse ? 1 - progress : progress);
-      positionCamera(edge.path.getPointAtLength(distance), 1 - .18 * Math.sin(Math.PI * progress));
+      const ease = t*t*(3-2*t);
+      const distance = length * (edge.reverse ? 1-ease : ease);
+      const point = edge.path.getPointAtLength(distance);
+      const linearX = originNode.x + (finalNode.x-originNode.x)*ease;
+      const linearY = originNode.y + (finalNode.y-originNode.y)*ease;
+      const curveWeight = .56*Math.sin(Math.PI*ease);
+      const x = initial.x+(destination.x-initial.x)*ease + (point.x-linearX)*curveWeight;
+      const y = initial.y+(destination.y-initial.y)*ease + (point.y-linearY)*curveWeight;
+      const zoom = initial.zoom+(destination.zoom-initial.zoom)*ease;
+      camera.set({x,y},zoom*(1+.12*Math.sin(Math.PI*ease)));
       animation = requestAnimationFrame(step);
     }
     animation = requestAnimationFrame(step);
@@ -288,7 +350,12 @@ function mount(focus) {
     return {
       topicId: topic?.step.id,
       restore: () => travel(readLocation()),
-      dispose: () => cancelAnimationFrame(animation)
+      dispose: () => {
+        cancelAnimationFrame(animation);
+        cancelAnimationFrame(threadAnimation);
+        window.removeEventListener('resize',onResize);
+        camera.dispose();
+      }
     };
 }
 
