@@ -70,7 +70,6 @@ function mount(focus) {
     const heading = document.querySelector('h1');
     heading.className = 'topic-title';
     heading.textContent = title;
-    document.querySelector('.chronicle').href = topic.center.chronicle;
     const periodsBar = document.querySelector('.periods');
     periodsBar.replaceChildren();
     periodsBar.setAttribute('aria-label', 'Marcos do percurso');
@@ -331,7 +330,7 @@ function mount(focus) {
       marker.setAttribute('aria-current',selected?'step':'false');
       if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
-    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('.chronicle').href='historia.html#'+topic.theme+'/'+step.id;document.querySelector('h1').textContent=(topic.theme==='educacao'?'Educação':'Justiça')+' · '+step.title;}}
+    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('h1').textContent=(topic.theme==='educacao'?'Educação':'Justiça')+' · '+step.title;}}
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
