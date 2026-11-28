@@ -14,3 +14,6 @@ Jornada em capítulos com navegação direta, anterior/próximo, gráfico com se
 
 ## Operação
 Servidor estático local; publicar em hospedagem estática posteriormente. Sem segredos, sem coleta de dados. Curadoria humana e revisão de fontes antecedem cada publicação.
+
+## ADR-002 — Acervo navegável sem infraestrutura
+`catalog.js` é a fonte de entidades, indicadores e relações versionadas. A interface original de educação reutiliza a série e os links do catálogo. `explorar.html` e `explore.js` expõem busca por termos normalizados e relações de vizinhança bidirecionais (rótulos de associação, não setas causais). Cada nó tem URL por hash; não há dados de usuário ou servidor. `explore.css` mantém o design original com layout adaptativo. A busca não é semântica; IA permanece para S4. Testes Node verificam integridade das referências e comportamento da busca.
