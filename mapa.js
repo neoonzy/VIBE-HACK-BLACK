@@ -438,7 +438,14 @@ function mount(focus) {
     const related=window.LastroCatalog.neighbors(catalogId).filter(e=>window.LastroCatalog.historicalMap.some(n=>n.id===e.id));
     if(topic&&related.length){content.append(element('h3','Outros registros históricos'));for(const e of related){const record=window.LastroCatalog.historicalMap.find(n=>n.id===e.id);content.append(sourceLink(record.title+' · '+e.relation+' →','mapa.html#'+record.id));}}
     if(node.id==='territorios-quilombolas'||node.id==='quilombolas-pernambuco'){const other=node.id==='territorios-quilombolas'?'quilombolas-pernambuco':'territorios-quilombolas';const compare=sourceLink('Comparar com '+(other==='quilombolas-pernambuco'?'Pernambuco':'Brasil')+' →','mapa.html#'+other);compare.addEventListener('click',event=>{if(topic||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();document.querySelector('#evidence').close();navigate(other)});content.append(compare);}
-    if(node.kind==='person'&&!node.art)content.append(element('small','Identificação tipográfica; retrato documental ainda não curado.'));
+    const actions=window.LastroFuture.related(catalogId);
+    if(actions.length){content.append(element('h3','A história continua'));for(const item of actions){const a=sourceLink(item.title+' →','futuro.html#'+item.id);a.target='_top';content.append(a);const relation=item.relations.find(([id])=>id===catalogId);content.append(element('p',relation[1]));}}
+    const portraits={
+      'jose-do-patrocinio':['Retrato publicado em História da Literatura Brasileira (1916), de José Veríssimo. Domínio público; Wikimedia Commons.','https://commons.wikimedia.org/wiki/File:Jos%C3%A9_do_Patroc%C3%ADnio.jpg'],
+      'luiz-gama':['Retrato do acervo do Arquivo Nacional; domínio público conforme ficha do Wikimedia Commons.','https://commons.wikimedia.org/wiki/File:Luiz_Gama_perfil.jpg']
+    };
+    if(portraits[node.id]){const [credit,url]=portraits[node.id];content.append(element('h3','Retrato documental'),element('p',credit));const photo=sourceLink('Consultar fotografia e ficha de crédito ↗',url);photo.target='_blank';photo.rel='noopener noreferrer';content.append(photo);}
+    else if(node.kind==='person'&&!node.art)content.append(element('small','Identificação tipográfica; retrato documental ainda não curado.'));
     if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
   }

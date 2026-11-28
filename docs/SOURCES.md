@@ -75,3 +75,20 @@ Seleção orientada por autoria e protagonismo, diversidade de expressões, font
 - Prefeitura de Salgueiro — Conceição das Crioulas: https://www.salgueiro.pe.gov.br/municipio/distritos/2-conceicao-das-crioulas.html
 - Incra — Comunidade quilombola recebe título de regularização de terras em Pernambuco (27/10/2020): https://www.gov.br/incra/pt-br/assuntos/noticias/comunidade-quilombola-recebe-titulo-de-regularizacao-de-terras-em-pernambuco
 - IBGE, O Brasil Quilombola: https://www.ibge.gov.br/brasil-quilombola/ — confirmação dos totais revisados de Pernambuco (6.769 dentro, 72.095 fora; 78.864 pessoas). Castainho usa hectares e um episódio datado em 2020; não comparar diretamente com percentuais censitários nem inferir situação fundiária atual.
+
+## Protagonismo contemporâneo — incremento de 28/11/2026
+Perfis e canais consultados para referência, sem confirmar vagas ativas, parceria ou endereços sensíveis. As relações são temáticas.
+- Daruê Malungo — Site da organização: https://www.daruemalungo.com.br/
+- Afoxé Alafin Oyó — MuseusBr / Ibram: https://cadastro.museus.gov.br/pontos-de-memoria/associacao-recreativa-carnavalesca-afoxe-alafin-oyo/
+- Rede de Mulheres Negras de Pernambuco — Negras do Nordeste: https://negrasdonordeste.org.br/cadastrar%20organiza%C3%A7%C3%B5es/rede-de-mulheres-negras-de-pernambuco/
+- Coletivo Sargento Perifa — Fundo Brasil de Direitos Humanos: https://www.fundobrasil.org.br/projeto/coletivo-sargento-perifa/
+- Defensoria Pública de Pernambuco — Defensoria Pública de Pernambuco: https://www.defensoria.pe.def.br/enderecos/capital/
+- Canais de enfrentamento ao racismo — Ministério Público de Pernambuco: https://gtracismo.mppe.mp.br/contato
+- GO Recife — Prefeitura do Recife: https://gorecife.recife.pe.gov.br/
+- Sistema de Cultura do Recife — Secretaria de Cultura do Recife: https://sistemaculturarecife.com.br/
+- Portal Único de Acesso ao Ensino Superior — Ministério da Educação: https://acessounico.mec.gov.br/
+
+Retratos de referência (domínio público conforme fichas; ainda sem cópia local):
+- José do Patrocínio: https://commons.wikimedia.org/wiki/File:Jos%C3%A9_do_Patroc%C3%ADnio.jpg — reprodução de História da Literatura Brasileira (1916).
+- Luiz Gama: https://commons.wikimedia.org/wiki/File:Luiz_Gama_perfil.jpg — Arquivo Nacional.
+- Maria Firmina: conservar iniciais; a identificação de retratos atribuídos é controversa: https://www.sescsp.org.br/editorial/a-dissonante-representa-cao-pictorica-de-escritoras-negras-no-brasil-o-caso-de-maria-firmina-dos-reis-1825-1917/

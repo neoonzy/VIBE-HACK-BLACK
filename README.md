@@ -75,3 +75,6 @@ Quatro núcleos locais: maracatus, cultura viva, memória e territórios. Entrad
 
 ## Página inicial — mapa em primeiro plano
 A home incorpora `mapa.html?embed=1` com o mesmo motor de constelações da página completa. O modo incorporado permite seleção, conexões e fontes; arraste e zoom por roda são habilitados explicitamente, para evitar capturar a rolagem. A seleção sincroniza os links de abertura em tela inteira. A jornada original permanece em `#journey`.
+
+## Protagonismo e futuro
+`futuro.html` apresenta 14 perfis e canais de ação, com busca sem acentos, categoria, tipo e relações com o catálogo. Exemplo: `futuro.html?marco=maracatu-nacao#buscar`. As fichas do mapa apontam para caminhos relacionados, sem alterar a geometria dos 33 registros. A seleção na home também atualiza os encaminhamentos. Não é um feed de vagas; as condições e prazos devem ser confirmados nas fontes. Sem geolocalização ou cadastro. Teste: `node --test tests/*.test.cjs`. Roteiro de demonstração e validação em `docs/DEMO.md`.

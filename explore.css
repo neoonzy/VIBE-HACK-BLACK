@@ -2,3 +2,10 @@
 .route-card,.justice-card,.graph-center{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px}
 .route-card small,.graph-center strong{color:var(--hot)}
 .graph-node,.metric-button,.search-box{border-radius:10px}
+
+/* Independent, keyboard-accessible catalog scrolling on all viewports. */
+.search-panel{min-width:0;align-self:start}
+.results{max-height:clamp(320px,58vh,680px);overflow-y:auto;overflow-x:hidden;align-content:start;scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:var(--hot) var(--panel);padding:4px 8px 4px 4px;min-width:0}
+.results::-webkit-scrollbar{width:10px}.results::-webkit-scrollbar-track{background:var(--panel)}.results::-webkit-scrollbar-thumb{background:var(--hot);border:2px solid var(--panel);border-radius:8px}
+.results:focus-visible{outline:2px solid var(--hot);outline-offset:2px}.result{min-width:0;min-height:48px;overflow-wrap:anywhere}.result:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+@media(max-width:780px){.results{max-height:clamp(220px,40vh,360px)}}
