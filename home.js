@@ -2,7 +2,7 @@ import * as M from './mapa-dados.js';
 import {createHomeModel} from './home-model.js';
 const root=document.querySelector('.home-map');
 if(root){
- const model=createHomeModel(M.groups,M.nodes,M.edges,M.relations);
+ const model=createHomeModel(M.groups,M.nodes,window.LastroCatalog.mapEdges,M.relations);
  const $=id=>document.getElementById(id);
  const svgNS='http://www.w3.org/2000/svg';
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -26,7 +26,7 @@ if(root){
   $('map-position').textContent=String(M.groups.findIndex(g=>g.id===groupId)+1).padStart(2,'0')+' / '+String(M.groups.length).padStart(2,'0');
   groupButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===groupId)));
   const selectedGroup=groupButtons.get(groupId);
-  if(rebuild&&selectedGroup){const x=selectedGroup.offsetLeft-groups.offsetLeft-(groups.clientWidth-selectedGroup.offsetWidth)/2;groups.scrollLeft=Math.max(0,x)}
+  if(rebuild&&selectedGroup){const x=selectedGroup.offsetLeft-(groups.clientWidth-selectedGroup.offsetWidth)/2;groups.scrollLeft=Math.max(0,x)}
   if(rebuild){
    graph.replaceChildren();nodeButtons.clear();
    const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','home-edges');graph.append(svg);
