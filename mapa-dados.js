@@ -6,7 +6,7 @@ export const periods=groups.map(g=>g.id);
 const geometry=new Map();
 groups.forEach((g,i)=>{
  const x=600+i*1100+[0,100,-40,130,-60,35][i],y=[530,620,475,550,650,535][i];
- const slots=[[0,0],[-270,-295],[270,-295],[0,310]];
+ const slots=[[0,0],[-250,-300],[250,-300],[0,330]];
  g.ids.forEach((id,j)=>geometry.set(id,{x:x+slots[j][0],y:y+slots[j][1],group:g.id,main:j===0,slope:[.12,-.32,.26,.08,-.25,-.18][i]}));
 });
 export const width=groups.length*1100+900,height=1400;
