@@ -19,10 +19,10 @@ function mount(focus) {
     const ids = new Set(seed.route.map(s => s.id));
     for (const [i, step] of seed.route.entries()) {
       const local = topicMap(step.id, abolition.nodes);
-      const heights = [530,585,505,550,610,535,490,560,580,510,545,600,530];
+      const heights = [530,620,475,550,650,535,455,590,610,480,545,640,530];
       const offsets = [0,100,-40,130,-60,35,100,-45,65,-80,40,100,0];
       const x = 720 + i * 1100 + (offsets[i] || 0), y = heights[i] || 530;
-      const slopes = [0,-.20,.16,.05,-.14,-.08,.13,.04,-.17,.12,.06,-.15,0];
+      const slopes = [.12,-.32,.26,.08,-.25,-.18,.24,.06,-.29,.22,.10,-.26,.08];
       nodes.push({...local.center,x,y,main:true,group:step.id,slope:slopes[i] || 0});
       const satellites = local.nodes.filter(n => n.id !== step.id && !ids.has(n.id));
       for (const [j,n] of satellites.entries()) {
