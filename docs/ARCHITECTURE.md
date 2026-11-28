@@ -35,3 +35,6 @@ O catálogo mantém conteúdo e relações; mapa-dados.js associa cada registro 
 
 ### Fio orgânico e integração dos núcleos
 O fio contínuo liga os dez núcleos por ordem editorial, não por cronologia estrita ou causalidade. As 51 relações históricas do catálogo são preservadas; segmentos adicionais são apenas navegação. O mapa de Educação e Justiça agrega registros relacionados do catálogo, incluindo personalidades. O enquadramento permanece local e o índice fornece navegação por teclado entre núcleos.
+
+### Home orientada ao mapa
+`home-model.js` projeta grupos, nós e relações de `mapa-dados.js`, sem uma segunda base editorial. `home.js` renderiza a prévia local, mantém seleção e foco, e gera URLs profundas; o mapa completo mantém câmera e travessia. A prévia não representa causalidade e omite os segmentos de navegação puramente editorial. A jornada inicial permanece acessível por `#journey`, com expansão automática.

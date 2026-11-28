@@ -72,3 +72,6 @@ O mapa de memória reúne 33 registros em dez núcleos temáticos. Acesse `mapa.
 
 ### Pernambuco
 Quatro núcleos locais: maracatus, cultura viva, memória e territórios. Entrada na home, links diretos (ex.: `mapa.html#dona-santa`, `mapa.html#imprensa-negra-pe`, `mapa.html#conceicao-crioulas`). Cada núcleo possui até quatro registros. Datas de reconhecimento não são datas de origem cultural; relações não demonstram causalidade. Retratos sem licença usam iniciais.
+
+## Página inicial — mapa em primeiro plano
+A home usa o próprio conjunto de registros e núcleos do mapa para oferecer uma exploração compacta, selecionável e acessível. Os botões abrem o registro selecionado no mapa completo ou acervo. Os percursos de Educação e Justiça e a leitura original (`index.html#journey`) continuam acessíveis. Teste de projeção: `node tests/home.test.cjs`.

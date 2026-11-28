@@ -74,3 +74,6 @@ Cinco registros do mapa no catálogo, acesso bidirecional, indicadores compartil
 
 ### Ampliação pernambucana
 12 novos registros, incluindo 5 personalidades e 7 marcos/instituições/organizações. 4 núcleos regionais e fontes revisadas para os novos conteúdos; 33 registros em 10 núcleos no total. Revisão comunitária e retratos permanecem pendentes.
+
+### Refinamento da entrada — mapa em primeiro plano
+Home reorganizada para descoberta por núcleos, cartões interativos, painel de contexto, links profundos e percursos guiados. A leitura original, oportunidades e fontes permanecem acessíveis. Teste de projeção de todos os registros; validação real de interação e reflow em navegador permanece pendente.
