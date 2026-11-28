@@ -26,4 +26,12 @@ Sprints curtas, orientadas a entregas demonstráveis. A duração depende da equ
 - Cada sprint deve entregar um incremento utilizável, sem regressão da jornada anterior.
 
 ## Definition of done
-Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. Estado inicial: implementação S1 em progresso; validação visual/manual pendente. S2–S5 planejadas, não implementadas.
+Código revisado, critérios testados, fontes auditadas, documentação atualizada e PR revisado. S1 integrada à main; S2 implementada em branch de desenvolvimento, validação de navegador e revisão editorial pendentes. S3–S5 planejadas.
+
+## Sprint 2 — critérios de aceitação
+- Busca ignora caixa e acentos, combina termos e filtros; estado vazio claro.
+- Cada relação aponta para nó existente e tem descrição não causal.
+- Percurso Justiça contém cinco marcos: lei, pesquisa, decisão, avaliação e acesso à defesa.
+- Indicadores do Ipea apresentam recortes e não são usados como avaliação pós-2024.
+- Links diretos por fragmento, histórico de navegação e foco no título ao selecionar.
+- Catálogo validado por testes automatizados; regressão visual e revisão editorial pendentes.
