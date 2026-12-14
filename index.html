@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100c09">
+<script>try{var t=localStorage.getItem("lastro-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="description" content="LASTRO — explore a história, as conquistas e os futuros da população negra brasileira.">
 <title>LASTRO — Explore as conexões da história</title>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
@@ -15,7 +16,7 @@
 <header class="site-header">
   <a class="site-brand" href="index.html" aria-label="LASTRO, página inicial">&lt;LASTRO/&gt;</a>
   <nav class="site-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="mapa.html">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Futuro</a></nav>
-  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
+  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">◐</button><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
 </header>
 <main id="inicio">
 <section class="home-intro wrap" aria-labelledby="home-title">
@@ -50,4 +51,5 @@
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="#inicio">&lt;LASTRO/&gt;</a><p>Conhecer. Compreender. Construir.</p><a href="#sources">Fontes e transparência</a><span>VIBEHACK BLACK · RECIFE</span></footer>
+<script>document.getElementById("theme-toggle").addEventListener("click",function(){var h=document.documentElement;var next=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=next;try{localStorage.setItem("lastro-theme",next)}catch(e){}});</script>
 </body></html>

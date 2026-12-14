@@ -1,13 +1,37 @@
-/* Paleta do mapa de 1888, compartilhada pelas páginas do acervo. */
-:root {
-  color-scheme: dark;
-  --bg: #100c09;
-  --panel: #201914;
-  --text: #f6f0e8;
-  --dim: #d6bda3;
-  --line: #805332;
-  --hot: #ff9932;
-  --amber: #ffd19a;
-  --selected: #38271b;
-  --track: #624831;
+/* LASTRO — tokens de design. Vidro quente sobre terra (escuro) e papel (claro).
+   O vidro vive só na camada de controle; conteúdo é sólido e editorial. */
+:root{
+  color-scheme:dark;
+  --bg:#100c09;
+  --panel:#201914;
+  --text:#f6f0e8;
+  --dim:#d6bda3;
+  --line:#805332;
+  --hot:#ff9932;
+  --amber:#ffd19a;
+  --selected:#38271b;
+  --track:#624831;
+  --glass:rgba(32,25,20,.72);
+  --glass-border:rgba(255,209,154,.28);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.45);
+  --radius:16px;
+  --serif:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#faf3e7;
+  --panel:#fffaf0;
+  --text:#241a12;
+  --dim:#6b5138;
+  --line:#c9a87c;
+  --hot:#a85400;
+  --amber:#8a4b00;
+  --selected:#f3e3c8;
+  --track:#d8bd96;
+  --glass:rgba(255,250,240,.78);
+  --glass-border:rgba(138,75,0,.30);
+  --glass-shadow:0 12px 32px rgba(90,55,10,.16);
+}
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--panel)}
 }

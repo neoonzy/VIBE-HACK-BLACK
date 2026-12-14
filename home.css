@@ -76,3 +76,8 @@
 .map-bottom{flex-wrap:wrap}.map-bottom .home-text-link{min-height:44px}
 
 .map-orientation{max-width:56ch;margin-top:10px;color:var(--dim);font-size:16px;line-height:1.55}
+
+/* Protótipo: tipografia editorial + cards sólidos com hairline */
+.home h1,.home h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.path-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.map-shell{border:1px solid var(--glass-border);border-radius:var(--radius)}
