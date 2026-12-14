@@ -38,7 +38,7 @@ export function createMapCamera(viewport, world, nodes, onMove = () => {}) {
     const availableHeight = Math.max(1, viewport.clientHeight - 2 * paddingY);
     const fit = Math.min(1.08, availableWidth / Math.max(1, maxX - minX), availableHeight / Math.max(1, maxY - minY));
     // Em telas pequenas, preservar a leitura: o usuário pode arrastar para ver as bordas.
-    const zoom = viewport.clientWidth < 620 ? Math.max(.44, fit) : fit;
+    const zoom = Math.max(viewport.clientWidth < 620 ? .5 : .62, fit);
     return {x:(minX + maxX)/2, y:(minY + maxY)/2, zoom:clamp(zoom, .24, 1.08)};
   }
 

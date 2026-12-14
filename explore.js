@@ -11,6 +11,8 @@
  function renderResults(revealActive=false){
   const box=$('results'),previousTop=box.scrollTop;
   const list=C.search($('search').value,topic);$('result-count').textContent=list.length+' '+(list.length===1?'resultado':'resultados');
+  if(list.length&&!list.some(n=>n.id===active)){active=list[0].id;renderDetail();renderGraph();renderRoute();}
+  if(!list.length){const p=$('node-detail');p.replaceChildren(el('p','note','Nenhum registro selecionado. Ajuste a busca ou os filtros para ver um registro aqui.'));const g=$('node-graph');if(g)g.replaceChildren();}
   box.replaceChildren();
   if(!list.length)$('results').append(el('p','note','Nenhum resultado. Tente outro termo ou limpe os filtros.'));
   list.forEach(n=>{const b=btn('result',undefined,()=>select(n.id,true));b.setAttribute('aria-current',String(n.id===active));b.append(el('small',null,n.kind+' · '+n.date),el('strong',null,n.title));box.append(b)});

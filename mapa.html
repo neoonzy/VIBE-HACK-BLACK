@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100c09"><title>Mapa de conexões · LASTRO</title>
+<meta name="theme-color" content="#100c09">
+<script>try{var t=localStorage.getItem("lastro-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script><title>Mapa de conexões · LASTRO</title>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="mapa.css"><script src="timeline-data.js"></script><script src="thread-model.js"></script><script src="catalog.js"></script><script src="future-data.js"></script><script type="module" src="mapa.js"></script>
 <link rel="stylesheet" href="header.css">
 </head>
@@ -10,7 +11,7 @@
 <header class="site-header">
   <a class="site-brand" href="index.html" aria-label="LASTRO, página inicial">&lt;LASTRO/&gt;</a>
   <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="mapa.html" aria-current="page">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Futuro</a></nav>
-  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
+  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">◐</button><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
 </header>
 <main>
 <h1 class="sr">Memória, cultura e direitos</h1>
@@ -25,4 +26,5 @@
 <p role="status" class="sr" id="status"></p>
 <noscript>Ative o JavaScript para percorrer o mapa ou <a href="index.html">volte à jornada principal</a>.</noscript>
 <script>document.getElementById("viewport").addEventListener("pointerdown",()=>{const h=document.getElementById("map-hint");if(h)h.remove()},{once:true});</script>
-</main></body></html>
+</main><script>document.getElementById("theme-toggle").addEventListener("click",function(){var h=document.documentElement;var next=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=next;try{localStorage.setItem("lastro-theme",next)}catch(e){}});</script>
+</body></html>

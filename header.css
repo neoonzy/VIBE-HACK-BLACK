@@ -56,3 +56,6 @@
 .site-header .site-edition{display:none}
 @media(max-width:1000px){.site-header{grid-template-columns:auto minmax(0,1fr) auto}}
 @media(max-width:660px){.site-header{grid-template-columns:minmax(0,1fr) auto}.site-header .site-nav{grid-column:1/-1;order:3}.theme-toggle{justify-self:end}}
+
+/* Respiro das paginas internas sob o header flutuante */
+body>main,body>.wrap:first-of-type{margin-top:18px}

@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100c09"><title>História em transformação — LASTRO</title><link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="timeline.css"><script src="timeline-data.js" defer></script><script src="timeline.js" defer></script><link rel="stylesheet" href="header.css">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100c09">
+<script>try{var t=localStorage.getItem("lastro-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script><title>História em transformação — LASTRO</title><link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="timeline.css"><script src="timeline-data.js" defer></script><script src="timeline.js" defer></script><link rel="stylesheet" href="header.css">
 </head>
 <body><a class="skip" href="#timeline">Pular para a linha do tempo</a>
 <header class="site-header">
   <a class="site-brand" href="index.html" aria-label="LASTRO, página inicial">&lt;LASTRO/&gt;</a>
   <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="mapa.html">Mapa</a><a href="historia.html" aria-current="page">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Futuro</a></nav>
-  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
+  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">◐</button><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
 </header>
 <main class="wrap history">
 <section class="history-intro"><p class="eyebrow"><span class="dot"></span> HISTÓRIA EM TRANSFORMAÇÃO</p><h1>O passado<br>não é <em>destino.</em></h1><p class="intro">Siga os fios da história: as raízes das desigualdades, as lutas por direitos, as políticas que transformaram o Brasil e os desafios que permanecem.</p></section>
@@ -16,4 +17,5 @@
 <div class="timeline-content"><article id="timeline-detail" class="timeline-detail" aria-labelledby="event-title"></article><div class="timeline-footer"><button id="detail-prev" type="button">← Voltar</button><button id="detail-next" type="button" class="button">Próximo marco →</button></div></div></div>
 <noscript><p>Ative JavaScript para explorar a linha do tempo. Consulte também a <a href="index.html#sources">lista de fontes</a>.</p></noscript></section>
 <section class="timeline-end"><p class="eyebrow">CONTINUE EXPLORANDO</p><p><a href="historia.html">Voltar à experiência imersiva ↗</a></p><h2>Uma história não termina em um número.</h2><p>Investigue outros registros, fontes e relações no acervo do LASTRO.</p><a class="button" href="explorar.html">Abrir acervo de conhecimento ↗</a></section>
-</main><footer class="wrap"><a class="brand" href="index.html">&lt;LASTRO/&gt;</a><p>Conhecer. Compreender. Construir.</p><span>VIBEHACK BLACK</span></footer></body></html>
+</main><footer class="wrap"><a class="brand" href="index.html">&lt;LASTRO/&gt;</a><p>Conhecer. Compreender. Construir.</p><span>VIBEHACK BLACK</span></footer><script>document.getElementById("theme-toggle").addEventListener("click",function(){var h=document.documentElement;var next=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=next;try{localStorage.setItem("lastro-theme",next)}catch(e){}});</script>
+</body></html>
