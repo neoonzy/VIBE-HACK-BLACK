@@ -81,3 +81,7 @@
 .home h1,.home h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
 .path-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
 .map-shell{border:1px solid var(--glass-border);border-radius:var(--radius)}
+
+/* Mapa embutido: fade nas bordas sinaliza recorte panoramico */
+.map-shell{position:relative}
+.map-shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 48px,transparent calc(100% - 48px),var(--bg) 100%);opacity:.55}

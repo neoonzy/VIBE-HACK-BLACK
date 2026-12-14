@@ -33,3 +33,6 @@
 .future-page :focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 @media(max-width:900px){.action-grid,.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.future-page .wrap{width:calc(100% - 32px)}.future-hero,.directory-head{grid-template-columns:1fr;gap:12px;padding-top:24px}.action-grid,.directory-grid{grid-template-columns:1fr}.action-grid button{min-height:110px}.directory-controls{grid-template-columns:1fr}.action-strip{margin-bottom:32px}}
+
+#directory-count{margin-top:12px}
+.directory-controls input:focus-visible{outline-offset:3px}

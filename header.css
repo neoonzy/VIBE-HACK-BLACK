@@ -68,3 +68,8 @@ body>main,body>.wrap:first-of-type{margin-top:18px}
   .site-header .site-nav a{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--glass-border);border-radius:999px;font-size:14px;white-space:nowrap;color:var(--text)}
   .site-header .site-nav a[aria-current="page"]{background:var(--hot);color:var(--bg);border-color:var(--hot)}
 }
+
+/* Itens baixos da auditoria */
+html{scroll-padding-top:110px}
+section[id],h1,h2,h3{scroll-margin-top:110px}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}

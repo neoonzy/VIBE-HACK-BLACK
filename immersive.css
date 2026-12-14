@@ -22,3 +22,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @media(max-width:760px){.opening{grid-template-columns:1fr;padding-block:38px}.opening-art{min-height:220px}.orbit-lines{inset:-15% 25% -15%}.story{display:block;padding-bottom:54px}.stage{display:none}.scene{min-height:0;padding:42px 0}.scene-year{display:block;color:var(--scene-color);font-size:clamp(50px,15vw,80px);font-weight:850;line-height:1;letter-spacing:-.08em;margin-bottom:14px;overflow-wrap:anywhere}.scene h3{font-size:clamp(30px,8vw,45px)}.route-switch{gap:8px}.route-switch button{padding:12px;min-height:130px}.route-switch small{font-size:12px}.future-item{grid-template-columns:1fr;gap:8px}.future-item a{justify-self:start}#panel{margin:auto 0 0;width:100%;max-width:none;max-height:85svh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.future-section{padding-bottom:54px}}
 @media(max-width:380px){.route-switch,.future-controls{grid-template-columns:1fr}.compare-row{font-size:13px;grid-template-columns:minmax(64px,1fr) minmax(20px,1fr) 50px}.dock-inner{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.stage,.stage-track i{transition:none}.scene-active .bar-fill{animation:none}}
+
+/* Barra fixa inferior da linha do tempo nao cobre o fim do conteudo */
+body{padding-bottom:76px}
+#future-count{margin-top:10px}
