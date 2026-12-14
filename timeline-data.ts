@@ -92,5 +92,5 @@ const charts={
 };
 const phases={origem:'Raízes históricas',desigualdade:'Desigualdade',mobilizacao:'Mobilização',politica:'Medida pública',resultado:'Resultado observado',impacto:'Avaliação de impacto',desafio:'Desafio persistente',acao:'Direitos e ação'};
 const api={sources,phases,charts,routes:{educacao:education,justica:justice},visibleRows:(step)=>charts[step.chart]?.rows.filter(r=>!step.limitYear||r.year<=step.limitYear)||[]};
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LastroTimeline=api;
+root.LastroTimeline=api;
 })(typeof globalThis==='undefined'?this:globalThis);

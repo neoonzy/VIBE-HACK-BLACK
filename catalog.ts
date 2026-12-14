@@ -1,8 +1,8 @@
 /* Acervo editorial versionado. As relações não implicam causalidade. */
 (function(root){
 'use strict';
-const D=typeof module!=='undefined'&&module.exports?require('./timeline-data.ts'):root.LastroTimeline;
-const T=typeof module!=='undefined'&&module.exports?require('./thread-model.ts'):root.LastroThread;
+const D=root.LastroTimeline;
+const T=root.LastroThread;
 const sources={...D.sources,law:D.sources.cotas,drugs:D.sources.law,ipea:D.sources.ipeaNews,ufpe:D.sources.proaes,abolition:D.sources.ab};
 const contexts=[
 'Antes da lei federal, ações afirmativas já começavam a ser adotadas por instituições brasileiras.',
@@ -174,5 +174,5 @@ function search(query,topic='todos'){
 }
 function neighbors(id){return edges.filter(e=>e[0]===id||e[1]===id).map(e=>({id:e[0]===id?e[1]:e[0],relation:e[2]}));}
 const api={version:'3.2.0',historicalMap,mapEdges,catalogId,sources,educationSeries,metrics,nodes,edges,routes,normalize,search,neighbors};
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LastroCatalog=api;
+root.LastroCatalog=api;
 })(typeof globalThis==='undefined'?this:globalThis);

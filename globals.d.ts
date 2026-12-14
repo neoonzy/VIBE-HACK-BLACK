@@ -9,8 +9,6 @@ declare global {
     LastroThread: any;
     LastroFuture: any;
   }
-  const module: any;
-  function require(id: string): any;
 }
 
 export {};

@@ -311,5 +311,5 @@ const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g
 const search=(query='',category='',kind='',context='')=>items.filter(item=>(!category||item.category===category)&&(!kind||item.kind===kind)&&(!context||item.relations.some(([id])=>id===context))&&normalize(query).split(/\s+/).every(term=>normalize([item.title,item.description,item.location,item.category,item.kind,item.eligibility].join(' ')).includes(term)));
 const related=id=>items.filter(item=>item.relations.some(([target])=>target===id));
 const api={items,search,related,verifiedOn:'2026-11-28'};
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LastroFuture=api;
+root.LastroFuture=api;
 })(typeof globalThis==='undefined'?this:globalThis);
