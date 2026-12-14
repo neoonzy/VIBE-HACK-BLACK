@@ -59,3 +59,12 @@
 
 /* Respiro das paginas internas sob o header flutuante */
 body>main,body>.wrap:first-of-type{margin-top:18px}
+
+/* Nav mobile: chips rolaveis com alvo de toque de verdade */
+@media(max-width:660px){
+  .site-header{border-radius:20px;padding:10px 14px 12px;row-gap:8px}
+  .site-header .site-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .site-header .site-nav::-webkit-scrollbar{display:none}
+  .site-header .site-nav a{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--glass-border);border-radius:999px;font-size:14px;white-space:nowrap;color:var(--text)}
+  .site-header .site-nav a[aria-current="page"]{background:var(--hot);color:var(--bg);border-color:var(--hot)}
+}
