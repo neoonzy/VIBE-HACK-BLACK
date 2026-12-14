@@ -7,11 +7,11 @@
 <title>LASTRO — Explore as conexões da história</title>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
 <script src="timeline-data.js" defer></script><script src="thread-model.js" defer></script><script src="catalog.js" defer></script><script src="future-data.js" defer></script>
-<script src="app.js" defer></script><script type="module" src="home.js"></script>
+<script type="module" src="home.js"></script>
 <link rel="stylesheet" href="header.css">
 </head>
 <body class="home">
-<a class="skip" href="#mapa">Pular para o mapa interativo</a>
+<a class="skip" href="#paths-title">Pular para os percursos guiados</a>
 <header class="site-header">
   <a class="site-brand" href="index.html" aria-label="LASTRO, página inicial">&lt;LASTRO/&gt;</a>
   <nav class="site-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="mapa.html">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Futuro</a></nav>
@@ -20,17 +20,7 @@
 <main id="inicio">
 <section class="home-intro wrap" aria-labelledby="home-title">
 <div><p class="eyebrow"><span class="dot"></span> MEMÓRIA VIVA · RECIFE, BRASIL</p><h1 id="home-title">A história não<br class="desktop-break"> <em>terminou.</em></h1></div>
-<div class="home-intro-copy"><p>Explore as conexões entre quem resistiu, quem transformou e quem continua construindo a história negra brasileira.</p><a href="#mapa" class="home-text-link">Escolha por onde começar <span aria-hidden="true">↓</span></a></div>
-</section>
-<section class="home-map wrap" id="mapa" aria-labelledby="map-title">
-  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história. Muitas conexões.</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#escravidao-resistencia">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
-  <div class="map-shell">
-    <div class="map-embed-top"><span><span class="live-dot"></span> CONSTELAÇÕES / <span id="map-group-label">Resistência</span></span><a class="home-text-link" href="#paths-title">Pular mapa ↓</a></div>
-    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#escravidao-resistencia" title="Mapa interativo do LASTRO — constelações históricas" loading="eager"></iframe>
-    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#escravidao-resistencia" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
-    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">33</strong> registros</span><span><strong id="count-people">14</strong> personalidades</span><span><strong id="count-groups">10</strong> núcleos</span></div><a href="futuro.html" id="map-action-link" class="home-text-link">Caminhos de ação ↗</a><a href="mapa.html#maracatu-nacao" class="home-text-link">Explorar Pernambuco <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
+<div class="home-intro-copy"><p>O LASTRO conecta memória, cultura negra, dados e caminhos de ação. Se é sua primeira vez, comece por um percurso guiado: uma pergunta, histórias conectadas e fontes em cada passo.</p><a href="#paths-title" class="home-text-link">Começar por um percurso guiado <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="home-pathways wrap" aria-labelledby="paths-title"><div class="home-section-heading"><div><p class="eyebrow">PERCURSOS GUIADOS</p><h2 id="paths-title">Por onde você quer ir?</h2></div><p>Siga uma pergunta para conectar o passado às transformações do presente.</p></div>
 <div class="path-grid">
@@ -38,16 +28,15 @@
 <a class="path-card" href="mapa.html?marco=liberdade"><span class="path-index">02 / EDUCAÇÃO</span><div class="path-art path-data" aria-hidden="true"><span>34%</span><i></i><span>51%</span></div><h3>Quem tem o direito de estar aqui?</h3><p>Da abolição às ações afirmativas: de 34% (2003) a 51% (2018) de graduandos pretos e pardos nas federais pesquisadas pela Andifes. Mudança observada, não efeito causal isolado.</p><span class="path-action">Seguir as conexões <b aria-hidden="true">↗</b></span></a>
 <a class="path-card" href="mapa.html?marco=j-liberdade"><span class="path-index">03 / JUSTIÇA</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Como os direitos se transformam?</h3><p>Conheça mudanças jurídicas, desigualdades e os limites das evidências existentes.</p><span class="path-action">Investigar o percurso <b aria-hidden="true">↗</b></span></a>
 </div><div class="home-alternate"><a href="historia.html" class="home-text-link">Prefere uma leitura cronológica? Explore o fio da história ↗</a><a href="explorar.html" class="home-text-link">Buscar no acervo ↗</a></div></section>
-<section class="journey wrap home-legacy" id="journey" aria-labelledby="journey-title"><details id="legacy-journey"><summary><span><small>PERCURSO GUIADO · LEITURA</small><strong>O direito de estar aqui.</strong></span><span class="legacy-expand" aria-hidden="true">+</span></summary><div class="legacy-content">
-<div class="section-head"><div><p class="eyebrow">PERCURSO 01 / EDUCAÇÃO</p><h2 id="journey-title">O direito de estar aqui.</h2></div><p>Explore a transformação do acesso à universidade brasileira, da denúncia cultural às possibilidades de hoje.</p></div>
-<div class="journey-grid">
-<aside class="rail"><div class="rail-top"><span>SEU PERCURSO</span><span id="progress-label">01 / 05</span></div><div class="track"><div id="progress-bar"></div></div>
-<nav id="steps" aria-label="Capítulos do percurso"></nav></aside>
-<article class="chapter" id="chapter" aria-labelledby="chapter-title">
-<div id="chapter-content"></div>
-<div class="chapter-controls"><button id="prev" type="button">← Anterior</button><button id="next" class="button" type="button">Próximo capítulo →</button></div>
-</article></div>
-<noscript><p>Ative JavaScript para navegar no percurso. Consulte as fontes abaixo para acessar os dados.</p></noscript></div></details>
+<section class="home-map wrap" id="mapa" aria-labelledby="map-title">
+  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORAÇÃO LIVRE</p><h2 id="map-title">Uma história. Muitas conexões.</h2><p class="map-orientation">Este é o mapa de conexões do acervo: cada ponto é um registro. Toque num registro para abrir sua história e seguir suas conexões.</p></div><a class="button map-open" id="map-open-top" href="mapa.html#escravidao-resistencia">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
+  <div class="map-shell">
+    <div class="map-embed-top"><span><span class="live-dot"></span> MAPA DE CONEXÕES / <span id="map-group-label">Resistência</span></span></div>
+    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#escravidao-resistencia" title="Mapa interativo do LASTRO — constelações históricas" loading="eager"></iframe>
+    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#escravidao-resistencia" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
+    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">33</strong> registros</span><span><strong id="count-people">14</strong> personalidades</span><span><strong id="count-groups">10</strong> núcleos</span></div><a href="futuro.html" id="map-action-link" class="home-text-link">Caminhos de ação ↗</a><a href="mapa.html#maracatu-nacao" class="home-text-link">Explorar Pernambuco <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
 </section>
 <section class="future wrap" id="future"><div><p class="eyebrow">CONHECIMENTO EM AÇÃO</p><h2>O futuro também<br>é um direito.</h2><p>Encontre iniciativas culturais, coletivos, educação, direitos, trabalho e fomento. Cada caminho tem fonte e conexão com o acervo.</p><a class="button home-future-cta" href="futuro.html">Explorar oportunidades e iniciativas ↗</a></div>
 <div class="action-list"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm" target="_blank" rel="noopener noreferrer"><span><small>01 / DIREITOS</small><strong>Conheça a Lei de Cotas</strong><span>Consulte a legislação vigente e o edital da instituição.</span></span><b aria-hidden="true">↗</b></a>
