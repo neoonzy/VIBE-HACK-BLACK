@@ -49,3 +49,10 @@
 .theme-toggle{background:transparent;border:1px solid var(--glass-border);color:var(--text);border-radius:999px;min-width:44px;min-height:44px;font-size:17px;cursor:pointer}
 .theme-toggle:hover{border-color:var(--hot)}
 @media(max-width:640px){.site-header{top:8px;padding:6px 14px}}
+
+/* Correção do protótipo: grade do header com busca + toggle */
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.site-header{grid-template-columns:auto minmax(0,1fr) auto auto}
+.site-header .site-edition{display:none}
+@media(max-width:1000px){.site-header{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(max-width:660px){.site-header{grid-template-columns:minmax(0,1fr) auto}.site-header .site-nav{grid-column:1/-1;order:3}.theme-toggle{justify-self:end}}
