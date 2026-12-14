@@ -23,7 +23,7 @@
 }
 .site-header .site-nav a:hover{color:var(--text);border-bottom-color:var(--line)}
 .site-header .site-nav a[aria-current="page"]{color:var(--hot);border-bottom-color:var(--hot)}
-.site-header .site-edition{color:var(--dim);font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
+.site-header .site-edition{color:var(--dim);font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
 .site-header a:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:3px}
 @media(max-width:1000px){.site-header{grid-template-columns:auto minmax(0,1fr);gap:16px;width:calc(100% - 40px)}.site-header .site-edition{display:none}.site-header .site-nav{justify-content:flex-end}}
 @media(max-width:660px){
@@ -35,3 +35,11 @@
 @supports(padding:max(0px,1px)){.site-header{padding-top:max(10px,env(safe-area-inset-top))}}
 /* The iframe already lives below the home navigation. */
 .map-embedded>.site-header{display:none}
+
+.site-search{display:flex;align-items:center;gap:0;background:var(--panel,#201914);border:1px solid var(--line,#805332);border-radius:999px;padding:2px 4px 2px 14px}
+.site-search input{background:transparent;border:0;color:var(--text,#f6f0e8);font:inherit;font-size:14px;width:150px;min-height:36px}
+.site-search input:focus{outline:none}
+.site-search:focus-within{outline:2px solid var(--hot,#ff9932);outline-offset:2px}
+.site-search button{background:var(--hot,#ff9932);color:var(--bg,#100c09);border:0;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer}
+@media(max-width:1000px){.site-search input{width:110px}}
+@media(max-width:640px){.site-search{display:none}}

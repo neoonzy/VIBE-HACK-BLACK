@@ -206,3 +206,5 @@ body.map-embedded{height:100vh;height:100dvh;min-height:0;overflow:hidden}
 @media(max-width:420px){.map-embedded #map-tools button{min-width:40px;padding:.35rem}.map-embedded #map-tools #map-fit{font-size:.72rem}.map-embedded #map-zoom-value{min-width:35px}.map-embedded #routes{grid-template-columns:1fr 1fr}.map-embedded main>nav{max-height:160px}}
 
 .map-orientation{max-width:72ch;margin:14px auto 4px;padding:0 20px;color:var(--dim);font-size:16px;line-height:1.55}
+
+.map-hint{max-width:72ch;margin:10px auto 0;padding:8px 20px;color:var(--amber);font-size:14px}

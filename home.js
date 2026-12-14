@@ -3,9 +3,6 @@ import {embeddedSelection} from './home-model.js';
 const frame=document.getElementById('home-map-frame');
 if(frame){
  const $=id=>document.getElementById(id);
- $('count-records').textContent=M.nodes.length;
- $('count-people').textContent=M.nodes.filter(n=>n.kind==='person').length;
- $('count-groups').textContent=M.groups.length;
  window.addEventListener('message',event=>{
   const selection=embeddedSelection(event,frame.contentWindow,location.origin,M.nodes);
   if(!selection)return;

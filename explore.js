@@ -63,6 +63,7 @@
   if(focus)$('node-title').focus({preventScroll:!window.matchMedia('(max-width:780px)').matches});
  }
  function setTopic(t){topic=t;document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===t)));renderResults()}
+ const q=new URLSearchParams(location.search).get('q');if(q)$('search').value=q;
  $('search').addEventListener('input',renderResults);
  $('clear').addEventListener('click',()=>{$('search').value='';setTopic('todos');$('search').focus()});
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));

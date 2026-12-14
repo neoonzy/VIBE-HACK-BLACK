@@ -13,7 +13,7 @@
 .home-text-link:hover{text-decoration:underline}
 .home-map{scroll-margin-top:14px;margin-bottom:66px}
 .map-top{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:18px 0 15px;border-top:1px solid var(--line)}
-.map-top .eyebrow{font-size:10px;color:var(--hot);margin:0 0 8px}
+.map-top .eyebrow{font-size:12px;color:var(--hot);margin:0 0 8px}
 .map-top h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.045em;margin:0}
 .home .button{border-radius:8px;min-height:46px;font-size:14px;padding:11px 15px;line-height:1.25}
 .map-open{flex-shrink:0}
@@ -66,11 +66,11 @@
 .home footer>a:not(.brand){font-size:13px}
 .home-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:900px){.home .wrap{width:calc(100% - 40px)}.home-intro{gap:24px}.path-card{padding:15px}}
-@media(max-width:660px){.home .wrap{width:calc(100% - 28px)}.home-intro{grid-template-columns:1fr;gap:10px;padding:23px 0 20px}.home-intro .eyebrow{font-size:10px;margin-bottom:12px}.home-intro h1{font-size:clamp(42px,11vw,66px);line-height:.98}.desktop-break{display:none}.home-intro-copy p{font-size:15px;margin:0 0 6px}.home-intro-copy .home-text-link{font-size:12px}.map-top{align-items:center;gap:8px;padding:12px 0}.map-top .eyebrow{font-size:9px;margin-bottom:5px}.map-top h2{font-size:22px}.map-open{white-space:normal;max-width:132px;gap:5px!important;font-size:12px!important;padding:9px!important}.map-shell{border-radius:12px}.map-bottom{align-items:flex-start;flex-direction:column;padding:12px;gap:8px}.home-counts{width:100%;justify-content:space-between;gap:6px;font-size:10px}.home-counts strong{font-size:17px}.map-bottom .home-text-link{font-size:12px}.home-map{margin-bottom:40px}.home-section-heading{grid-template-columns:1fr;gap:8px}.path-grid{grid-template-columns:1fr}.path-card{padding:18px}.path-art{height:60px}.home-alternate{margin-bottom:32px}.home-legacy{padding-bottom:24px}.home .future{margin-bottom:32px}.home footer.wrap{gap:12px}}
-@media(max-width:360px){.home .wrap{width:calc(100% - 20px)}.map-top h2{font-size:19px}.map-open{max-width:114px}.home-counts{font-size:9px}.home-counts strong{font-size:15px}}
+@media(max-width:660px){.home .wrap{width:calc(100% - 28px)}.home-intro{grid-template-columns:1fr;gap:10px;padding:23px 0 20px}.home-intro .eyebrow{font-size:12px;margin-bottom:12px}.home-intro h1{font-size:clamp(42px,11vw,66px);line-height:.98}.desktop-break{display:none}.home-intro-copy p{font-size:15px;margin:0 0 6px}.home-intro-copy .home-text-link{font-size:12px}.map-top{align-items:center;gap:8px;padding:12px 0}.map-top .eyebrow{font-size:12px;margin-bottom:5px}.map-top h2{font-size:22px}.map-open{white-space:normal;max-width:132px;gap:5px!important;font-size:12px!important;padding:9px!important}.map-shell{border-radius:12px}.map-bottom{align-items:flex-start;flex-direction:column;padding:12px;gap:8px}.home-counts{width:100%;justify-content:space-between;gap:6px;font-size:12px}.home-counts strong{font-size:17px}.map-bottom .home-text-link{font-size:12px}.home-map{margin-bottom:40px}.home-section-heading{grid-template-columns:1fr;gap:8px}.path-grid{grid-template-columns:1fr}.path-card{padding:18px}.path-art{height:60px}.home-alternate{margin-bottom:32px}.home-legacy{padding-bottom:24px}.home .future{margin-bottom:32px}.home footer.wrap{gap:12px}}
+@media(max-width:360px){.home .wrap{width:calc(100% - 20px)}.map-top h2{font-size:19px}.map-open{max-width:114px}.home-counts{font-size:12px}.home-counts strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.home *{scroll-behavior:auto!important}}
 
-@media(max-width:660px){.home-map-frame{height:680px}.map-embed-top,.map-embed-note{padding:10px;gap:8px}.map-embed-note{flex-direction:column;align-items:flex-start}.map-embed-top .home-text-link{font-size:11px;white-space:nowrap}.map-embed-note .home-text-link{min-height:44px;align-items:center}}
+@media(max-width:660px){.home-map-frame{height:680px}.map-embed-top,.map-embed-note{padding:10px;gap:8px}.map-embed-note{flex-direction:column;align-items:flex-start}.map-embed-top .home-text-link{font-size:12px;white-space:nowrap}.map-embed-note .home-text-link{min-height:44px;align-items:center}}
 
 /* Keep action links legible at intermediate widths. */
 .map-bottom{flex-wrap:wrap}.map-bottom .home-text-link{min-height:44px}

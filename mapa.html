@@ -10,7 +10,7 @@
 <header class="site-header">
   <a class="site-brand" href="index.html" aria-label="LASTRO, página inicial">&lt;LASTRO/&gt;</a>
   <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="mapa.html" aria-current="page">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Futuro</a></nav>
-  <span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
+  <form class="site-search" action="explorar.html" method="get" role="search"><label class="sr" for="site-search-input">Buscar no acervo</label><input id="site-search-input" name="q" type="search" placeholder="Buscar no acervo…" autocomplete="off"><button type="submit" aria-label="Buscar">→</button></form><span class="site-edition">RECIFE · MEMÓRIA VIVA</span>
 </header>
 <main>
 <h1 class="sr">Memória, cultura e direitos</h1>
@@ -18,9 +18,11 @@
 <div class="periods" role="group" aria-label="Núcleos temáticos">
 <button data-period="escravidao-resistencia">Antes de 1888</button><button data-period="abolicao">1888</button><button data-period="pos-abolicao">Pós-abolição</button><button data-period="territorios-quilombolas">2022</button>
 </div>
+<p class="map-hint" id="map-hint">Arraste para explorar · toque num registro para abrir · use + e − para ampliar</p>
 <section id="viewport" aria-label="Mapa de conexões — arraste para explorar, use os controles para ampliar ou enquadrar todos os cards"><div id="world"><svg id="tracks" width="1600" height="1200" aria-hidden="true"></svg></div><div id="map-tools" aria-label="Controles do mapa"><button type="button" id="map-zoom-out" aria-label="Diminuir zoom">−</button><output id="map-zoom-value" aria-label="Nível de zoom">100%</output><button type="button" id="map-zoom-in" aria-label="Aumentar zoom">+</button><button type="button" id="map-fit" aria-label="Enquadrar todos os cards">Enquadrar</button></div></section>
 <nav aria-labelledby="routes-title"><div class="dock"><h2 id="routes-title">Rotas conectadas</h2><div id="routes"></div></div></nav>
 <dialog id="evidence" aria-labelledby="evidence-title"><form method="dialog"><button>Fechar</button></form><h2 id="evidence-title"></h2><div id="evidence-content"></div></dialog>
 <p role="status" class="sr" id="status"></p>
 <noscript>Ative o JavaScript para percorrer o mapa ou <a href="index.html">volte à jornada principal</a>.</noscript>
+<script>document.getElementById("viewport").addEventListener("pointerdown",()=>{const h=document.getElementById("map-hint");if(h)h.remove()},{once:true});</script>
 </main></body></html>
